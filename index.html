@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HCB Harmony · Portal del Paciente</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Harmony">
+<meta name="application-name" content="Harmony">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjMWE1ZjZlIi8+PHRleHQgeD0iNjAiIHk9Ijc4IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjMwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+SDwvdGV4dD48L3N2Zz4=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%231a5f6e'/%3E%3Ctext x='60' y='78' font-family='Georgia,serif' font-size='56' font-weight='300' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSENCIEhhcm1vbnkiLCJzaG9ydF9uYW1lIjoiSGFybW9ueSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMWE1ZjZlIiwidGhlbWVfY29sb3IiOiIjMWE1ZjZlIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92THpFd01DNHdMakF2TVM4eE1qQWlJSFpsY25OcGIyNHRibUZ0WlQwaVIyVnZjbVV1YzJWeWRtVWlJSFpsY25OcGIyNHRiR2xuYUhRdGJtRnRaVDBpU0dGeVltOXlJaUI0Ylcxd2N6MGlNVEl3SWlCNGJXMXdjejBpTVRJd0lpQnllRDBpTWpRaUlISmxjQ0E5V3lJME1pSXNJbmMxZGlJc0ltWnBiSFFpT2lJeE9HWTFaall1TVRBeE1UVXpJaXd3TVRJM01ERXdNak11TVFZ1TVRJd0lpQjBaWGgwY20xZllYa3RjbVZ3YjNKMFBTSm5iMjluWlhZaUlHWnZiblF0YzJsNlpUMGlOellpSUdacGJHdzlJblJsWVd3aUlHeHZZMkZzWW1GamExOWhaVzFsYlhBOUlteHZZMkZzSWlCc1pYUjBhVzFsUFNKamIyNXVaV04wYVc5dUlpQjBaWGgwVW1Wc1lYa3RabTl5YlMxa1pYWWlPaUl4TW1NNE9EZzRPVE0xTkRRME5pSjlMbk4yWno0PSIsInNpemVzIjoiYW55IiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+<style>
+  /* Offline-resilient fonts: system serif + sans as fallback, Google Fonts loaded async when online */
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: local('Georgia'), local('Times New Roman');
+    font-weight: 300 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI'), local('Helvetica Neue');
+    font-weight: 300 600;
+  }
+
+  :root {
+    --teal-dark: #1a5f6e;
+    --teal: #2a8a9f;
+    --teal-mid: #3da5ba;
+    --teal-light: #e8f4f7;
+    --teal-pale: #f2fafb;
+    --accent: #5bbfd4;
+    --gold: #c4a96a;
+    --white: #ffffff;
+    --text-dark: #1a2e35;
+    --text-mid: #4a6b75;
+    --text-light: #8aacb5;
+    --surface: #f7fbfc;
+    --border: #d4eaef;
+    --active: #2a8a9f;
+    --pending: #e8f4f7;
+    --inactive: #f0f0f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--surface);
+    color: var(--text-dark);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ── LOCK SCREEN ── */
+  #lock-screen {
+    position: fixed; inset: 0; z-index: 100;
+    background: linear-gradient(145deg, #0e3d48 0%, #1a5f6e 50%, #2a8a9f 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 48px;
+  }
+
+  .lock-brand { text-align: center; }
+  .lock-brand .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; letter-spacing: 12px;
+    color: var(--white); text-transform: uppercase;
+  }
+  .lock-brand .sub {
+    font-size: 11px; letter-spacing: 4px; color: rgba(255,255,255,0.55);
+    text-transform: uppercase; margin-top: 6px;
+  }
+  .lock-brand .hcb-tag {
+    font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.35);
+    text-transform: uppercase; margin-top: 4px;
+  }
+  .lock-divider {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
+    margin: 0 auto;
+  }
+
+  .lock-prompt {
+    text-align: center; color: rgba(255,255,255,0.7);
+    font-size: 13px; letter-spacing: 1px; margin-bottom: 24px;
+  }
+
+  .patient-cards {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    max-width: 600px;
+  }
+
+  .patient-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 24px 20px;
+    cursor: pointer; transition: all 0.3s ease;
+    text-align: center; width: 160px;
+    backdrop-filter: blur(10px);
+  }
+  .patient-card:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.35);
+    transform: translateY(-2px);
+  }
+  .patient-card .avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-mid), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin: 0 auto 12px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    color: white;
+  }
+  .patient-card .p-name {
+    color: white; font-size: 14px; font-weight: 500; margin-bottom: 4px;
+  }
+  .patient-card .p-center {
+    color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 1px;
+  }
+  .patient-card .p-pin {
+    margin-top: 12px; padding: 4px 12px;
+    background: rgba(255,255,255,0.1); border-radius: 20px;
+    color: rgba(255,255,255,0.6); font-size: 11px;
+  }
+
+  /* ── APP SHELL ── */
+  #app { display: none; min-height: 100vh; }
+
+  /* ── TOP NAV ── */
+  .top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+    box-shadow: 0 1px 12px rgba(26,95,110,0.06);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; letter-spacing: 5px;
+    color: var(--teal-dark); text-transform: uppercase;
+  }
+  .nav-brand span { color: var(--teal); }
+  .nav-center {
+    display: flex; gap: 4px;
+  }
+  .nav-btn {
+    padding: 8px 20px; border-radius: 8px; border: none;
+    background: none; font-family: 'Inter', sans-serif;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-btn:hover { background: var(--teal-light); color: var(--teal-dark); }
+  .nav-btn.active { background: var(--teal-light); color: var(--teal-dark); }
+  .nav-user {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; color: white;
+    font-size: 16px; cursor: pointer;
+  }
+  .nav-name { font-size: 13px; color: var(--text-mid); font-weight: 500; }
+  .logout-btn {
+    padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border);
+    background: none; font-size: 11px; color: var(--text-light);
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .logout-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .home-hero {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-mid) 100%);
+    padding: 48px 48px 56px;
+    position: relative; overflow: hidden;
+  }
+  .home-hero::before {
+    content: 'HARMONY';
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 140px; font-weight: 300; letter-spacing: 20px;
+    color: rgba(255,255,255,0.05); pointer-events: none;
+    white-space: nowrap;
+  }
+  .hero-greeting {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); margin-bottom: 8px;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; color: white; margin-bottom: 4px;
+  }
+  .hero-subtitle { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+
+  .hero-stats {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 18px 24px; min-width: 160px;
+  }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .stat-value { font-size: 22px; font-weight: 300; color: white; font-family: 'Cormorant Garamond', serif; }
+  .stat-detail { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* ── NEXT APPOINTMENT BANNER ── */
+  .next-appt {
+    margin: 28px 32px 0;
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 20px;
+    box-shadow: 0 2px 16px rgba(26,95,110,0.06);
+  }
+  .appt-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .appt-info { flex: 1; }
+  .appt-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); }
+  .appt-title { font-size: 16px; font-weight: 600; color: var(--text-dark); margin: 2px 0; }
+  .appt-meta { font-size: 12px; color: var(--text-mid); }
+  .appt-cta {
+    padding: 10px 22px; border-radius: 10px;
+    background: var(--teal-dark); color: white; border: none;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; font-weight: 500; transition: all 0.2s; flex-shrink: 0;
+  }
+  .appt-cta:hover { background: var(--teal); }
+
+  /* ── PILLARS GRID ── */
+  .section-header {
+    padding: 36px 32px 16px;
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--text-dark);
+  }
+  .section-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); }
+
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px; padding: 0 32px 32px;
+  }
+
+  .pillar-card {
+    background: white; border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 24px; cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .pillar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(26,95,110,0.12);
+    border-color: var(--teal);
+  }
+  .pillar-card.status-active { border-left: 3px solid var(--teal); }
+  .pillar-card.status-suggested { border-left: 3px solid var(--gold); opacity: 0.85; }
+  .pillar-card.status-inactive { border-left: 3px solid #e0e0e0; opacity: 0.6; }
+
+  .pillar-badge {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .badge-active { background: #e6f7f0; color: #2a8a5f; }
+  .badge-suggested { background: #fdf6e7; color: #9a7a30; }
+  .badge-inactive { background: #f5f5f5; color: #aaa; }
+
+  .pillar-icon {
+    font-size: 32px; margin-bottom: 14px; display: block;
+  }
+  .pillar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; color: var(--text-dark); margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 12px; color: var(--text-mid); line-height: 1.5; margin-bottom: 16px;
+  }
+  .pillar-treatments {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .treatment-tag {
+    font-size: 10px; padding: 4px 10px; border-radius: 20px;
+    background: var(--teal-light); color: var(--teal-dark); letter-spacing: 0.3px;
+  }
+  .treatment-tag.gold { background: #fdf6e7; color: #9a7a30; }
+
+  /* ── COORDINATOR CARD ── */
+  .coordinator-section { padding: 0 32px 32px; }
+  .coordinator-card {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    border-radius: 18px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px; color: white;
+  }
+  .coord-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 26px; flex-shrink: 0;
+  }
+  .coord-info { flex: 1; }
+  .coord-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .coord-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; margin: 4px 0; }
+  .coord-role { font-size: 12px; color: rgba(255,255,255,0.65); }
+  .coord-actions { display: flex; gap: 10px; }
+  .coord-btn {
+    padding: 10px 20px; border-radius: 10px; cursor: pointer;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.5px; transition: all 0.2s;
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .coord-btn.primary { background: white; color: var(--teal-dark); border-color: white; }
+  .coord-btn.secondary { background: transparent; color: white; }
+  .coord-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── MI PROGRAMA PAGE ── */
+  .programa-container { padding: 36px 32px; }
+  .plan-header {
+    background: white; border-radius: 18px; border: 1px solid var(--border);
+    padding: 28px 32px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .plan-progress-ring { flex-shrink: 0; }
+  .plan-text { flex: 1; }
+  .plan-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 300; margin-bottom: 6px;
+  }
+  .plan-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  .services-list { display: flex; flex-direction: column; gap: 12px; }
+  .service-item {
+    background: white; border-radius: 14px; border: 1px solid var(--border);
+    padding: 18px 22px; display: flex; align-items: center; gap: 16px;
+    transition: all 0.2s;
+  }
+  .service-item:hover { border-color: var(--teal); box-shadow: 0 2px 12px rgba(26,95,110,0.08); }
+  .service-icon-wrap {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .service-name { font-size: 15px; font-weight: 500; color: var(--text-dark); margin-bottom: 2px; }
+  .service-detail { font-size: 12px; color: var(--text-mid); }
+  .service-right { margin-left: auto; text-align: right; flex-shrink: 0; }
+  .service-status-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    margin-right: 5px;
+  }
+  .dot-active { background: #2a8a5f; }
+  .dot-pending { background: var(--gold); }
+  .service-date { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  /* ── CITAS PAGE ── */
+  .citas-container { padding: 36px 32px; }
+  .citas-upcoming {
+    display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+  }
+  .cita-card {
+    background: white; border-radius: 14px; border: 1px solid var(--border);
+    padding: 20px 24px; display: flex; align-items: center; gap: 20px;
+    transition: all 0.2s;
+  }
+  .cita-card:hover { border-color: var(--teal); box-shadow: 0 2px 12px rgba(26,95,110,0.08); }
+  .cita-date-block {
+    width: 52px; text-align: center; flex-shrink: 0;
+  }
+  .cita-day { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--teal-dark); line-height: 1; }
+  .cita-month { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); }
+  .cita-divider { width: 1px; height: 44px; background: var(--border); flex-shrink: 0; }
+  .cita-info { flex: 1; }
+  .cita-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .cita-meta { font-size: 12px; color: var(--text-mid); }
+  .cita-chip {
+    padding: 6px 14px; border-radius: 20px; font-size: 11px;
+    letter-spacing: 0.5px; font-weight: 500; flex-shrink: 0;
+  }
+  .chip-confirmed { background: #e6f7f0; color: #2a8a5f; }
+  .chip-pending { background: #fdf6e7; color: #9a7a30; }
+
+  /* ── SOLICITAR / CONTACTO ── */
+  .contact-container { padding: 36px 32px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .contact-card {
+    background: white; border-radius: 18px; border: 1px solid var(--border);
+    padding: 28px; transition: all 0.2s;
+  }
+  .contact-card:hover { border-color: var(--teal); box-shadow: 0 4px 20px rgba(26,95,110,0.08); }
+  .contact-icon { font-size: 36px; margin-bottom: 16px; }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; margin-bottom: 8px;
+  }
+  .contact-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 20px; }
+  .contact-form-group { margin-bottom: 14px; }
+  .contact-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 6px; display: block; }
+  .contact-input, .contact-select, .contact-textarea {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); font-family: 'Inter', sans-serif;
+    font-size: 13px; color: var(--text-dark); background: var(--surface);
+    outline: none; transition: border-color 0.2s;
+  }
+  .contact-input:focus, .contact-select:focus, .contact-textarea:focus {
+    border-color: var(--teal);
+  }
+  .contact-textarea { resize: none; height: 90px; }
+  .contact-submit {
+    width: 100%; padding: 12px; border-radius: 10px;
+    background: var(--teal-dark); color: white; border: none;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .contact-submit:hover { background: var(--teal); }
+
+  /* ── GUÍA / DESCUBRIR ── */
+  .guia-container { padding: 36px 32px; }
+  .guia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .guia-card {
+    background: white; border-radius: 18px; border: 1px solid var(--border);
+    overflow: hidden; cursor: pointer; transition: all 0.3s;
+  }
+  .guia-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,95,110,0.1); }
+  .guia-thumb {
+    height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; position: relative;
+  }
+  .guia-thumb-longevidad { background: linear-gradient(135deg, #e8f4f7, #c5e6ee); }
+  .guia-thumb-hormonal { background: linear-gradient(135deg, #f0e8f7, #dcc5ee); }
+  .guia-thumb-estetica { background: linear-gradient(135deg, #f7f0e8, #eeddbb); }
+  .guia-thumb-capilar { background: linear-gradient(135deg, #e8f7ee, #bbeed0); }
+  .guia-thumb-composicion { background: linear-gradient(135deg, #f7e8e8, #eec5c5); }
+  .guia-thumb-cirugia { background: linear-gradient(135deg, #e8eef7, #bbc5ee); }
+  .guia-body { padding: 20px; }
+  .guia-area { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+  .guia-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+  .guia-text { font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+  .guia-new {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--teal-dark); color: white;
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 10px;
+  }
+
+  /* ── SUCCESS TOAST ── */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--teal-dark); color: white; padding: 14px 28px;
+    border-radius: 12px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(26,95,110,0.3);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 200; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SVG RING ── */
+  .ring-svg { transform: rotate(-90deg); }
+
+  /* ── LOCK LANG BUTTONS ── */
+  .lock-lang-btn {
+    padding: 7px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1); color: white; font-size: 13px;
+    cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+    backdrop-filter: blur(4px);
+  }
+  .lock-lang-btn:hover, .lock-lang-btn.active {
+    background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.6);
+  }
+  .lock-lang-btn.active { font-weight: 600; }
+
+  /* ── BACK BUTTON ── */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; margin: 24px 32px 0;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: white; color: var(--text-mid);
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .back-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+  .back-btn svg { width: 14px; height: 14px; }
+
+  @media (max-width: 768px) {
+    .top-nav { padding: 0 16px; }
+    .nav-center { display: none; }
+    .home-hero { padding: 32px 20px 40px; }
+    .pillars-grid { grid-template-columns: 1fr; padding: 0 16px 24px; }
+    .section-header { padding: 24px 16px 12px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .coordinator-card { flex-direction: column; }
+    .next-appt { flex-direction: column; align-items: flex-start; }
+    .back-btn { margin: 16px 16px 0; }
+    #app { padding-bottom: 72px; }
+  }
+
+  /* ── BOTTOM NAV (mobile) ── */
+  .bottom-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: white; border-top: 1px solid var(--border);
+    padding: 8px 0 env(safe-area-inset-bottom, 8px);
+    box-shadow: 0 -4px 20px rgba(26,95,110,0.08);
+  }
+  .bottom-nav-inner {
+    display: flex; justify-content: space-around; align-items: center;
+  }
+  .bnav-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px 12px; border: none; background: none; cursor: pointer;
+    color: var(--text-light); transition: color 0.2s; min-width: 56px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bnav-btn.active { color: var(--teal-dark); }
+  .bnav-btn svg { width: 22px; height: 22px; stroke-width: 1.5; }
+  .bnav-btn span { font-size: 10px; letter-spacing: 0.5px; font-weight: 500; }
+  .bnav-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--teal); margin-top: 2px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .bnav-btn.active .bnav-dot { opacity: 1; }
+  @media (max-width: 768px) { .bottom-nav { display: block; } }
+
+  /* ── PAGE TRANSITIONS ── */
+  .page {
+    animation: none;
+  }
+  .page.active {
+    animation: fadeSlideIn 0.22s ease both;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TAP ACTIVE STATE ── */
+  .pillar-card:active, .cita-card:active, .guia-card:active,
+  .service-item:active, .patient-card:active, .contact-card:active,
+  .appt-cta:active, .coord-btn:active, .back-btn:active,
+  .contact-submit:active, .bnav-btn:active {
+    transform: scale(0.97);
+    opacity: 0.82;
+    transition: transform 0.08s, opacity 0.08s;
+  }
+
+  /* ── ARTICLE PAGE ── */
+  #page-articulo {
+    background: var(--white);
+  }
+  .article-hero {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 72px; position: relative;
+  }
+  .article-meta {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: 10px;
+  }
+  .article-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 300; line-height: 1.25;
+    margin-bottom: 6px; color: var(--text-dark);
+  }
+  .article-intro {
+    font-size: 15px; color: var(--teal-dark); font-style: italic;
+    font-family: 'Cormorant Garamond', serif; margin-bottom: 24px; line-height: 1.5;
+  }
+  .article-body {
+    font-size: 14px; color: var(--text-dark); line-height: 1.85;
+    background: var(--white);
+  }
+  .article-body h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500;
+    color: var(--teal-dark); margin: 28px 0 10px;
+    border-bottom: 1px solid var(--border); padding-bottom: 6px;
+  }
+  .article-body p { margin-bottom: 16px; color: var(--text-dark); }
+  .article-body ul { padding-left: 20px; margin-bottom: 16px; }
+  .article-body li { margin-bottom: 8px; color: var(--text-dark); }
+  .article-body strong { color: var(--text-dark); font-weight: 600; }
+  .article-cta-bar {
+    margin-top: 36px; background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    border-radius: 16px; padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .article-cta-bar p { color: rgba(255,255,255,0.8); font-size: 13px; margin: 4px 0 0; }
+  .article-cta-bar strong { color: white; font-size: 16px; display: block; font-weight: 500; }
+
+
+  /* ── SUGGESTED CARD — more prominent gold ── */
+  .pillar-card.status-suggested {
+    background: linear-gradient(135deg, #fffdf5 0%, #fff7dc 100%);
+    border-left: 4px solid var(--gold);
+    border-top: 1px solid #e8d080;
+    border-right: 1px solid #e8d080;
+    border-bottom: 1px solid #e8d080;
+    opacity: 1;
+    box-shadow: 0 4px 20px rgba(196,169,106,0.15);
+  }
+  .pillar-card.status-suggested:hover {
+    box-shadow: 0 8px 32px rgba(196,169,106,0.28);
+    transform: translateY(-3px);
+  }
+  .pillar-card.status-suggested:active {
+    transform: scale(0.97); opacity: 0.88;
+  }
+  .pillar-card.status-suggested .pillar-name { color: #7a5c10; }
+  .pillar-card.status-suggested .pillar-desc { color: #9a7a30; }
+  .badge-suggested {
+    background: #f5e4a0; color: #7a5c10;
+    font-weight: 600;
+  }
+  /* pulse ring on suggested */
+  .pillar-card.status-suggested::after {
+    content: '';
+    position: absolute; inset: -2px; border-radius: 20px;
+    border: 2px solid var(--gold);
+    opacity: 0; animation: pulse-gold 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse-gold {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.01); }
+  }
+  /* inactive clearly muted */
+  .pillar-card.status-inactive {
+    border-left: 3px solid #d8d8d8;
+    opacity: 0.55;
+    filter: grayscale(0.3);
+  }
+  .pillar-card.status-inactive:hover {
+    opacity: 0.75; filter: none;
+    border-color: var(--teal-light);
+  }
+</style>
+<script>
+// Load Google Fonts async — app works offline without them
+(function(){
+  if (!navigator.onLine) return;
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap';
+  document.head.appendChild(l);
+})();
+</script>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen">
+  <div class="lock-brand">
+    <div class="wordmark">Harmony</div>
+    <div class="sub">Equilibrio · Imagen · Longevidad</div>
+    <div class="hcb-tag">Grupo HCB Hospitales</div>
+  </div>
+  <!-- lang picker on lock screen -->
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+    <button onclick="setLockLang('ES')" class="lock-lang-btn" id="ll-ES">🇪🇸 ES</button>
+    <button onclick="setLockLang('EN')" class="lock-lang-btn" id="ll-EN">🇬🇧 EN</button>
+    <button onclick="setLockLang('NL')" class="lock-lang-btn" id="ll-NL">🇳🇱 NL</button>
+    <button onclick="setLockLang('DE')" class="lock-lang-btn" id="ll-DE">🇩🇪 DE</button>
+  </div>
+  <div class="lock-divider"></div>
+  <div>
+    <div class="lock-prompt" id="lock-prompt">Selecciona tu perfil para continuar</div>
+    <div class="patient-cards">
+      <div class="patient-card" onclick="login('margaret')">
+        <div class="avatar">MV</div>
+        <div class="p-name">Margaret van der Berg</div>
+        <div class="p-center">HCB Benidorm</div>
+        <div class="p-pin">Longevidad · Estética</div>
+      </div>
+      <div class="patient-card" onclick="login('james')">
+        <div class="avatar">JT</div>
+        <div class="p-name">James Thornton</div>
+        <div class="p-center">HCB Dénia</div>
+        <div class="p-pin">Salud Hormonal · Capilar</div>
+      </div>
+      <div class="patient-card" onclick="login('ana')">
+        <div class="avatar">AL</div>
+        <div class="p-name">Ana Lorente</div>
+        <div class="p-center">Policlínica Calpe</div>
+        <div class="p-pin">Cirugía · Med. Estética</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- NAV -->
+  <nav class="top-nav">
+    <div class="nav-brand">HARM<span>O</span>NY</div>
+    <div class="nav-center">
+      <button class="nav-btn active" onclick="showPage('home', this)">Inicio</button>
+      <button class="nav-btn" onclick="showPage('programa', this)">Mi Programa</button>
+      <button class="nav-btn" onclick="showPage('citas', this)">Citas</button>
+      <button class="nav-btn" onclick="showPage('guia', this)">Guía</button>
+      <button class="nav-btn" onclick="showPage('contacto', this)">Contacto</button>
+    </div>
+    <div class="nav-user">
+      <select id="lang-select" onchange="setLang(this.value)" style="font-size:12px;border:1px solid var(--border);border-radius:8px;padding:5px 8px;background:white;color:var(--text-mid);cursor:pointer;outline:none;font-family:'Inter',sans-serif">
+        <option value="ES">🇪🇸 ES</option>
+        <option value="EN">🇬🇧 EN</option>
+        <option value="NL">🇳🇱 NL</option>
+        <option value="DE">🇩🇪 DE</option>
+      </select>
+      <div class="nav-avatar" id="nav-avatar">M</div>
+      <span class="nav-name" id="nav-name">Margaret</span>
+      <button class="logout-btn" id="logout-btn" onclick="logout()">Salir</button>
+    </div>
+  </nav>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" id="bnav-home" onclick="showPage('home',null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span><div class="bnav-dot"></div>
+      </button>
+      <button class="bnav-btn" id="bnav-programa" onclick="showPage('programa',null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Programa</span><div class="bnav-dot"></div>
+      </button>
+      <button class="bnav-btn" id="bnav-citas" onclick="showPage('citas',null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Citas</span><div class="bnav-dot"></div>
+      </button>
+      <button class="bnav-btn" id="bnav-guia" onclick="showPage('guia',null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Guía</span><div class="bnav-dot"></div>
+      </button>
+      <button class="bnav-btn" id="bnav-contacto" onclick="showPage('contacto',null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span id="bnav-contact-label">Contacto</span><div class="bnav-dot"></div>
+      </button>
+      <button class="bnav-btn" id="bnav-lang" onclick="cycleLang()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        <span id="bnav-lang-label">ES</span><div class="bnav-dot" style="display:none"></div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-greeting">Bienvenida de nuevo</div>
+      <div class="hero-name" id="hero-name">Margaret</div>
+      <div class="hero-subtitle" id="hero-subtitle">Tu programa Harmony · HCB Benidorm</div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+
+    <div class="next-appt" id="next-appt"></div>
+
+    <div class="section-header">
+      <div>
+        <div class="section-title">Tu programa 360°</div>
+        <div class="section-sub">Áreas activas y sugeridas</div>
+      </div>
+    </div>
+
+    <div class="pillars-grid" id="pillars-grid"></div>
+
+    <div class="coordinator-section" id="coordinator-section"></div>
+  </div>
+
+  <!-- MI PROGRAMA -->
+  <div class="page" id="page-programa">
+    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Inicio</button>
+    <div class="programa-container">
+      <div class="plan-header">
+        <div class="plan-progress-ring">
+          <svg width="80" height="80" class="ring-svg">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#e8f4f7" stroke-width="6"/>
+            <circle id="prog-ring" cx="40" cy="40" r="32" fill="none" stroke="#2a8a9f" stroke-width="6"
+              stroke-dasharray="201" stroke-dashoffset="100" stroke-linecap="round"/>
+          </svg>
+          <div style="text-align:center;margin-top:-62px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--teal-dark)" id="prog-pct">—</div>
+        </div>
+        <div class="plan-text">
+          <div class="plan-title" id="prog-title">Plan Harmony · Synergy</div>
+          <div class="plan-desc" id="prog-desc">Programa personalizado activo. Tu coordinadora supervisa tu evolución de forma continua y coordina todos los especialistas de tu plan.</div>
+        </div>
+      </div>
+      <div class="services-list" id="services-list"></div>
+    </div>
+  </div>
+
+  <!-- PILLAR DETAIL (sugerido / disponible) -->
+  <div class="page" id="page-pillar">
+    <button class="back-btn" id="pillar-back-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver</button>
+    <div class="programa-container" id="pillar-detail-content"></div>
+  </div>
+
+  <!-- ARTÍCULO GUÍA -->
+  <div class="page" id="page-articulo" style="background:white;min-height:100vh">
+    <button class="back-btn" onclick="showPage('guia',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Guía</button>
+    <div style="padding: 0 24px 48px; max-width: 720px; margin: 0 auto; background: white;">
+      <div class="article-hero guia-thumb" id="art-thumb" style="border-radius:18px;margin-top:20px">
+        <span id="art-icon"></span>
+      </div>
+      <div style="margin-top:28px">
+        <div class="article-meta" id="art-area"></div>
+        <div class="article-title" id="art-title"></div>
+        <div class="article-intro" id="art-intro"></div>
+        <div class="article-body" id="art-body"></div>
+        <div class="article-cta-bar">
+          <div><strong>¿Tienes dudas sobre este tema?</strong><p>Tu coordinadora puede orientarte en tu próxima visita o por mensaje.</p></div>
+          <button class="contact-submit" style="width:auto;padding:12px 24px" onclick="showPage('contacto',null)">Contactar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITAS -->
+  <div class="page" id="page-citas">
+    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Inicio</button>
+    <div class="citas-container">
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:24px;">Próximas citas</div>
+      <div class="citas-upcoming" id="citas-list"></div>
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:16px;color:var(--text-mid)">Historial reciente</div>
+      <div class="citas-upcoming" id="historial-list"></div>
+    </div>
+  </div>
+
+  <!-- GUÍA -->
+  <div class="page" id="page-guia">
+    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Inicio</button>
+    <div class="guia-container">
+      <div class="section-header" style="padding:0 0 24px;">
+        <div>
+          <div class="section-title">Guía Harmony</div>
+          <div class="section-sub">Contenido preparado para ti por tu equipo</div>
+        </div>
+      </div>
+      <div class="guia-grid" id="guia-grid"></div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="page" id="page-contacto">
+    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Inicio</button>
+    <div class="contact-container">
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:24px;">Contacto y solicitudes</div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <div class="contact-title">Escribe a tu coordinadora</div>
+          <div class="contact-desc">Tu coordinadora personal responde en menos de 24h. Para urgencias, llama directamente a tu centro.</div>
+          <div class="contact-form-group">
+            <label class="contact-label">Asunto</label>
+            <select class="contact-select">
+              <option>Pregunta sobre mi tratamiento</option>
+              <option>Solicitar cita</option>
+              <option>Información sobre nueva área</option>
+              <option>Gestión administrativa</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="contact-form-group">
+            <label class="contact-label">Mensaje</label>
+            <textarea class="contact-textarea" placeholder="Escribe tu consulta aquí…"></textarea>
+          </div>
+          <button class="contact-submit" onclick="showToast('Mensaje enviado. Tu coordinadora te responderá en breve.')">Enviar mensaje</button>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📅</div>
+          <div class="contact-title">Solicitar nueva cita</div>
+          <div class="contact-desc">Indica el área y disponibilidad y tu coordinadora confirmará la cita en la agenda.</div>
+          <div class="contact-form-group">
+            <label class="contact-label">Área</label>
+            <select class="contact-select">
+              <option>Longevidad</option>
+              <option>Salud Hormonal</option>
+              <option>Medicina Estética</option>
+              <option>Estética · Aparatología</option>
+              <option>Cirugía Plástica</option>
+              <option>Salud Capilar</option>
+              <option>Composición Corporal</option>
+            </select>
+          </div>
+          <div class="contact-form-group">
+            <label class="contact-label">Preferencia horaria</label>
+            <select class="contact-select">
+              <option>Mañana (9h – 13h)</option>
+              <option>Tarde (15h – 19h)</option>
+              <option>Sin preferencia</option>
+            </select>
+          </div>
+          <div class="contact-form-group">
+            <label class="contact-label">Semana preferida</label>
+            <input type="week" class="contact-input">
+          </div>
+          <button class="contact-submit" onclick="showToast('Solicitud recibida. Confirmaremos tu cita en breve.')">Solicitar cita</button>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">✨</div>
+          <div class="contact-title">Quiero conocer más áreas</div>
+          <div class="contact-desc">Solicita información sobre áreas que aún no forman parte de tu programa. Sin compromiso.</div>
+          <div class="contact-form-group">
+            <label class="contact-label">Me interesa</label>
+            <select class="contact-select">
+              <option>Longevidad y Well-Aging</option>
+              <option>Salud Hormonal</option>
+              <option>Cirugía Plástica</option>
+              <option>Salud Capilar</option>
+              <option>Control de Peso</option>
+              <option>Medicina Estética</option>
+            </select>
+          </div>
+          <div class="contact-form-group">
+            <label class="contact-label">¿Qué te gustaría conseguir?</label>
+            <textarea class="contact-textarea" placeholder="Cuéntanos tu objetivo…"></textarea>
+          </div>
+          <button class="contact-submit" onclick="showToast('Gracias. Tu coordinadora te contactará con información personalizada.')">Solicitar información</button>
+        </div>
+
+        <div class="contact-card" style="background:linear-gradient(135deg,var(--teal-dark),var(--teal));border:none;">
+          <div class="contact-icon">📞</div>
+          <div class="contact-title" style="color:white;">Contacto directo</div>
+          <div class="contact-desc" style="color:rgba(255,255,255,0.7)">Para consultas urgentes o si prefieres hablar directamente con tu centro.</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;border:1px solid rgba(255,255,255,0.15)">
+              <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px">HCB Benidorm</div>
+              <div style="color:white;font-size:16px;font-weight:500">+34 965 XXX XXX</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;border:1px solid rgba(255,255,255,0.15)">
+              <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px">Coordinadora directa</div>
+              <div style="color:white;font-size:14px">harmony@hcbhospitales.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const PATIENTS = {
+  margaret: {
+    name: 'Margaret', fullName: 'Margaret van der Berg',
+    gender: 'F', lang: 'NL',
+    center: 'HCB Benidorm', initials: 'MV',
+    plan: 'Harmony Synergy · Semestral',
+    planProgress: 65,
+    coordinator: { name: 'Laura Sánchez', role: 'Coordinadora Harmony · Benidorm', initials: 'LS' },
+    stats: [
+      { label: 'Sesiones completadas', value: '8', detail: 'desde enero 2026' },
+      { label: 'Próxima cita', value: '27 Jun', detail: 'Medicina Estética' },
+      { label: 'Áreas activas', value: '3', detail: 'de 7 pilares' }
+    ],
+    nextAppt: { icon: '💉', title: 'Medicina Estética · Facial', meta: 'Viernes 27 junio · 11:00h · Dra. Ramírez · HCB Benidorm' },
+    pillars: [
+      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'active', desc: 'Programa Executive Longevity activo con seguimiento trimestral.', tags: ['Analítica avanzada', 'Nutrición precisión', 'Infusiones IV'] },
+      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'active', desc: 'Tratamientos no invasivos y aparatología activos.', tags: ['Aparatología', 'Post-operatorio', 'Hidratación IV'] },
+      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'active', desc: 'Tratamiento facial con protocolo bioestimulador activo.', tags: ['Toxina botulínica', 'Rellenos', 'Bioestimuladores'] },
+      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'suggested', desc: 'Recomendado por tu médico de longevidad. Diagnóstico inicial gratuito.', tags: ['Menopausia', 'Perimenopausia', 'Diagnóstico hormonal'], gold: true },
+      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['PRP capilar', 'Diagnóstico tricológico'] },
+      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Cirugía facial', 'Mamaria', 'Corporal'] },
+      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['GLP-1', 'Nutrición', 'Seguimiento metabólico'] }
+    ],
+    services: [
+      { icon: '⏳', name: 'Longevidad · Executive Program', detail: 'Siguiente revisión trimestral · Julio 2026', status: 'active' },
+      { icon: '✨', name: 'Estética · Aparatología facial', detail: 'Sesión 4 de 6 · Próxima: 15 Jul', status: 'active' },
+      { icon: '💉', name: 'Medicina Estética · Facial', detail: 'Protocolo bioestimulador · Próxima: 27 Jun', status: 'active' },
+      { icon: '⚖️', name: 'Salud Hormonal', detail: 'Pendiente de confirmar fecha inicial', status: 'pending' }
+    ],
+    citas: [
+      { day: '27', month: 'Jun', title: 'Medicina Estética · Facial', meta: 'Dra. Ramírez · 11:00h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
+      { day: '15', month: 'Jul', title: 'Estética · Aparatología', meta: 'Laura Sánchez · 10:30h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
+      { day: '08', month: 'Ago', title: 'Revisión Longevidad', meta: 'Dr. Morales · 12:00h · HCB Benidorm', chip: 'Pendiente', chipClass: 'chip-pending' },
+      { day: '—', month: 'Pronto', title: 'Salud Hormonal · Primera consulta', meta: 'Pendiente de asignación · Tu coordinadora te contactará', chip: 'Por confirmar', chipClass: 'chip-pending' }
+    ],
+    historial: [
+      { day: '03', month: 'Jun', title: 'Infusión IV · Vitamínica', meta: 'Enfermería Harmony · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' },
+      { day: '20', month: 'May', title: 'Consulta Longevidad inicial', meta: 'Dr. Morales · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' }
+    ],
+    guia: [
+      { area: 'Longevidad', title: 'Tu edad biológica vs. cronológica', text: 'Descubre qué determina cómo envejece realmente tu cuerpo y qué factores están en tu mano modificar.', thumb: 'longevidad', isNew: true },
+      { area: 'Medicina Estética', title: 'Bioestimuladores: qué esperar', text: 'Guía completa del protocolo que estás siguiendo: cómo funciona, qué notarás y cuándo.', thumb: 'estetica' },
+      { area: 'Salud Hormonal', title: 'Perimenopausia: señales tempranas', text: 'Lo que tu cuerpo intenta decirte años antes de la menopausia y por qué actuar ahora marca la diferencia.', thumb: 'hormonal', isNew: true },
+      { area: 'Estética', title: 'Aparatología de última generación', text: 'Cómo funciona la tecnología de radiofrecuencia y por qué el resultado mejora con cada sesión.', thumb: 'estetica' }
+    ]
+  },
+  james: {
+    name: 'James', fullName: 'James Thornton',
+    gender: 'M', lang: 'EN',
+    center: 'HCB Dénia', initials: 'JT',
+    plan: 'Harmony Essential · Trimestral',
+    planProgress: 40,
+    coordinator: { name: 'Carmen Blasco', role: 'Coordinadora Harmony · Dénia', initials: 'CB' },
+    stats: [
+      { label: 'Sesiones completadas', value: '3', detail: 'desde marzo 2026' },
+      { label: 'Próxima cita', value: '02 Jul', detail: 'Salud Hormonal' },
+      { label: 'Áreas activas', value: '2', detail: 'de 7 pilares' }
+    ],
+    nextAppt: { icon: '⚖️', title: 'Salud Hormonal · Revisión TRT', meta: 'Miércoles 2 julio · 10:00h · Dr. García · HCB Dénia' },
+    pillars: [
+      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'active', desc: 'Protocolo TRT activo con seguimiento mensual.', tags: ['TRT', 'Andrología', 'Diagnóstico hormonal'] },
+      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'active', desc: 'Sesiones de PRP capilar en curso.', tags: ['PRP capilar', 'Diagnóstico tricológico', 'Mesoterapia'] },
+      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'suggested', desc: 'Complemento natural a tu protocolo hormonal.', tags: ['Analítica avanzada', 'Nutrición precisión'], gold: true },
+      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'suggested', desc: 'Tratamientos específicos para hombre disponibles.', tags: ['Facial hombre', 'Corporal', 'Urología estética'], gold: true },
+      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Aparatología', 'No invasivos'] },
+      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Facial', 'Corporal'] },
+      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Metabólico', 'GLP-1'] }
+    ],
+    services: [
+      { icon: '⚖️', name: 'Salud Hormonal · TRT', detail: 'Revisión mensual · Próxima: 2 Jul', status: 'active' },
+      { icon: '🌿', name: 'PRP Capilar', detail: 'Sesión 2 de 4 · Próxima: 18 Jul', status: 'active' }
+    ],
+    citas: [
+      { day: '02', month: 'Jul', title: 'Salud Hormonal · Revisión TRT', meta: 'Dr. García · 10:00h · HCB Dénia', chip: 'Confirmada', chipClass: 'chip-confirmed' },
+      { day: '18', month: 'Jul', title: 'PRP Capilar · Sesión 2', meta: 'Dr. Fernández · 11:30h · HCB Dénia', chip: 'Confirmada', chipClass: 'chip-confirmed' }
+    ],
+    historial: [
+      { day: '15', month: 'Jun', title: 'PRP Capilar · Sesión 1', meta: 'Dr. Fernández · HCB Dénia', chip: 'Completada', chipClass: 'chip-confirmed' },
+      { day: '10', month: 'May', title: 'Consulta Hormonal inicial', meta: 'Dr. García · HCB Dénia', chip: 'Completada', chipClass: 'chip-confirmed' }
+    ],
+    guia: [
+      { area: 'Salud Hormonal', title: 'TRT: lo que nadie te explica', text: 'Guía completa del protocolo de terapia hormonal masculina. Qué cambios notar y en qué plazos.', thumb: 'hormonal', isNew: true },
+      { area: 'Salud Capilar', title: 'PRP capilar: el ciclo de recuperación', text: 'Por qué el PRP necesita varias sesiones y cómo potenciar los resultados entre visitas.', thumb: 'capilar' },
+      { area: 'Longevidad', title: 'Salud hormonal y longevidad', text: 'La conexión directa entre tu equilibrio hormonal y cómo envejeces. Por qué tratar uno mejora el otro.', thumb: 'longevidad' }
+    ]
+  },
+  ana: {
+    name: 'Ana', fullName: 'Ana Lorente',
+    gender: 'F', lang: 'ES',
+    center: 'Policlínica Calpe', initials: 'AL',
+    plan: 'Harmony Longevity · Anual',
+    planProgress: 82,
+    coordinator: { name: 'Marta Pérez', role: 'Coordinadora Harmony · Calpe', initials: 'MP' },
+    stats: [
+      { label: 'Sesiones completadas', value: '14', detail: 'desde octubre 2025' },
+      { label: 'Próxima cita', value: '25 Jun', detail: 'Post-operatorio' },
+      { label: 'Áreas activas', value: '4', detail: 'de 7 pilares' }
+    ],
+    nextAppt: { icon: '🏥', title: 'Post-operatorio Mamaria · Revisión', meta: 'Miércoles 25 junio · 09:30h · Dra. Torres · HCB Benidorm' },
+    pillars: [
+      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'active', desc: 'Post-operatorio mamaria en seguimiento activo.', tags: ['Cirugía mamaria', 'Post-op activo', 'Seguimiento'] },
+      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'active', desc: 'Protocolo facial y corporal activo. Específico mujer.', tags: ['Gineo-estética', 'Facial', 'Corporal'] },
+      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'active', desc: 'Tratamientos post-operatorios y aparatología.', tags: ['Post-operatorio', 'Drenaje', 'Aparatología'] },
+      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'active', desc: 'Control metabólico y nutricional integrado.', tags: ['Nutrición precisión', 'Seguimiento metabólico'] },
+      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'suggested', desc: 'Recomendado post-cirugía para optimizar recuperación.', tags: ['PCOS', 'Equilibrio hormonal'], gold: true },
+      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'inactive', desc: 'Disponible en tu plan Longevidad.', tags: ['Analítica avanzada', 'Well-Aging'] },
+      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['PRP capilar'] }
+    ],
+    services: [
+      { icon: '🏥', name: 'Cirugía Plástica · Post-op activo', detail: 'Revisión semanal hasta 15 Jul · Dra. Torres', status: 'active' },
+      { icon: '💉', name: 'Medicina Estética · Facial y corporal', detail: 'Protocolo mujer activo · Próxima: 10 Jul', status: 'active' },
+      { icon: '✨', name: 'Estética · Post-operatorio', detail: 'Drenaje linfático · Sesión 5 de 8', status: 'active' },
+      { icon: '📊', name: 'Composición Corporal', detail: 'Revisión nutricional mensual · 20 Jul', status: 'active' }
+    ],
+    citas: [
+      { day: '25', month: 'Jun', title: 'Post-op Mamaria · Revisión', meta: 'Dra. Torres · 09:30h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
+      { day: '02', month: 'Jul', title: 'Estética · Drenaje linfático', meta: 'Policlínica Calpe · 11:00h', chip: 'Confirmada', chipClass: 'chip-confirmed' },
+      { day: '10', month: 'Jul', title: 'Medicina Estética · Facial', meta: 'Policlínica Calpe · 10:00h', chip: 'Pendiente', chipClass: 'chip-pending' }
+    ],
+    historial: [
+      { day: '18', month: 'Jun', title: 'Post-op · Revisión semana 2', meta: 'Dra. Torres · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' },
+      { day: '11', month: 'Jun', title: 'Post-op · Revisión semana 1', meta: 'Dra. Torres · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' }
+    ],
+    guia: [
+      { area: 'Cirugía Plástica', title: 'Tu recuperación semana a semana', text: 'Qué esperar en cada fase del post-operatorio y cómo optimizar tus resultados desde casa.', thumb: 'cirugia', isNew: true },
+      { area: 'Estética', title: 'Drenaje linfático post-cirugía', text: 'Por qué es fundamental y cómo complementa el trabajo del quirófano en tu recuperación.', thumb: 'estetica' },
+      { area: 'Composición Corporal', title: 'Nutrición para la cicatrización', text: 'Los nutrientes clave que aceleran la regeneración tisular después de la cirugía.', thumb: 'composicion', isNew: true },
+      { area: 'Medicina Estética', title: 'Gineo-estética: el protocolo mujer', text: 'Cómo la medicina estética facial y ginecológica trabajan juntas para un resultado global.', thumb: 'estetica' }
+    ]
+  }
+};
+
+let currentPatient = null;
+
+let currentLang = 'ES';
+
+const T = {
+  ES: {
+    selectProfile: 'Selecciona tu perfil para continuar',
+    welcomeBack: 'Bienvenida de nuevo',
+    welcomeBackM: 'Bienvenido de nuevo',
+    yourProgram: 'Tu programa Harmony',
+    program360: 'Tu programa 360°',
+    activeAndSuggested: 'Áreas activas y sugeridas',
+    nextAppt: 'Tu próxima cita',
+    seeAllAppts: 'Ver todas las citas',
+    yourCoord: 'Tu coordinadora personal',
+    sendEmail: 'Enviar email',
+    whatsapp: 'WhatsApp',
+    navHome: 'Inicio', navProgram: 'Programa', navAppts: 'Citas', navGuide: 'Guía', navContact: 'Contacto',
+    logout: 'Salir',
+    active: 'Activo', suggested: 'Sugerido', available: 'Disponible',
+    upcomingAppts: 'Próximas citas', recentHistory: 'Historial reciente',
+    confirmed: 'Confirmada', pending: 'Pendiente', completed: 'Completada', toConfirm: 'Por confirmar',
+    guideTitle: 'Guía Harmony', guideSubtitle: 'Contenido preparado para ti por tu equipo',
+    contactTitle: 'Contacto y solicitudes',
+    msgCoord: 'Escribe a tu coordinadora', requestAppt: 'Solicitar nueva cita', knowMore: 'Quiero conocer más áreas',
+    send: 'Enviar mensaje', request: 'Solicitar cita', requestInfo: 'Solicitar información',
+    backHome: 'Inicio', backGuide: 'Guía', back: 'Volver',
+    recommended: 'Recomendado para ti', suggestedByTeam: 'Área sugerida por tu equipo', availableInPlan: 'Área disponible en tu plan',
+    whatItAdds: '¿Qué aporta a tu programa?', includedServices: 'Servicios incluidos',
+    interestedCTA: '¿Te interesa incorporar esta área?', interestedDesc: 'Tu coordinadora te explica cómo integrarlo en tu programa actual, sin compromiso.',
+    articleCTA: '¿Tienes dudas sobre este tema?', articleCTADesc: 'Tu coordinadora puede orientarte en tu próxima visita o por mensaje.',
+    contact: 'Contactar', newBadge: 'Nuevo',
+    sessionsCompleted: 'Sesiones completadas', nextApptStat: 'Próxima cita', activeAreas: 'Áreas activas',
+  },
+  EN: {
+    selectProfile: 'Select your profile to continue',
+    welcomeBack: 'Welcome back',
+    welcomeBackM: 'Welcome back',
+    yourProgram: 'Your Harmony programme',
+    program360: 'Your 360° programme',
+    activeAndSuggested: 'Active and suggested areas',
+    nextAppt: 'Your next appointment',
+    seeAllAppts: 'See all appointments',
+    yourCoord: 'Your personal coordinator',
+    sendEmail: 'Send email',
+    whatsapp: 'WhatsApp',
+    navHome: 'Home', navProgram: 'Programme', navAppts: 'Appointments', navGuide: 'Guide', navContact: 'Contact',
+    logout: 'Sign out',
+    active: 'Active', suggested: 'Suggested', available: 'Available',
+    upcomingAppts: 'Upcoming appointments', recentHistory: 'Recent history',
+    confirmed: 'Confirmed', pending: 'Pending', completed: 'Completed', toConfirm: 'To confirm',
+    guideTitle: 'Harmony Guide', guideSubtitle: 'Content prepared for you by your team',
+    contactTitle: 'Contact & requests',
+    msgCoord: 'Message your coordinator', requestAppt: 'Request an appointment', knowMore: 'I want to know more areas',
+    send: 'Send message', request: 'Request appointment', requestInfo: 'Request information',
+    backHome: 'Home', backGuide: 'Guide', back: 'Back',
+    recommended: 'Recommended for you', suggestedByTeam: 'Area suggested by your team', availableInPlan: 'Area available in your plan',
+    whatItAdds: 'What does it add to your programme?', includedServices: 'Included services',
+    interestedCTA: 'Interested in adding this area?', interestedDesc: 'Your coordinator will explain how to integrate it into your current programme, with no commitment.',
+    articleCTA: 'Questions about this topic?', articleCTADesc: 'Your coordinator can guide you at your next visit or by message.',
+    contact: 'Contact', newBadge: 'New',
+    sessionsCompleted: 'Sessions completed', nextApptStat: 'Next appointment', activeAreas: 'Active areas',
+  },
+  NL: {
+    selectProfile: 'Selecteer uw profiel om door te gaan',
+    welcomeBack: 'Welkom terug',
+    welcomeBackM: 'Welkom terug',
+    yourProgram: 'Uw Harmony programma',
+    program360: 'Uw 360° programma',
+    activeAndSuggested: 'Actieve en aanbevolen gebieden',
+    nextAppt: 'Uw volgende afspraak',
+    seeAllAppts: 'Alle afspraken bekijken',
+    yourCoord: 'Uw persoonlijke coördinator',
+    sendEmail: 'E-mail sturen',
+    whatsapp: 'WhatsApp',
+    navHome: 'Start', navProgram: 'Programma', navAppts: 'Afspraken', navGuide: 'Gids', navContact: 'Contact',
+    logout: 'Uitloggen',
+    active: 'Actief', suggested: 'Aanbevolen', available: 'Beschikbaar',
+    upcomingAppts: 'Komende afspraken', recentHistory: 'Recente geschiedenis',
+    confirmed: 'Bevestigd', pending: 'In behandeling', completed: 'Voltooid', toConfirm: 'Te bevestigen',
+    guideTitle: 'Harmony Gids', guideSubtitle: 'Inhoud speciaal voor u samengesteld door uw team',
+    contactTitle: 'Contact & verzoeken',
+    msgCoord: 'Bericht aan uw coördinator', requestAppt: 'Afspraak aanvragen', knowMore: 'Meer gebieden ontdekken',
+    send: 'Bericht sturen', request: 'Afspraak aanvragen', requestInfo: 'Informatie aanvragen',
+    backHome: 'Start', backGuide: 'Gids', back: 'Terug',
+    recommended: 'Aanbevolen voor u', suggestedByTeam: 'Gebied aanbevolen door uw team', availableInPlan: 'Gebied beschikbaar in uw plan',
+    whatItAdds: 'Wat voegt dit toe aan uw programma?', includedServices: 'Inbegrepen diensten',
+    interestedCTA: 'Interesse in dit gebied?', interestedDesc: 'Uw coördinator legt uit hoe u dit in uw huidige programma kunt integreren, vrijblijvend.',
+    articleCTA: 'Vragen over dit onderwerp?', articleCTADesc: 'Uw coördinator kan u begeleiden bij uw volgende bezoek of via een bericht.',
+    contact: 'Contact', newBadge: 'Nieuw',
+    sessionsCompleted: 'Voltooide sessies', nextApptStat: 'Volgende afspraak', activeAreas: 'Actieve gebieden',
+  },
+  DE: {
+    selectProfile: 'Profil auswählen um fortzufahren',
+    welcomeBack: 'Willkommen zurück',
+    welcomeBackM: 'Willkommen zurück',
+    yourProgram: 'Ihr Harmony Programm',
+    program360: 'Ihr 360° Programm',
+    activeAndSuggested: 'Aktive und empfohlene Bereiche',
+    nextAppt: 'Ihr nächster Termin',
+    seeAllAppts: 'Alle Termine anzeigen',
+    yourCoord: 'Ihre persönliche Koordinatorin',
+    sendEmail: 'E-Mail senden',
+    whatsapp: 'WhatsApp',
+    navHome: 'Start', navProgram: 'Programm', navAppts: 'Termine', navGuide: 'Ratgeber', navContact: 'Kontakt',
+    logout: 'Abmelden',
+    active: 'Aktiv', suggested: 'Empfohlen', available: 'Verfügbar',
+    upcomingAppts: 'Bevorstehende Termine', recentHistory: 'Letzte Aktivität',
+    confirmed: 'Bestätigt', pending: 'Ausstehend', completed: 'Abgeschlossen', toConfirm: 'Zu bestätigen',
+    guideTitle: 'Harmony Ratgeber', guideSubtitle: 'Für Sie zusammengestellte Inhalte von Ihrem Team',
+    contactTitle: 'Kontakt & Anfragen',
+    msgCoord: 'Nachricht an Koordinatorin', requestAppt: 'Termin anfragen', knowMore: 'Weitere Bereiche entdecken',
+    send: 'Nachricht senden', request: 'Termin anfragen', requestInfo: 'Informationen anfragen',
+    backHome: 'Start', backGuide: 'Ratgeber', back: 'Zurück',
+    recommended: 'Für Sie empfohlen', suggestedByTeam: 'Von Ihrem Team empfohlener Bereich', availableInPlan: 'In Ihrem Plan verfügbarer Bereich',
+    whatItAdds: 'Was bringt es Ihrem Programm?', includedServices: 'Enthaltene Leistungen',
+    interestedCTA: 'Interesse an diesem Bereich?', interestedDesc: 'Ihre Koordinatorin erklärt Ihnen unverbindlich, wie Sie es in Ihr aktuelles Programm integrieren können.',
+    articleCTA: 'Fragen zu diesem Thema?', articleCTADesc: 'Ihre Koordinatorin kann Sie beim nächsten Besuch oder per Nachricht beraten.',
+    contact: 'Kontakt', newBadge: 'Neu',
+    sessionsCompleted: 'Abgeschlossene Sitzungen', nextApptStat: 'Nächster Termin', activeAreas: 'Aktive Bereiche',
+  }
+};
+
+function t(key) { return (T[currentLang] || T.ES)[key] || T.ES[key] || key; }
+
+const LANG_ORDER = ['ES','EN','NL','DE'];
+
+function setLockLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lock-lang-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('ll-' + lang);
+  if (btn) btn.classList.add('active');
+  const promptMap = { ES:'Selecciona tu perfil para continuar', EN:'Select your profile to continue', NL:'Selecteer uw profiel om door te gaan', DE:'Profil auswählen um fortzufahren' };
+  document.getElementById('lock-prompt').textContent = promptMap[lang] || promptMap.ES;
+  if (document.getElementById('lang-select')) document.getElementById('lang-select').value = lang;
+  document.getElementById('bnav-lang-label').textContent = lang;
+}
+
+function cycleLang() {
+  const idx = LANG_ORDER.indexOf(currentLang);
+  const next = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
+  setLang(next);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  if (document.getElementById('lang-select')) document.getElementById('lang-select').value = lang;
+  document.getElementById('bnav-lang-label').textContent = lang;
+  document.querySelectorAll('.lock-lang-btn').forEach(b => b.classList.remove('active'));
+  const ll = document.getElementById('ll-' + lang);
+  if (ll) ll.classList.add('active');
+  applyLang();
+  if (currentPatient) renderApp();
+}
+
+function applyLang() {
+  const tl = T[currentLang] || T.ES;
+  // nav labels
+  const navBtns = document.querySelectorAll('.nav-btn');
+  if (navBtns.length >= 5) {
+    navBtns[0].textContent = tl.navHome;
+    navBtns[1].textContent = tl.navProgram;
+    navBtns[2].textContent = tl.navAppts;
+    navBtns[3].textContent = tl.navGuide;
+    navBtns[4].textContent = tl.navContact;
+  }
+  // bottom nav labels
+  const bnavSpans = document.querySelectorAll('.bnav-btn span');
+  const bnavKeys = ['navHome','navProgram','navAppts','navGuide','navContact'];
+  bnavSpans.forEach((s,i) => { if (bnavKeys[i]) s.textContent = tl[bnavKeys[i]]; });
+  // logout
+  const lb = document.getElementById('logout-btn');
+  if (lb) lb.textContent = tl.logout;
+  // lock screen prompt
+  const lp = document.querySelector('.lock-prompt');
+  if (lp) lp.textContent = tl.selectProfile;
+  // static page titles
+  const gt = document.querySelector('#page-guia .section-title');
+  if (gt) gt.textContent = tl.guideTitle;
+  const gs = document.querySelector('#page-guia .section-sub');
+  if (gs) gs.textContent = tl.guideSubtitle;
+  const ct = document.querySelector('#page-citas .section-title');
+  // these are rendered dynamically so renderApp handles them
+}
+
+function login(id) {
+  currentPatient = PATIENTS[id];
+  currentLang = currentPatient.lang || 'ES';
+  document.getElementById('lang-select').value = currentLang;
+  applyLang();
+  renderApp();
+  document.getElementById('lock-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  showPage('home', document.querySelector('.nav-btn'));
+}
+
+
+
+function logout() {
+  document.getElementById('lock-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  currentPatient = null;
+}
+
+const PAGE_ORDER = ['home','programa','citas','guia','contacto'];
+let swipeStartX = 0, swipeStartY = 0;
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // top nav
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const idx = PAGE_ORDER.indexOf(name);
+    if (idx >= 0) document.querySelectorAll('.nav-btn')[idx]?.classList.add('active');
+  }
+  // bottom nav
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  const bnavId = 'bnav-' + name;
+  if (document.getElementById(bnavId)) document.getElementById(bnavId).classList.add('active');
+}
+
+// Swipe navigation
+document.addEventListener('touchstart', e => {
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - swipeStartX;
+  const dy = e.changedTouches[0].clientY - swipeStartY;
+  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.8) return;
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  const currentName = activePage.id.replace('page-', '');
+  const idx = PAGE_ORDER.indexOf(currentName);
+  if (idx === -1) return; // pillar detail — no swipe
+  if (dx < 0 && idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1], null);
+  if (dx > 0 && idx > 0) showPage(PAGE_ORDER[idx - 1], null);
+}, { passive: true });
+
+
+function renderApp() {
+  const p = currentPatient;
+  const tl = T[currentLang] || T.ES;
+  // Nav
+  document.getElementById('nav-avatar').textContent = p.initials[0];
+  document.getElementById('nav-name').textContent = p.name;
+  // Hero
+  document.getElementById('hero-name').textContent = p.name;
+  document.getElementById('hero-subtitle').textContent = `${t('yourProgram')} · ${p.center}`;
+  const greetKey = p.gender === 'M' ? 'welcomeBackM' : 'welcomeBack';
+  document.querySelector('.hero-greeting').textContent = t(greetKey);
+  document.getElementById('hero-stats').innerHTML = p.stats.map(s => `
+    <div class="hero-stat">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-detail">${s.detail}</div>
+    </div>`).join('');
+  // Next appt
+  const a = p.nextAppt;
+  document.getElementById('next-appt').innerHTML = `
+    <div class="appt-icon">${a.icon}</div>
+    <div class="appt-info">
+      <div class="appt-label">${t('nextAppt')}</div>
+      <div class="appt-title">${a.title}</div>
+      <div class="appt-meta">${a.meta}</div>
+    </div>
+    <button class="appt-cta" onclick="showPage('citas', document.querySelectorAll('.nav-btn')[2])">${t('seeAllAppts')}</button>`;
+  // Section headers
+  document.querySelector('#page-home .section-title').textContent = t('program360');
+  document.querySelector('#page-home .section-sub').textContent = t('activeAndSuggested');
+  // Pillars
+  document.getElementById('pillars-grid').innerHTML = p.pillars.map(pi => `
+    <div class="pillar-card status-${pi.status}" onclick="openPillar('${pi.key}', '${pi.status}')">
+      <span class="pillar-badge badge-${pi.status}">${pi.status === 'active' ? t('active') : pi.status === 'suggested' ? t('suggested') : t('available')}</span>
+      <span class="pillar-icon">${pi.icon}</span>
+      <div class="pillar-name">${pi.name}</div>
+      <div class="pillar-desc">${pi.desc}</div>
+      <div class="pillar-treatments">
+        ${pi.tags.map(tag => `<span class="treatment-tag${pi.gold ? ' gold' : ''}">${tag}</span>`).join('')}
+      </div>
+    </div>`).join('');
+  // Coordinator
+  const c = p.coordinator;
+  document.getElementById('coordinator-section').innerHTML = `
+    <div class="coordinator-card">
+      <div class="coord-avatar">${c.initials}</div>
+      <div class="coord-info">
+        <div class="coord-label">${t('yourCoord')}</div>
+        <div class="coord-name">${c.name}</div>
+        <div class="coord-role">${c.role}</div>
+      </div>
+      <div class="coord-actions">
+        <button class="coord-btn primary" onclick="window.location.href='mailto:harmony@hcbhospitales.com'">${t('sendEmail')}</button>
+        <button class="coord-btn secondary" id="coord-wa-btn">${t('whatsapp')}</button>
+      </div>
+    </div>`;
+  document.getElementById('coord-wa-btn').addEventListener('click', function() {
+    const msg = encodeURIComponent('Hola, soy ' + p.name + ', paciente Harmony ' + p.center);
+    window.open('https://wa.me/34965000000?text=' + msg, '_blank');
+  });
+  // Citas page headers
+  document.querySelector('#page-citas .citas-container > .section-title').textContent = t('upcomingAppts');
+  // Guia page headers
+  document.querySelector('#page-guia .section-title').textContent = t('guideTitle');
+  document.querySelector('#page-guia .section-sub').textContent = t('guideSubtitle');
+  // Contact page title
+  document.querySelector('#page-contacto .contact-container > .section-title').textContent = t('contactTitle');
+  // Back buttons
+  document.querySelectorAll('.back-btn').forEach(b => {
+    if (b.dataset.target === 'home') b.childNodes[b.childNodes.length-1].textContent = t('backHome');
+    if (b.dataset.target === 'guia') b.childNodes[b.childNodes.length-1].textContent = t('backGuide');
+  });
+  // Programa
+  const pct = p.planProgress;
+  const offset = 201 - (201 * pct / 100);
+  document.getElementById('prog-ring').style.strokeDashoffset = offset;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-title').textContent = p.plan;
+  document.getElementById('services-list').innerHTML = p.services.map(s => `
+    <div class="service-item">
+      <div class="service-icon-wrap">${s.icon}</div>
+      <div>
+        <div class="service-name">${s.name}</div>
+        <div class="service-detail">${s.detail}</div>
+      </div>
+      <div class="service-right">
+        <span><span class="service-status-dot dot-${s.status}"></span>${s.status === 'active' ? 'Activo' : 'Pendiente'}</span>
+      </div>
+    </div>`).join('');
+  // Citas
+  document.getElementById('citas-list').innerHTML = p.citas.map(c => `
+    <div class="cita-card">
+      <div class="cita-date-block">
+        <div class="cita-day">${c.day}</div>
+        <div class="cita-month">${c.month}</div>
+      </div>
+      <div class="cita-divider"></div>
+      <div class="cita-info">
+        <div class="cita-title">${c.title}</div>
+        <div class="cita-meta">${c.meta}</div>
+      </div>
+      <span class="cita-chip ${c.chipClass}">${c.chip}</span>
+    </div>`).join('');
+  document.getElementById('historial-list').innerHTML = p.historial.map(h => `
+    <div class="cita-card" style="opacity:0.7">
+      <div class="cita-date-block">
+        <div class="cita-day">${h.day}</div>
+        <div class="cita-month">${h.month}</div>
+      </div>
+      <div class="cita-divider"></div>
+      <div class="cita-info">
+        <div class="cita-title">${h.title}</div>
+        <div class="cita-meta">${h.meta}</div>
+      </div>
+      <span class="cita-chip ${h.chipClass}">${h.chip}</span>
+    </div>`).join('');
+  // Guía
+  // Guía
+  const GUIA_LIBRARY = [
+    { area: 'Longevidad', title: 'Por qué tu edad biológica importa más que la cronológica', text: 'Los biomarcadores que determinan cómo envejece tu organismo y qué puedes hacer para modificarlos.', thumb: 'longevidad' },
+    { area: 'Salud Hormonal', title: 'Las señales hormonales que solemos ignorar', text: 'Fatiga crónica, cambios de peso, sueño fragmentado: lo que tu cuerpo lleva tiempo diciéndote.', thumb: 'hormonal' },
+    { area: 'Medicina Estética', title: 'Bioestimuladores vs. rellenos: cuándo usar cada uno', text: 'Dos herramientas distintas con objetivos distintos. Guía para entender la diferencia antes de la consulta.', thumb: 'estetica' },
+    { area: 'Salud Capilar', title: 'PRP capilar: qué esperar en cada sesión', text: 'El ciclo de respuesta del folículo y por qué los resultados mejoran con el tiempo, no de inmediato.', thumb: 'capilar' },
+    { area: 'Composición Corporal', title: 'GLP-1: más allá de la pérdida de peso', text: 'Cómo los análogos de GLP-1 afectan al metabolismo, la inflamación y la salud cardiovascular.', thumb: 'composicion' },
+    { area: 'Estética', title: 'Radiofrecuencia: por qué el resultado es progresivo', text: 'El mecanismo de remodelación del colágeno y cómo potenciar cada sesión desde casa.', thumb: 'estetica' }
+  ];
+  const guiaItems = p.guia && p.guia.length > 0 ? p.guia : [];
+  const allGuia = [...guiaItems];
+  // fill with library items not already covered
+  const coveredAreas = guiaItems.map(g => g.area);
+  GUIA_LIBRARY.forEach(g => { if (!coveredAreas.includes(g.area)) allGuia.push(g); });
+  const thumbIcon = t => t==='longevidad'?'⏳':t==='hormonal'?'⚖️':t==='capilar'?'🌿':t==='composicion'?'📊':t==='cirugia'?'🏥':'✨';
+  if (allGuia.length === 0) {
+    document.getElementById('guia-grid').innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:64px 24px">
+        <div style="font-size:48px;margin-bottom:16px">📖</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px">Contenido en preparación</div>
+        <div style="font-size:13px;color:var(--text-mid)">Tu equipo Harmony está preparando artículos personalizados para tu programa. Estarán disponibles pronto.</div>
+      </div>`;
+  } else {
+    window._guiaItems = allGuia;
+    document.getElementById('guia-grid').innerHTML = allGuia.map((g, i) => `
+      <div class="guia-card" onclick="openArticulo(${i})">
+        <div class="guia-thumb guia-thumb-${g.thumb}" style="position:relative">
+          <span>${thumbIcon(g.thumb)}</span>
+          ${g.isNew ? '<span class="guia-new">Nuevo</span>' : ''}
+          ${i >= guiaItems.length ? '<span class="guia-new" style="background:var(--text-light)">Harmony</span>' : ''}
+        </div>
+        <div class="guia-body">
+          <div class="guia-area">${g.area}</div>
+          <div class="guia-title">${g.title}</div>
+          <div class="guia-text">${g.text}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+const PILLAR_CATALOG = {
+  longevidad: {
+    icon: '⏳', name: 'Longevidad y Well-Aging', color: 'longevidad',
+    tagline: { F: 'No se trata de vivir más años. Se trata de vivir mejor durante más tiempo.', M: 'No se trata de vivir más años. Se trata de rendir mejor durante más tiempo.' },
+    why: {
+      F: 'Tu cuerpo envejece a un ritmo que no siempre coincide con tu edad cronológica. Factores hormonales, metabólicos y nutricionales propios de cada etapa femenina influyen directamente en cómo envejeces. La medicina de longevidad los identifica y actúa sobre ellos antes de que se conviertan en síntomas visibles.',
+      M: 'El rendimiento, la energía y la recuperación no decaen por azar. Detrás hay factores biológicos medibles y modificables. La medicina de longevidad los mapea y actúa sobre ellos: más vitalidad, más claridad mental, más capacidad de recuperación durante más años.'
+    },
+    benefits: {
+      F: ['Conoce tu edad biológica real, no solo la del calendario', 'Detecta desequilibrios hormonales y metabólicos antes de que sean visibles', 'Optimiza energía, sueño y recuperación en cada etapa vital', 'Protocolos adaptados a los cambios hormonales femeninos', 'Seguimiento trimestral con ajuste continuo'],
+      M: ['Conoce tu edad biológica real y cómo mejorarla', 'Optimiza testosterona, cortisol y metabolismo energético', 'Mejora el rendimiento físico, mental y la recuperación', 'Protocolos diseñados para el perfil hormonal masculino', 'Seguimiento trimestral con cuadro de mando personal']
+    },
+    services: [
+      { icon: '🔬', name: 'Determinación de edad biológica y epigenética', desc: 'Análisis avanzado que mide cómo envejece realmente tu organismo.', gender: 'ALL' },
+      { icon: '🧪', name: 'Analítica avanzada y microbioma', desc: 'Panel completo de biomarcadores: inflamación, metabolismo, hormonas, microbiota intestinal.', gender: 'ALL' },
+      { icon: '🥗', name: 'Nutrición de precisión', desc: 'Plan nutricional diseñado a partir de tus resultados analíticos y objetivos personales.', gender: 'ALL' },
+      { icon: '💧', name: 'Infusiones IV · Vitamínicas y NAD+', desc: 'Aporte directo de antioxidantes, vitaminas y coenzimas para optimización celular.', gender: 'ALL' },
+      { icon: '🌬️', name: 'Ozono terapéutico', desc: 'Aplicaciones sistémicas para mejorar oxigenación y respuesta antiinflamatoria.', gender: 'ALL' },
+      { icon: '📋', name: 'Programa Executive Longevity', desc: 'Programa anual con revisiones trimestrales y coordinación centralizada.', gender: 'ALL' }
+    ]
+  },
+  estetica: {
+    icon: '✨', name: 'Estética Integral', color: 'estetica',
+    tagline: { F: 'Tu imagen exterior refleja cómo te cuidas por dentro.', M: 'Cuidarte bien se nota. Sin que tenga que notarse demasiado.' },
+    why: {
+      F: 'La estética de última generación no transforma: armoniza. Tecnología médica de precisión para mantener la piel, el contorno y la vitalidad en su mejor versión. Dentro de un entorno hospitalario, cada tratamiento cuenta con el respaldo clínico que las clínicas convencionales no pueden ofrecer.',
+      M: 'Cada vez más hombres incorporan la estética médica a su rutina de salud. No por vanidad, sino porque la imagen forma parte del bienestar. Los protocolos masculinos en Harmony están diseñados para resultados naturales, discretos y sin interferir con tu agenda.'
+    },
+    benefits: {
+      F: ['Tecnología de aparatología médica de última generación', 'Resultados progresivos y naturales, sin tiempos de recuperación', 'Protocolos post-operatorios con seguimiento clínico', 'Combinación con medicina estética para efecto multiplicador', 'Tratamientos específicos para piel femenina en cada etapa'],
+      M: ['Protocolos masculinos: resultados naturales y discretos', 'Tecnología médica sin signos evidentes de intervención', 'Sin tiempos de recuperación en la mayoría de tratamientos', 'Horarios adaptados a una agenda ejecutiva', 'Combinable con programa de longevidad y composición corporal']
+    },
+    services: [
+      { icon: '⚡', name: 'Aparatología estética avanzada', desc: 'Radiofrecuencia, HIFU, criolipólisis, láser: tecnología médica de primer nivel.', gender: 'ALL' },
+      { icon: '💆', name: 'Tratamientos faciales no invasivos', desc: 'Protocolos de hidratación, luminosidad y rejuvenecimiento facial.', gender: 'ALL' },
+      { icon: '🩹', name: 'Cuidados post-operatorios', desc: 'Drenaje linfático, presoterapia y recuperación coordinada con el equipo quirúrgico.', gender: 'ALL' },
+      { icon: '💉', name: 'Mesoterapia facial y corporal', desc: 'Microinyecciones de activos para regeneración cutánea y remodelado corporal.', gender: 'ALL' },
+      { icon: '🌸', name: 'Tratamientos específicos · Área mujer', desc: 'Protocolos adaptados a los cambios de piel durante el ciclo hormonal y la menopausia.', gender: 'F' },
+      { icon: '💧', name: 'Hidratación IV estética', desc: 'Infusiones de vitaminas y antioxidantes para el cuidado de piel, cabello y uñas desde dentro.', gender: 'ALL' }
+    ]
+  },
+  medestetica: {
+    icon: '💉', name: 'Medicina Estética', color: 'estetica',
+    tagline: { F: 'Resultados médicos que realzan lo que ya eres.', M: 'Medicina estética masculina. Resultado natural, técnica de precisión.' },
+    why: {
+      F: 'La medicina estética actual es una disciplina médica que combina diagnóstico, protocolo y precisión para mejorar la armonía facial y corporal. En Harmony, los protocolos femeninos integran el ciclo hormonal y las necesidades específicas de cada etapa de la mujer — desde los rellenos hasta la gineoestética.',
+      M: 'El hombre que se cuida merece protocolos diseñados para él, no versiones adaptadas de tratamientos femeninos. En Harmony, la medicina estética masculina contempla la morfología facial masculina, la piel más gruesa y sebácea, y las necesidades específicas de cada paciente.'
+    },
+    benefits: {
+      F: ['Análisis facial individualizado con enfoque femenino', 'Bioestimuladores de última generación con evidencia clínica', 'Gineoestética: suelo pélvico, sequedad vaginal, perimenopausia', 'Rellenos y toxina con técnica de armonía natural', 'Coordinación con salud hormonal para resultado global'],
+      M: ['Protocolos faciales específicos para morfología masculina', 'Toxina para reducción de expresión sin pérdida de carácter', 'Urología estética y andrología funcional', 'Tratamiento de cicatrices de acné y manchas', 'Resultados discretos: nadie sabrá que te has tratado']
+    },
+    services: [
+      { icon: '💉', name: 'Toxina botulínica', desc: 'Tratamiento de expresión con técnica de dosis mínima efectiva para resultado natural.', gender: 'ALL' },
+      { icon: '💋', name: 'Rellenos de ácido hialurónico', desc: 'Perfilado y volumización facial con respeto de la armonía natural.', gender: 'ALL' },
+      { icon: '✨', name: 'Bioestimuladores (Profhilo · Sculptra · Radiesse)', desc: 'Regeneración dérmica profunda para mejorar calidad de piel y estructura facial.', gender: 'ALL' },
+      { icon: '♀️', name: 'Gineoestética · Área mujer', desc: 'Suelo pélvico, sequedad vaginal, rejuvenecimiento íntimo. Protocolos específicos femeninos.', gender: 'F' },
+      { icon: '♂️', name: 'Urología estética · Área hombre', desc: 'Andrología funcional, estética genital y tratamientos específicos masculinos.', gender: 'M' },
+      { icon: '💧', name: 'Mesoterapia y lipolíticos', desc: 'Modelado corporal con protocolos médicos de precisión.', gender: 'ALL' }
+    ]
+  },
+  hormonal: {
+    icon: '⚖️', name: 'Salud Hormonal', color: 'hormonal',
+    tagline: { F: 'Tu energía, tu peso, tu estado de ánimo: todo empieza en tus hormonas.', M: 'Testosterona, energía, rendimiento. La base hormonal de cómo te sientes cada día.' },
+    why: {
+      F: 'Las hormonas femeninas fluctúan a lo largo de toda la vida — ciclo, embarazo, perimenopausia, menopausia — y cada cambio tiene un impacto directo en el cuerpo y el bienestar. Harmony aborda estos desequilibrios con diagnóstico completo y protocolos personalizados para cada etapa, sin esperar a que los síntomas sean incapacitantes.',
+      M: 'La testosterona, el cortisol y la hormona de crecimiento declinan de forma gradual a partir de los 35 años. El resultado es fatiga, pérdida de masa muscular, menor libido, peor recuperación y cambios de humor. Harmony diagnostica y trata este declive con protocolos médicos supervisados antes de que afecte a tu calidad de vida.'
+    },
+    benefits: {
+      F: ['Diagnóstico hormonal femenino completo: más de 40 parámetros', 'Protocolos para menopausia, perimenopausia y PCOS', 'Mejora del sueño, la energía, la libido y el estado de ánimo', 'Coordinación con ginecología y endocrinología', 'Abordaje integral: hormonal + nutricional + estilo de vida'],
+      M: ['Diagnóstico hormonal masculino completo: testosterona, tiroides, cortisol', 'TRT con seguimiento médico riguroso y ajuste continuo', 'Mejora del rendimiento físico, mental y sexual', 'Coordinación con andrología y urología', 'Abordaje integral: hormonal + nutricional + longevidad']
+    },
+    services: [
+      { icon: '🧪', name: 'Diagnóstico hormonal completo', desc: 'Panel analítico de más de 40 parámetros: hormonas sexuales, tiroides, suprarrenales, metabolismo.', gender: 'ALL' },
+      { icon: '📋', name: 'Protocolo de reequilibrio 3 meses', desc: 'Programa estructurado con revisión mensual y ajuste progresivo.', gender: 'ALL' },
+      { icon: '♀️', name: 'Menopausia y perimenopausia', desc: 'Protocolo de reequilibrio hormonal para sofocos, sueño, energía y libido femenina.', gender: 'F' },
+      { icon: '🔄', name: 'PCOS y desequilibrios metabólicos', desc: 'Diagnóstico y tratamiento del síndrome de ovario poliquístico con enfoque integral.', gender: 'F' },
+      { icon: '💊', name: 'Libido y salud íntima femenina', desc: 'Protocolo hormonal y ginecológico para sequedad, dolor y pérdida de deseo.', gender: 'F' },
+      { icon: '♂️', name: 'Terapia de reemplazo de testosterona (TRT)', desc: 'Protocolo médico supervisado para hipogonadismo y optimización hormonal masculina.', gender: 'M' },
+      { icon: '❤️', name: 'Disfunción eréctil y fertilidad masculina', desc: 'Evaluación andrológica completa con opciones de tratamiento médico y regenerativo.', gender: 'M' },
+      { icon: '💪', name: 'Optimización hormonal masculina', desc: 'Protocolo integral para mejorar energía, masa muscular, recuperación y rendimiento cognitivo.', gender: 'M' }
+    ]
+  },
+  capilar: {
+    icon: '🌿', name: 'Salud Capilar', color: 'capilar',
+    tagline: { F: 'La densidad y la vitalidad del cabello femenino tienen solución médica.', M: 'La caída del cabello masculina tiene causas claras. Y tratamiento eficaz.' },
+    why: {
+      F: 'La pérdida de cabello en la mujer suele tener causas hormonales, nutricionales o relacionadas con el estrés. Se presenta de forma difusa, afecta a la densidad global y responde muy bien al tratamiento médico cuando se actúa a tiempo. El diagnóstico tricológico avanzado permite identificar la causa exacta y diseñar el protocolo adecuado.',
+      M: 'La alopecia androgenética masculina es la forma más común de pérdida de cabello y tiene un componente genético y hormonal claro. Cuanto antes se trate, más eficaz es el resultado. Harmony combina diagnóstico avanzado, tratamiento médico y técnicas regenerativas para frenar la caída y recuperar densidad.'
+    },
+    benefits: {
+      F: ['Diagnóstico tricológico diferenciado para causa femenina', 'PRP capilar con protocolos adaptados a la mujer', 'Coordinación con área hormonal (frecuente causa subyacente)', 'Tratamiento sin interferir en el ciclo ni la fertilidad', 'Resultados visibles desde la tercera sesión'],
+      M: ['Diagnóstico genético y hormonal de la alopecia', 'PRP capilar y Regenera Activa para frenar la caída activa', 'Injerto capilar FUE y SAPPHIRE para zonas ya perdidas', 'Tratamiento médico: finasterida, minoxidil supervisados', 'Resultados permanentes con el protocolo adecuado']
+    },
+    services: [
+      { icon: '🔬', name: 'Diagnóstico tricológico avanzado', desc: 'Videotricoscopio + analítica hormonal y nutricional para identificar la causa exacta.', gender: 'ALL' },
+      { icon: '💉', name: 'PRP capilar y Regenera Activa', desc: 'Factores de crecimiento autólogos aplicados en cuero cabelludo para estimular el folículo.', gender: 'ALL' },
+      { icon: '🌟', name: 'Exosomas capilares', desc: 'Terapia regenerativa de última generación para casos moderados-avanzados.', gender: 'ALL' },
+      { icon: '✂️', name: 'Injerto capilar · FUE y SAPPHIRE', desc: 'Extracción y reimplantación folicular con técnica de mínima cicatriz y máxima densidad.', gender: 'M' },
+      { icon: '💊', name: 'Tratamiento médico personalizado', desc: 'Finasterida y minoxidil bajo supervisión médica con seguimiento de efectos.', gender: 'M' },
+      { icon: '🌱', name: 'Protocolo nutricional capilar', desc: 'Suplementación personalizada basada en analítica para reforzar el folículo desde dentro.', gender: 'F' },
+      { icon: '💧', name: 'Mesoterapia capilar', desc: 'Microinyecciones de activos revitalizantes directamente en el cuero cabelludo.', gender: 'ALL' }
+    ]
+  },
+  cirugia: {
+    icon: '🏥', name: 'Cirugía Plástica', color: 'cirugia',
+    tagline: { F: 'Cirugía de precisión. El antes y el después, igual de cuidados.', M: 'Cirugía plástica masculina. Resultado natural en entorno hospitalario.' },
+    why: {
+      F: 'La cirugía plástica en un entorno hospitalario ofrece garantías que ninguna clínica puede igualar: quirófano propio, anestesiólogo, UCI disponible y post-operatorio coordinado. En Harmony, la cirugía forma parte de un programa integral donde cada etapa — antes, durante y después — está supervisada por el mismo equipo.',
+      M: 'La cirugía plástica masculina requiere un enfoque diferente: morfología distinta, cicatrices más visibles, tiempos de recuperación que deben encajar con la vida profesional. En Harmony, los cirujanos con experiencia en paciente masculino internacional diseñan resultados naturales que nadie identificará como intervenidos.'
+    },
+    benefits: {
+      F: ['Quirófano hospitalario propio en HCB Benidorm y Dénia', 'Post-operatorio coordinado con estética y medicina estética', 'Cirugía mamaria con los máximos estándares de seguridad', 'Lifting y cirugía facial con resultado natural duradero', 'Cirujanos con amplia experiencia en paciente femenina internacional'],
+      M: ['Quirófano hospitalario propio en HCB Benidorm y Dénia', 'Protocolos de recuperación adaptados a la agenda del paciente', 'Rinoplastia y blefaroplastia con morfología masculina', 'Ginecomastia: resultados definitivos sin cicatrices visibles', 'Cirujanos con experiencia en paciente masculino internacional']
+    },
+    services: [
+      { icon: '👁️', name: 'Cirugía facial', desc: 'Rinoplastia, blefaroplastia, ritidectomía (lifting), otoplastia.', gender: 'ALL' },
+      { icon: '🌸', name: 'Cirugía de mamas', desc: 'Aumento, reducción, mastopexia (elevación) y reconstrucción mamaria.', gender: 'F' },
+      { icon: '💪', name: 'Ginecomastia', desc: 'Reducción de tejido mamario masculino con resultado permanente y cicatriz mínima.', gender: 'M' },
+      { icon: '🏃', name: 'Cirugía corporal masculina', desc: 'Liposucción de zonas resistentes, abdominoplastia y definición muscular.', gender: 'M' },
+      { icon: '👗', name: 'Cirugía corporal femenina', desc: 'Liposucción, abdominoplastia, braquioplastia. Remodelado con resultados definitivos.', gender: 'F' },
+      { icon: '🩹', name: 'Post-operatorio Harmony', desc: 'Programa completo: drenajes, aparatología, medicina estética y seguimiento clínico coordinado.', gender: 'ALL' }
+    ]
+  },
+  peso: {
+    icon: '📊', name: 'Composición Corporal', color: 'composicion',
+    tagline: { F: 'Tu cuerpo cambia en cada etapa. La medicina metabólica se adapta contigo.', M: 'Más músculo, menos grasa. Medicina metabólica de precisión.' },
+    why: {
+      F: 'El peso y la composición corporal femenina están directamente ligados al ciclo hormonal, la menopausia y las etapas vitales. Las dietas genéricas no funcionan porque no contemplan este contexto. Harmony aborda el control de peso desde la medicina metabólica: analítica, hormonas, nutrición de precisión y psicología integrada.',
+      M: 'La pérdida de masa muscular y el acúmulo de grasa visceral a partir de los 40 no son solo estéticos: son marcadores de salud metabólica. Harmony aborda la composición corporal masculina con un enfoque médico: testosterona, metabolismo, nutrición de precisión y seguimiento real de los resultados.'
+    },
+    benefits: {
+      F: ['Protocolo hormonal integrado en el plan metabólico', 'GLP-1 con seguimiento ginecológico y endocrinológico', 'Nutrición de precisión adaptada a cada etapa femenina', 'Post-parto: recuperación física y hormonal coordinada', 'Psicología clínica integrada para resultados sostenibles'],
+      M: ['Optimización de testosterona y metabolismo energético', 'GLP-1 con seguimiento endocrinológico especializado', 'Nutrición de precisión para ganancia muscular y pérdida de grasa', 'Medición periódica de composición corporal real', 'Coordinación con longevidad para resultado global']
+    },
+    services: [
+      { icon: '💊', name: 'GLP-1 · Manejo médico de obesidad', desc: 'Semaglutida y análogos bajo supervisión endocrinológica con seguimiento mensual.', gender: 'ALL' },
+      { icon: '🍽️', name: 'Nutrición de precisión', desc: 'Plan nutricional basado en analítica, metabolismo basal y composición corporal individual.', gender: 'ALL' },
+      { icon: '🧠', name: 'Psicología clínica integrada', desc: 'Abordaje del componente emocional y conductual. Imprescindible para resultados sostenibles.', gender: 'ALL' },
+      { icon: '🤱', name: 'Protocolo post-parto', desc: 'Recuperación del peso y la forma corporal tras el embarazo con enfoque hormonal y nutricional.', gender: 'F' },
+      { icon: '💪', name: 'Protocolo composición corporal masculina', desc: 'Optimización de masa muscular, reducción de grasa visceral y rendimiento metabólico.', gender: 'M' },
+      { icon: '⚕️', name: 'Cirugía bariátrica · BIG / Endomanga / Apollo', desc: 'Opciones quirúrgicas y endoscópicas para obesidad moderada-grave con seguimiento integral.', gender: 'ALL' },
+      { icon: '📏', name: 'Seguimiento metabólico', desc: 'Control periódico de composición corporal, analítica y ajuste del protocolo.', gender: 'ALL' }
+    ]
+  }
+};
+
+function openPillar(key, status) {
+  if (status === 'active') {
+    showPage('programa', document.querySelectorAll('.nav-btn')[1]);
+    return;
+  }
+  const d = PILLAR_CATALOG[key];
+  if (!d) return;
+  const gender = currentPatient.gender; // 'F' or 'M'
+  const isSuggested = status === 'suggested';
+  const thumbClass = `guia-thumb-${d.color}`;
+  const tagline = typeof d.tagline === 'string' ? d.tagline : d.tagline[gender];
+  const why = typeof d.why === 'string' ? d.why : d.why[gender];
+  const benefits = Array.isArray(d.benefits) ? d.benefits : d.benefits[gender];
+  const services = d.services.filter(s => s.gender === 'ALL' || s.gender === gender);
+  document.getElementById('pillar-detail-content').innerHTML = `
+    <div style="background:white;border-radius:18px;border:1px solid var(--border);overflow:hidden;margin-bottom:20px">
+      <div class="guia-thumb ${thumbClass}" style="height:160px;font-size:64px;display:flex;align-items:center;justify-content:center;position:relative">
+        ${d.icon}
+        ${isSuggested ? `<span style="position:absolute;top:16px;right:16px;background:var(--gold);color:white;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;font-weight:600">Recomendado para ti</span>` : ''}
+      </div>
+      <div style="padding:28px 32px">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px">${isSuggested ? 'Área sugerida por tu equipo' : 'Área disponible en tu plan'}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:10px">${d.name}</div>
+        <div style="font-size:15px;color:var(--teal-dark);font-style:italic;font-family:'Cormorant Garamond',serif;margin-bottom:20px">${tagline}</div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.75">${why}</div>
+      </div>
+    </div>
+
+    <div style="background:white;border-radius:18px;border:1px solid var(--border);padding:28px 32px;margin-bottom:20px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:20px">¿Qué aporta a tu programa?</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${benefits.map(b => `
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <span style="width:22px;height:22px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span style="font-size:13px;color:var(--text-dark);line-height:1.6">${b}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="background:white;border-radius:18px;border:1px solid var(--border);padding:28px 32px;margin-bottom:28px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:20px">Servicios incluidos</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        ${services.map(s => `
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:16px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
+            <span style="font-size:24px;flex-shrink:0">${s.icon}</span>
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--text-dark);margin-bottom:4px">${s.name}</div>
+              <div style="font-size:12px;color:var(--text-mid);line-height:1.5">${s.desc}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal));border-radius:18px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:white;margin-bottom:6px">¿Te interesa incorporar esta área?</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.65)">Tu coordinadora te explica cómo integrarlo en tu programa actual, sin compromiso.</div>
+      </div>
+      <button class="contact-submit" style="width:auto;padding:12px 28px;flex-shrink:0" onclick="showToast('Solicitud enviada. Tu coordinadora te contactará en breve.')">Solicitar información</button>
+    </div>
+  `;
+  document.getElementById('pillar-back-btn').onclick = () => showPage('home', document.querySelectorAll('.nav-btn')[0]);
+  showPage('pillar', null);
+}
+
+const GUIA_CONTENT = {
+  'Tu edad biológica vs. cronológica': {
+    intro: 'Puedes tener 55 años en el calendario y 42 en tu biología. O al revés. La diferencia no es aleatoria.',
+    body: `<h3>¿Qué es la edad biológica?</h3><p>La edad cronológica es simplemente el número de años que han pasado desde tu nacimiento. La edad biológica, en cambio, mide el estado real de tus tejidos, células y sistemas — y puede diferir hasta 20 años de la cronológica.</p><h3>Qué la determina</h3><ul><li><strong>Longitud de los telómeros:</strong> las "tapas" de los cromosomas que se acortan con cada división celular. Cuanto más largos, más joven biológicamente.</li><li><strong>Marcadores epigenéticos:</strong> modificaciones en el ADN influenciadas por el estilo de vida, el estrés y la nutrición.</li><li><strong>Biomarcadores metabólicos:</strong> glucosa, insulina, inflamación sistémica, función mitocondrial.</li><li><strong>Composición corporal:</strong> la ratio músculo/grasa es uno de los predictores más fiables de longevidad.</li></ul><h3>Lo que puedes modificar</h3><p>A diferencia de la genética, la mayoría de los factores que determinan la edad biológica son modificables: nutrición de precisión, gestión del estrés, sueño de calidad, actividad física y optimización hormonal pueden revertir años biológicos en meses.</p><h3>Cómo lo medimos en Harmony</h3><p>El protocolo de longevidad incluye un panel analítico avanzado con más de 40 biomarcadores, análisis epigenético y evaluación de composición corporal. El resultado es un mapa de tu estado biológico actual — y un plan para mejorarlo.</p>`
+  },
+  'Bioestimuladores: qué esperar': {
+    intro: 'No son rellenos. No son toxina. Son una categoría distinta con un objetivo distinto: regenerar, no corregir.',
+    body: `<h3>Qué son exactamente</h3><p>Los bioestimuladores son sustancias inyectables que activan los fibroblastos — las células responsables de producir colágeno, elastina y ácido hialurónico endógeno. En lugar de añadir volumen, estimulan al organismo para que regenere sus propios tejidos.</p><h3>Los más utilizados en Harmony</h3><ul><li><strong>Profhilo:</strong> ácido hialurónico de alta concentración que hidrata en profundidad y estimula producción de colágeno. Protocolo estándar: 2 sesiones con 4 semanas de diferencia.</li><li><strong>Sculptra (ácido poliláctico):</strong> estimula neocolagénesis progresiva. Resultados a partir de las 6-8 semanas, duración hasta 2 años.</li><li><strong>Radiesse:</strong> hidroxiapatita cálcica que proporciona soporte estructural inmediato y estimulación a largo plazo.</li></ul><h3>Qué vas a notar y cuándo</h3><p>La primera semana puede haber ligera inflamación o irregularidades. Entre la semana 2 y 4 el resultado se asienta. El efecto regenerativo máximo se alcanza entre los 2 y 6 meses según el producto. La piel se ve más luminosa, más firme y más hidratada — no "tratada".</p><h3>Mantenimiento</h3><p>La mayoría de protocolos requieren una sesión de mantenimiento anual o bianual para sostener los resultados.</p>`
+  },
+  'Perimenopausia: señales tempranas': {
+    intro: 'La perimenopausia puede empezar 10 años antes de la menopausia. Y pocas mujeres la reconocen cuando empieza.',
+    body: `<h3>Cuándo empieza realmente</h3><p>La menopausia es un momento (12 meses sin menstruación). La perimenopausia es el período previo — y puede durar entre 4 y 10 años, comenzando en muchos casos entre los 38 y los 45. Durante este tiempo, los niveles de estrógeno y progesterona fluctúan de forma errática antes de descender definitivamente.</p><h3>Señales que solemos ignorar</h3><ul><li>Sueño más fragmentado, especialmente en la segunda mitad de la noche</li><li>Cambios de humor o irritabilidad que no se explican por el contexto</li><li>Ciclos menstruales más irregulares o más cortos</li><li>Fatiga que no mejora con descanso</li><li>Mayor dificultad para mantener el peso con la misma dieta</li><li>Sequedad vaginal o molestias en las relaciones</li><li>Niebla mental: dificultad para concentrarse o recordar</li></ul><h3>Por qué actuar ahora</h3><p>El abordaje hormonal en la perimenopausia — antes de que el descenso sea drástico — tiene mucho mayor impacto que cuando ya se ha instaurado la menopausia. Protege la masa ósea, la salud cardiovascular y la función cognitiva.</p><h3>Cómo lo trabajamos en Harmony</h3><p>El protocolo hormonal femenino incluye diagnóstico completo (estrógenos, progesterona, testosterona, FSH, LH, tiroides), evaluación de síntomas y diseño de un plan de reequilibrio personalizado coordinado con ginecología.</p>`
+  },
+  'Aparatología de última generación': {
+    intro: 'La tecnología que hay detrás de los tratamientos no invasivos ha avanzado más en los últimos 5 años que en las dos décadas anteriores.',
+    body: `<h3>Radiofrecuencia</h3><p>Calienta las capas profundas de la dermis sin dañar la superficie. El calor contrae las fibras de colágeno existentes (efecto inmediato) y estimula la producción de colágeno nuevo (efecto progresivo a 3-6 meses). Indicada para flacidez facial y corporal.</p><h3>HIFU (Ultrasonidos focalizados)</h3><p>Llega a capas más profundas que la radiofrecuencia, incluyendo el SMAS (capa músculo-aponeurótica superficial). Produce un efecto lifting sin cirugía. Una sesión anual suele ser suficiente para mantenimiento.</p><h3>Criolipólisis</h3><p>Congela selectivamente las células de grasa localizada, que el organismo elimina de forma natural en las semanas siguientes. No es un tratamiento de pérdida de peso: es modelado de contorno en zonas resistentes al ejercicio.</p><h3>Por qué en Harmony los resultados son distintos</h3><p>La aparatología médica de uso hospitalario trabaja con potencias y parámetros que no están disponibles en centros de estética convencionales. La diferencia en el resultado es clínicamente significativa, especialmente en flacidez y remodelado corporal.</p>`
+  },
+  'TRT: lo que nadie te explica': {
+    intro: 'La terapia de reemplazo de testosterona no es solo para el deporte. Es medicina metabólica y de longevidad.',
+    body: `<h3>Qué es el hipogonadismo y cuándo empieza</h3><p>A partir de los 30 años, el nivel de testosterona desciende aproximadamente un 1-2% anual. A los 50, muchos hombres tienen niveles un 30-40% por debajo de su pico. El resultado: fatiga, pérdida de masa muscular, acumulación de grasa abdominal, menor libido, peor recuperación y cambios de humor.</p><h3>Qué cambia con el tratamiento</h3><ul><li>Energía y motivación: notable en las primeras 3-6 semanas</li><li>Composición corporal: más músculo, menos grasa — especialmente visceral</li><li>Función sexual: mejora progresiva a partir de las 3-4 semanas</li><li>Claridad mental y concentración</li><li>Estado de ánimo y tolerancia al estrés</li></ul><h3>El protocolo en Harmony</h3><p>Antes de iniciar cualquier tratamiento, realizamos un panel hormonal completo (testosterona total y libre, LH, FSH, prolactina, estradiol, PSA). El TRT puede administrarse en gel, inyectable o parche según el perfil del paciente. Las revisiones son mensuales el primer año.</p><h3>Lo que hay que monitorizar</h3><p>Hematocrito, PSA, función hepática y niveles hormonales se revisan periódicamente. El tratamiento bien supervisado es seguro — los riesgos aparecen cuando se hace sin control médico.</p>`
+  },
+  'PRP capilar: el ciclo de recuperación': {
+    intro: 'El PRP no frena la caída de un día para otro. Entender el ciclo del folículo es clave para no abandonar antes de ver el resultado.',
+    body: `<h3>Cómo funciona el PRP capilar</h3><p>Se extrae sangre del propio paciente, se centrifuga para concentrar los factores de crecimiento plaquetarios y se infiltra en el cuero cabelludo. Estos factores activan los folículos en fase de reposo (telógena) y prolongan la fase de crecimiento activo (anágena).</p><h3>El ciclo del cabello y por qué el resultado es lento</h3><p>El ciclo capilar completo dura entre 3 y 6 años. Los resultados del PRP se producen cuando los folículos estimulados entran en fase anágena — lo que puede tardar entre 3 y 6 meses desde la primera sesión. No es un fallo del tratamiento: es biología.</p><h3>Qué vas a notar y cuándo</h3><ul><li><strong>Mes 1-2:</strong> reducción de la caída (lo más inmediato)</li><li><strong>Mes 3-4:</strong> aparición de cabello nuevo más fino (vello)</li><li><strong>Mes 5-6:</strong> engrosamiento y consolidación del cabello nuevo</li></ul><h3>Protocolo estándar en Harmony</h3><p>4 sesiones con intervalos de 4-6 semanas, seguidas de una sesión de mantenimiento cada 6-12 meses. En casos con componente hormonal o nutricional, se coordina con el área de salud hormonal y suplementación.</p><h3>Cómo potenciar los resultados entre sesiones</h3><p>Evitar calor excesivo en el cuero cabelludo, usar champús libres de sulfatos, mantener niveles óptimos de hierro, zinc y vitamina D (se revisan en analítica), y no fumar — la nicotina reduce la vascularización folicular.</p>`
+  },
+  'Salud hormonal y longevidad': {
+    intro: 'Las hormonas no son solo sexo y fertilidad. Son el sistema de control de prácticamente todo lo que el cuerpo hace.',
+    body: `<h3>La conexión hormona-longevidad</h3><p>Testosterona, estrógenos, hormona de crecimiento, insulina, cortisol, hormonas tiroideas — todas declinan o se desequilibran con el tiempo y el estilo de vida. Este declive no es inevitable en su totalidad: es parcialmente modificable.</p><h3>Las hormonas que más impactan en el envejecimiento</h3><ul><li><strong>Insulina:</strong> la resistencia a la insulina es uno de los aceleradores de envejecimiento más potentes y más prevenibles.</li><li><strong>Cortisol:</strong> el estrés crónico eleva el cortisol de forma sostenida, con efectos devastadores sobre el sistema inmune, el tejido muscular y el cerebro.</li><li><strong>Testosterona (ambos sexos):</strong> protege la masa muscular, la densidad ósea y la función cognitiva.</li><li><strong>Estrógenos:</strong> protegen el sistema cardiovascular y el tejido cerebral en la mujer.</li></ul><h3>Por qué tratar uno mejora el otro</h3><p>El programa de longevidad en Harmony incluye siempre una valoración hormonal. No se puede optimizar la longevidad ignorando el sistema hormonal — son el mismo problema visto desde dos ángulos distintos.</p>`
+  },
+  'Tu recuperación semana a semana': {
+    intro: 'El post-operatorio no es el final del proceso. Es parte de él. Y gestionarlo bien marca la diferencia en el resultado.',
+    body: `<h3>Semana 1: inflamación y reposo</h3><p>La inflamación es normal y necesaria — es el primer paso de la cicatrización. El objetivo esta semana es proteger la zona operada, controlar el dolor con la medicación pautada y evitar cualquier esfuerzo físico. El drenaje linfático puede iniciarse según indicación del cirujano.</p><h3>Semana 2-3: bajada de la inflamación</h3><p>La inflamación empieza a remitir. Pueden aparecer hematomas que irán cambiando de color — es parte del proceso. La actividad puede aumentarse progresivamente según protocolo. Inicio de aparatología si el cirujano lo indica.</p><h3>Semana 4-6: consolidación</h3><p>La mayoría de pacientes puede retomar una vida normal. La cicatriz sigue activa internamente aunque exteriormente parezca consolidada. Protección solar estricta en cualquier cicatriz expuesta.</p><h3>Mes 3-6: resultado definitivo</h3><p>El resultado final de la cirugía no se ve hasta los 3-6 meses, cuando la inflamación residual ha desaparecido completamente y los tejidos se han asentado. Las fotos de antes/después deben hacerse en este momento, no antes.</p><h3>El post-operatorio Harmony</h3><p>El protocolo incluye drenaje linfático, presoterapia, aparatología para mejorar la calidad de la cicatriz y revisiones coordinadas entre el equipo quirúrgico, estética y medicina estética. El objetivo es optimizar el resultado que ya se consiguió en quirófano.</p>`
+  },
+  'Drenaje linfático post-cirugía': {
+    intro: 'El drenaje linfático después de una cirugía no es un lujo. Es parte del protocolo de recuperación.',
+    body: `<h3>Para qué sirve exactamente</h3><p>El sistema linfático transporta el líquido intersticial de vuelta a la circulación. Después de una cirugía, este sistema queda temporalmente alterado en la zona intervenida, lo que produce el edema post-operatorio. El drenaje linfático manual activa el sistema linfático y acelera la reabsorción de este líquido.</p><h3>Cuándo empezar</h3><p>En la mayoría de cirugías estéticas (mamaria, liposucción, abdominoplastia), el drenaje puede iniciarse entre las 24 y 72 horas después de la intervención, siempre con validación del cirujano. Cuanto antes se empiece, mejor el resultado.</p><h3>Qué mejora con el drenaje</h3><ul><li>Reducción del edema más rápida</li><li>Menor formación de fibrosis y seromas</li><li>Cicatrices más planas y menos visibles</li><li>Recuperación más cómoda y menos dolorosa</li><li>Resultado final más uniforme y definido</li></ul><h3>Presoterapia como complemento</h3><p>La presoterapia (botas de compresión neumática) complementa el drenaje manual en cuerpo y piernas, especialmente en post-operatorios de cirugía corporal. Se puede realizar en el mismo centro sin desplazamientos adicionales.</p>`
+  },
+  'Nutrición para la cicatrización': {
+    intro: 'Lo que comes después de una cirugía afecta directamente a cómo cicatriza y a la velocidad de la recuperación.',
+    body: `<h3>Los nutrientes clave</h3><ul><li><strong>Proteína:</strong> imprescindible para la síntesis de colágeno y la regeneración tisular. Mínimo 1.5g por kg de peso durante las primeras 6 semanas.</li><li><strong>Vitamina C:</strong> cofactor esencial en la síntesis de colágeno. Déficit = peor cicatrización. Fuentes: cítricos, kiwi, pimientos, fresas.</li><li><strong>Zinc:</strong> interviene en la división celular y la respuesta inmune. Fuentes: carne roja, legumbres, semillas de calabaza.</li><li><strong>Omega-3:</strong> reduce la inflamación y favorece la vascularización. Fuentes: pescado azul, nueces, semillas de lino.</li><li><strong>Vitamina A:</strong> esencial para la proliferación celular. Fuentes: zanahoria, boniato, hígado, yema de huevo.</li></ul><h3>Qué evitar</h3><p>El alcohol interfiere con la cicatrización y potencia el edema. El tabaco es el mayor enemigo de la cicatrización: reduce la oxigenación tisular de forma drástica. El azúcar en exceso favorece la inflamación sistémica.</p><h3>Cuándo interviene el nutricionista Harmony</h3><p>En el protocolo post-quirúrgico, el nutricionista diseña un plan específico para la fase de recuperación, con ajustes según el tipo de cirugía, el estado nutricional previo y los objetivos de la paciente.</p>`
+  },
+  'Gineo-estética: el protocolo mujer': {
+    intro: 'La salud íntima femenina forma parte del bienestar global. Y tiene solución médica en casi todos los casos.',
+    body: `<h3>Qué incluye la gineoestética en Harmony</h3><p>La gineoestética integra tratamientos médico-estéticos orientados a la salud y el bienestar de la zona íntima femenina, abordando tanto aspectos funcionales como estéticos con enfoque médico.</p><h3>Suelo pélvico</h3><p>La disfunción del suelo pélvico (pérdidas de orina, molestias, incontinencia de urgencia) afecta a una de cada tres mujeres y mejora notablemente con tratamiento. Las técnicas de radiofrecuencia y electroestimulación permiten trabajar esta zona de forma no invasiva y sin tiempos de recuperación.</p><h3>Sequedad vaginal y atrofia</h3><p>La caída de estrógenos en la perimenopausia y menopausia produce sequedad vaginal, ardor y molestias en las relaciones. El láser vaginal y los tratamientos tópicos con ácido hialurónico mejoran la troficidad de la mucosa de forma significativa.</p><h3>Coordinación con salud hormonal</h3><p>En muchos casos, los síntomas de la zona íntima tienen un componente hormonal claro. El protocolo Harmony coordina gineoestética y salud hormonal para abordar la causa y el síntoma al mismo tiempo — lo que produce resultados mucho más completos y duraderos.</p>`
+  },
+  'Por qué tu edad biológica importa más que la cronológica': {
+    intro: 'Los biomarcadores que determinan cómo envejece tu organismo y qué puedes hacer para modificarlos.',
+    body: `<h3>Edad cronológica vs. biológica</h3><p>La edad cronológica es el número de años transcurridos desde tu nacimiento. La edad biológica refleja el estado real de tus células, tejidos y sistemas. Pueden diferir hasta 20 años — y la diferencia no es aleatoria.</p><h3>Qué determina tu edad biológica</h3><ul><li><strong>Longitud telomérica:</strong> marcador del ritmo de envejecimiento celular</li><li><strong>Inflamación sistémica:</strong> la inflamación crónica de bajo grado es el sustrato de casi todas las enfermedades relacionadas con el envejecimiento</li><li><strong>Función mitocondrial:</strong> la energía que producen tus células refleja cómo envejecen</li><li><strong>Resistencia a la insulina:</strong> uno de los aceleradores más potentes y más prevenibles</li><li><strong>Composición corporal:</strong> la ratio músculo/grasa es un predictor clave de longevidad</li></ul><h3>Lo que puedes cambiar</h3><p>La genética explica aproximadamente un 25% del envejecimiento. El 75% restante depende del estilo de vida, la nutrición, el sueño, el estrés y la optimización hormonal — todos modificables.</p>`
+  },
+  'Las señales hormonales que solemos ignorar': {
+    intro: 'Fatiga, cambios de humor, peso que no responde: tu cuerpo lleva tiempo hablándote. Aprende a escucharlo.',
+    body: `<h3>Por qué las ignoramos</h3><p>Las señales de desequilibrio hormonal son graduales y fáciles de atribuir al estrés, la edad o el estilo de vida. No hay un momento claro de inicio — se instalan despacio, hasta que el impacto en la calidad de vida es evidente.</p><h3>Las señales más comunes por sistema</h3><ul><li><strong>Energía:</strong> fatiga que no mejora con descanso, necesidad de estimulantes, bajón de energía por las tardes</li><li><strong>Peso:</strong> dificultad para mantener el peso con la misma dieta, acumulación de grasa en zonas nuevas</li><li><strong>Sueño:</strong> dificultad para conciliar, despertar a las 3-4 de la madrugada, sueño no reparador</li><li><strong>Cognitivo:</strong> niebla mental, pérdida de concentración, fallos de memoria</li><li><strong>Estado de ánimo:</strong> irritabilidad sin causa clara, menor tolerancia al estrés, desmotivación</li><li><strong>Sexual:</strong> pérdida de libido, sequedad (mujer), menor rendimiento (hombre)</li></ul><h3>Cuándo actuar</h3><p>No hay que esperar a que los síntomas sean incapacitantes. Un diagnóstico hormonal completo en Harmony da respuesta en una sola analítica y permite diseñar un protocolo de reequilibrio antes de que el impacto sea mayor.</p>`
+  },
+  'Bioestimuladores vs. rellenos: cuándo usar cada uno': {
+    intro: 'Dos herramientas distintas con objetivos distintos. Entender la diferencia es la clave para un resultado natural.',
+    body: `<h3>Los rellenos</h3><p>Los rellenos de ácido hialurónico añaden volumen de forma inmediata. Su objetivo es restaurar volumen perdido (pómulos, surcos nasogenianos, labios) o proyectar zonas que han perdido definición. El resultado es visible desde la primera sesión y dura entre 12 y 18 meses según la zona y el producto.</p><h3>Los bioestimuladores</h3><p>Los bioestimuladores (Profhilo, Sculptra, Radiesse) no añaden volumen — activan la producción endógena de colágeno, elastina e hialurónico. El objetivo es mejorar la calidad de la piel: firmeza, luminosidad, hidratación, textura. El resultado es progresivo y dura más tiempo.</p><h3>Cuándo usar cada uno</h3><ul><li><strong>Pérdida de volumen clara:</strong> rellenos</li><li><strong>Piel apagada, flácida o con pérdida de calidad:</strong> bioestimuladores</li><li><strong>Corrección + regeneración:</strong> protocolo combinado, muy habitual en Harmony</li></ul><h3>Lo que no son</h3><p>Ninguno de los dos es toxina botulínica — que trabaja sobre el músculo, no el volumen ni la piel. Los tres tienen indicaciones distintas y resultados complementarios. Usarlos correctamente requiere diagnóstico facial previo.</p>`
+  },
+  'PRP capilar y ciclo de recuperación': {
+    intro: 'El PRP no funciona de la noche a la mañana. Entender el ciclo del folículo es fundamental para no abandonar antes de tiempo.',
+    body: `<h3>El mecanismo</h3><p>Se centrifuga sangre del propio paciente para concentrar los factores de crecimiento plaquetarios (PDGF, VEGF, IGF). Al infiltrarlos en el cuero cabelludo, estos factores activan los folículos en fase de reposo y prolongan la fase de crecimiento.</p><h3>El ciclo del cabello</h3><p>Cada folículo pasa por fases de crecimiento (anágena, 2-6 años), transición (catágena, 2-3 semanas) y reposo (telógena, 3 meses). El PRP actúa sobre folículos en fase telógena, empujándolos a la fase anágena — proceso que toma tiempo.</p><h3>Cronología realista de resultados</h3><ul><li><strong>1-2 meses:</strong> reducción de la caída activa</li><li><strong>3-4 meses:</strong> aparición de cabello nuevo más fino</li><li><strong>5-6 meses:</strong> engrosamiento y consolidación</li></ul><h3>Protocolo Harmony</h3><p>4 sesiones con intervalos de 4-6 semanas. Mantenimiento cada 6-12 meses. En casos con causa hormonal o nutricional subyacente (frecuente), se coordina con las áreas correspondientes.</p>`
+  },
+  'GLP-1: más allá de la pérdida de peso': {
+    intro: 'Los análogos de GLP-1 son la mayor revolución en medicina metabólica de los últimos 20 años. Pero no son un atajo.',
+    body: `<h3>Qué es el GLP-1</h3><p>El GLP-1 (péptido similar al glucagón tipo 1) es una hormona intestinal que regula la secreción de insulina, enlentece el vaciado gástrico y actúa sobre los centros de saciedad del cerebro. Los análogos sintéticos (semaglutida, liraglutida) replican y potencian este efecto.</p><h3>Más allá de la báscula</h3><ul><li><strong>Reducción de inflamación sistémica:</strong> efecto independiente de la pérdida de peso</li><li><strong>Protección cardiovascular:</strong> los estudios muestran reducción de eventos cardiovasculares en pacientes de alto riesgo</li><li><strong>Mejora de la resistencia a la insulina:</strong> efecto metabólico directo</li><li><strong>Posible neuroprotección:</strong> en investigación activa para Alzheimer y Parkinson</li></ul><h3>Lo que no es</h3><p>No es un sustituto de los hábitos. Sin cambios nutricionales y de actividad física, el peso se recupera al suspender el tratamiento. En Harmony, el GLP-1 forma parte de un protocolo que incluye nutrición de precisión, seguimiento endocrinológico y psicología clínica.</p><h3>Quién es candidato</h3><p>IMC mayor de 27 con comorbilidades asociadas, o mayor de 30. Siempre bajo evaluación médica previa, analítica y seguimiento mensual.</p>`
+  },
+  'Radiofrecuencia: por qué el resultado es progresivo': {
+    intro: 'La radiofrecuencia funciona. Pero su mecanismo biológico explica por qué los mejores resultados llegan semanas después de la sesión.',
+    body: `<h3>El mecanismo</h3><p>La radiofrecuencia genera calor en las capas profundas de la dermis (entre 40 y 60°C según la indicación) sin dañar la epidermis. Este calor produce dos efectos:</p><ul><li><strong>Inmediato:</strong> contracción de las fibras de colágeno existentes (efecto tensor visible en las primeras 24-48h)</li><li><strong>Progresivo:</strong> activación de los fibroblastos, que producen colágeno nuevo durante las 3-6 semanas siguientes</li></ul><h3>Por qué mejora con cada sesión</h3><p>El colágeno nuevo producido tras cada sesión se suma al anterior. La respuesta biológica es acumulativa — no se resetea entre sesiones. Por eso el resultado de la tercera sesión es visiblemente mejor que el de la primera.</p><h3>Variables que afectan al resultado</h3><ul><li>Potencia y tecnología del equipo (diferencia clínica significativa entre aparatología médica y doméstica)</li><li>Estado previo de la piel y grado de flacidez</li><li>Hidratación y nutrición (el colágeno necesita proteína y vitamina C)</li><li>Tabaco: reduce drásticamente la respuesta</li></ul><h3>Protocolo en Harmony</h3><p>Entre 4 y 6 sesiones con intervalos de 2-3 semanas, seguidas de una sesión de mantenimiento trimestral o semestral.</p>`
+  }
+};
+
+function openArticulo(idx) {
+  const g = window._guiaItems ? window._guiaItems[idx] : null;
+  if (!g) return;
+  const title = g.title, area = g.area, thumb = g.thumb;
+  const content = GUIA_CONTENT[title];
+  const iconMap = {longevidad:'⏳',hormonal:'⚖️',capilar:'🌿',composicion:'📊',cirugia:'🏥',estetica:'✨'};
+  document.getElementById('art-thumb').className = `article-hero guia-thumb guia-thumb-${thumb}`;
+  document.getElementById('art-icon').textContent = iconMap[thumb] || '📖';
+  document.getElementById('art-area').textContent = area;
+  document.getElementById('art-title').textContent = title;
+  if (content) {
+    document.getElementById('art-intro').textContent = content.intro;
+    document.getElementById('art-body').innerHTML = content.body;
+  } else {
+    document.getElementById('art-intro').textContent = '';
+    document.getElementById('art-body').innerHTML = '<p style="color:var(--text-light);font-style:italic">Contenido en preparación.</p>';
+  }
+  showPage('articulo', null);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
