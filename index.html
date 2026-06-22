@@ -6,11 +6,21 @@
 <title>HCB Harmony · Portal del Paciente</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Harmony">
-<meta name="application-name" content="Harmony">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjMWE1ZjZlIi8+PHRleHQgeD0iNjAiIHk9Ijc4IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NiIgZm9udC13ZWlnaHQ9IjMwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItMiI+SDwvdGV4dD48L3N2Zz4=">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%231a5f6e'/%3E%3Ctext x='60' y='78' font-family='Georgia,serif' font-size='56' font-weight='300' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSENCIEhhcm1vbnkiLCJzaG9ydF9uYW1lIjoiSGFybW9ueSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMWE1ZjZlIiwidGhlbWVfY29sb3IiOiIjMWE1ZjZlIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92THpFd01DNHdMakF2TVM4eE1qQWlJSFpsY25OcGIyNHRibUZ0WlQwaVIyVnZjbVV1YzJWeWRtVWlJSFpsY25OcGIyNHRiR2xuYUhRdGJtRnRaVDBpU0dGeVltOXlJaUI0Ylcxd2N6MGlNVEl3SWlCNGJXMXdjejBpTVRJd0lpQnllRDBpTWpRaUlISmxjQ0E5V3lJME1pSXNJbmMxZGlJc0ltWnBiSFFpT2lJeE9HWTFaall1TVRBeE1UVXpJaXd3TVRJM01ERXdNak11TVFZ1TVRJd0lpQjBaWGgwY20xZllYa3RjbVZ3YjNKMFBTSm5iMjluWlhZaUlHWnZiblF0YzJsNlpUMGlOellpSUdacGJHdzlJblJsWVd3aUlHeHZZMkZzWW1GamExOWhaVzFsYlhBOUlteHZZMkZzSWlCc1pYUjBhVzFsUFNKamIyNXVaV04wYVc5dUlpQjBaWGgwVW1Wc1lYa3RabTl5YlMxa1pYWWlPaUl4TW1NNE9EZzRPVE0xTkRRME5pSjlMbk4yWno0PSIsInNpemVzIjoiYW55IiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+<meta name="apple-mobile-web-app-title" content="Harmony · HCB">
+<meta name="application-name" content="Harmony · HCB">
+<!-- WhatsApp / social preview -->
+<meta property="og:title" content="HCB Harmony · Tu portal de salud personal">
+<meta property="og:description" content="Accede a tu programa 360°, tus citas y tu coordinadora personal. Equilibrio · Imagen · Longevidad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sfesquinas.github.io/HARMONY/">
+<meta property="og:image" content="https://sfesquinas.github.io/HARMONY/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HCB Harmony · Portal del Paciente">
+<meta name="twitter:description" content="Tu programa 360°, citas y coordinadora personal. The Science of Living Better.">
+<!-- Home screen icon: H with HCB below -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM4IiBmaWxsPSIjMWE1ZjZlIi8+PHJlY3QgeD0iMCIgeT0iMTMwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iMCIgZmlsbD0iIzE0NGQ1YSIvPjxyZWN0IHg9IjAiIHk9IjEzMCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI1MCIgcng9IjAiIGZpbGw9IiMxMjQyNGUiLz48cmVjdCB4PSIwIiB5PSIxNDIiIHdpZHRoPSIxODAiIGhlaWdodD0iMzgiIHJ4PSIwIiBmaWxsPSIjMGYzODQzIi8+PHJlY3QgeT0iMTQwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjQwIiByeD0iMCIgZmlsbD0iIzBkMzMzZCIvPjxyZWN0IHk9IjEzNSIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI0NSIgcng9IjAiIGZpbGw9InJnYmEoMCwwLDAsMC4yNSkiLz48dGV4dCB4PSI5MCIgeT0iMTIyIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjMwMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkg8L3RleHQ+PHRleHQgeD0iOTAiIHk9IjE2NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC43KSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjMiPkhDQjwvdGV4dD48L3N2Zz4=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231a5f6e'/%3E%3Crect y='135' width='180' height='45' rx='0' fill='rgba(0,0,0,0.25)'/%3E%3Ctext x='90' y='122' font-family='Georgia,serif' font-size='96' font-weight='300' fill='white' text-anchor='middle'%3EH%3C/text%3E%3Ctext x='90' y='166' font-family='Arial,sans-serif' font-size='22' fill='rgba(255,255,255,0.7)' text-anchor='middle' letter-spacing='3'%3EHCB%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSENCIEhhcm1vbnkiLCJzaG9ydF9uYW1lIjoiSGFybW9ueSBIQ0IiLCJkZXNjcmlwdGlvbiI6IlR1IHBvcnRhbCBwZXJzb25hbCBIQ0IgSGFybW9ueSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMWE1ZjZlIiwidGhlbWVfY29sb3IiOiIjMWE1ZjZlIn0=">
 <style>
   /* Offline-resilient fonts: system serif + sans as fallback, Google Fonts loaded async when online */
   @font-face {
@@ -471,6 +481,208 @@
   /* ── SVG RING ── */
   .ring-svg { transform: rotate(-90deg); }
 
+  /* ── NPS / PROM / PREM ── */
+  .nps-hero {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    border-radius: 18px; padding: 28px 24px; margin-bottom: 20px; text-align: center;
+  }
+  .nps-hero-icon { font-size: 40px; margin-bottom: 10px; }
+  .nps-hero-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: white; margin-bottom: 6px; }
+  .nps-hero-sub { font-size: 12px; color: rgba(255,255,255,0.65); letter-spacing: 1px; }
+  .nps-progress-bar {
+    height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 24px; overflow: hidden;
+  }
+  .nps-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent));
+    border-radius: 2px; transition: width 0.4s ease;
+  }
+  .nps-card {
+    background: white; border-radius: 18px; border: 1px solid var(--border);
+    padding: 28px 24px; margin-bottom: 16px;
+    animation: fadeSlideIn 0.25s ease both;
+  }
+  .nps-question {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300;
+    color: var(--text-dark); margin-bottom: 6px; line-height: 1.35;
+  }
+  .nps-hint { font-size: 12px; color: var(--text-light); margin-bottom: 22px; }
+  /* NPS 0-10 scale */
+  .nps-scale {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px;
+  }
+  .nps-num {
+    width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: white; font-size: 14px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+  }
+  .nps-num:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-light); }
+  .nps-num.selected { background: var(--teal-dark); color: white; border-color: var(--teal-dark); }
+  .nps-scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-light); margin-bottom: 20px; }
+  /* Stars */
+  .star-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .star-btn { font-size: 32px; cursor: pointer; transition: transform 0.15s; background: none; border: none; padding: 4px; }
+  .star-btn:hover, .star-btn.lit { transform: scale(1.2); }
+  /* Options */
+  .nps-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .nps-option {
+    padding: 14px 18px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: white; text-align: left; font-size: 14px; color: var(--text-dark);
+    cursor: pointer; transition: all 0.15s; font-family: 'Inter', sans-serif;
+  }
+  .nps-option:hover { border-color: var(--teal); background: var(--teal-light); }
+  .nps-option.selected { border-color: var(--teal-dark); background: var(--teal-light); color: var(--teal-dark); font-weight: 500; }
+  /* Textarea */
+  .nps-textarea {
+    width: 100%; padding: 14px; border-radius: 12px; border: 1.5px solid var(--border);
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-dark);
+    resize: none; height: 100px; outline: none; transition: border-color 0.2s;
+    background: var(--surface); margin-bottom: 20px;
+  }
+  .nps-textarea:focus { border-color: var(--teal); }
+  .nps-next-btn {
+    width: 100%; padding: 14px; border-radius: 12px; background: var(--teal-dark);
+    color: white; border: none; font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+  }
+  .nps-next-btn:hover { background: var(--teal); }
+  .nps-next-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  /* Result */
+  .nps-result {
+    background: white; border-radius: 18px; border: 1px solid var(--border);
+    padding: 32px 24px; text-align: center;
+  }
+  .nps-score-ring {
+    width: 100px; height: 100px; margin: 0 auto 16px;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .nps-score-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300;
+    color: var(--teal-dark); position: absolute;
+  }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 24px 0; }
+  .kpi-box {
+    background: var(--surface); border-radius: 14px; padding: 16px 10px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .kpi-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; }
+  .kpi-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; }
+  .kpi-val.green { color: #2a8a5f; }
+  .kpi-val.amber { color: var(--gold); }
+  .kpi-val.red { color: #c0392b; }
+
+  /* ── AI CHAT ── */
+  #page-chat { background: var(--surface); min-height: 100vh; display: none; flex-direction: column; }
+  #page-chat.active { display: flex; flex-direction: column; }
+  .chat-header {
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; align-items: center; gap: 14px;
+    position: sticky; top: 64px; z-index: 10;
+  }
+  .chat-header-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .chat-header-status { font-size: 11px; color: #2a8a5f; display: flex; align-items: center; gap: 4px; }
+  .chat-header-status::before { content:''; width:6px; height:6px; border-radius:50%; background:#2a8a5f; display:inline-block; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 16px 16px 16px;
+    display: flex; flex-direction: column; gap: 14px;
+    padding-bottom: 80px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .msg-wrap { display: flex; gap: 10px; max-width: 88%; }
+  .msg-wrap.user { align-self: flex-end; flex-direction: row-reverse; }
+  .msg-wrap.ai { align-self: flex-start; }
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    margin-top: 2px;
+  }
+  .msg-bubble {
+    padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.6;
+    max-width: 100%;
+  }
+  .msg-wrap.user .msg-bubble {
+    background: var(--teal-dark); color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .msg-wrap.ai .msg-bubble {
+    background: white; color: var(--text-dark); border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+  .msg-wrap.ai .msg-bubble strong { color: var(--teal-dark); }
+  .msg-time { font-size: 10px; color: var(--text-light); margin-top: 4px; text-align: right; }
+  .msg-wrap.ai .msg-time { text-align: left; }
+  .typing-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal-mid); margin: 0 2px;
+    animation: typing 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+  .chat-suggestions {
+    display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 8px;
+  }
+  .chat-suggestion {
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--teal);
+    background: white; color: var(--teal-dark); font-size: 12px; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: 'Inter', sans-serif;
+  }
+  .chat-suggestion:hover { background: var(--teal-light); }
+  .chat-input-bar {
+    background: white; border-top: 1px solid var(--border);
+    padding: 10px 14px; display: flex; gap: 10px; align-items: flex-end;
+    position: sticky; bottom: 0;
+  }
+  @media (max-width: 768px) {
+    .chat-input-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  }
+  .chat-input {
+    flex: 1; border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 16px;
+    resize: none; outline: none; max-height: 100px; line-height: 1.5;
+    transition: border-color 0.2s; background: var(--surface);
+    -webkit-appearance: none;
+  }
+  .chat-input:focus { border-color: var(--teal); background: white; }
+  .chat-send-btn {
+    width: 42px; height: 42px; border-radius: 50%; background: var(--teal-dark);
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s;
+  }
+  .chat-send-btn:hover { background: var(--teal); transform: scale(1.05); }
+  .chat-send-btn svg { width: 18px; height: 18px; stroke: white; }
+
+  /* ── ACCORDION ── */
+  .acc-item {
+    background: white; border-radius: 14px; border: 1px solid var(--border);
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .acc-header {
+    width: 100%; padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+    background: none; border: none; cursor: pointer; text-align: left;
+    font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent;
+  }
+  .acc-header:active { background: var(--teal-light); }
+  .acc-title { flex: 1; font-size: 15px; font-weight: 500; color: var(--text-dark); }
+  .acc-arrow {
+    width: 18px; height: 18px; color: var(--text-light);
+    transition: transform 0.25s ease; flex-shrink: 0;
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    display: none; padding: 0 18px 18px;
+  }
+  .acc-item.open .acc-body { display: block; }
+
+  /* Pillar detail bottom padding fix */
+  #pillar-detail-content { padding-bottom: 80px; }
+
   /* ── LOCK LANG BUTTONS ── */
   .lock-lang-btn {
     padding: 7px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.25);
@@ -854,14 +1066,30 @@
 
   <!-- CONTACTO -->
   <div class="page" id="page-contacto">
-    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Inicio</button>
+    <button class="back-btn" onclick="showPage('home', document.querySelectorAll('.nav-btn')[0])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Inicio</span></button>
     <div class="contact-container">
-      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:24px;">Contacto y solicitudes</div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <div class="contact-icon">💬</div>
-          <div class="contact-title">Escribe a tu coordinadora</div>
-          <div class="contact-desc">Tu coordinadora personal responde en menos de 24h. Para urgencias, llama directamente a tu centro.</div>
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:20px;">Contacto y solicitudes</div>
+
+      <!-- Direct contact always visible -->
+      <div style="background:linear-gradient(135deg,var(--teal-dark),var(--teal));border-radius:16px;padding:20px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:6px">Contacto directo</div>
+          <div style="color:white;font-size:15px;font-weight:500" id="coord-direct-name">Laura Sánchez · HCB Benidorm</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px">harmony@hcbhospitales.com</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="coord-btn primary" style="padding:9px 16px;font-size:12px" onclick="window.location.href='mailto:harmony@hcbhospitales.com'">Email</button>
+          <button class="coord-btn secondary" id="contact-wa-btn" style="padding:9px 16px;font-size:12px">WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Accordion -->
+      <div class="acc-item" id="acc-1">
+        <button class="acc-header" onclick="toggleAcc('acc-1')">
+          <span>💬</span><span class="acc-title">Escribe a tu coordinadora</span>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-body">
           <div class="contact-form-group">
             <label class="contact-label">Asunto</label>
             <select class="contact-select">
@@ -878,20 +1106,20 @@
           </div>
           <button class="contact-submit" onclick="showToast('Mensaje enviado. Tu coordinadora te responderá en breve.')">Enviar mensaje</button>
         </div>
+      </div>
 
-        <div class="contact-card">
-          <div class="contact-icon">📅</div>
-          <div class="contact-title">Solicitar nueva cita</div>
-          <div class="contact-desc">Indica el área y disponibilidad y tu coordinadora confirmará la cita en la agenda.</div>
+      <div class="acc-item" id="acc-2">
+        <button class="acc-header" onclick="toggleAcc('acc-2')">
+          <span>📅</span><span class="acc-title">Solicitar nueva cita</span>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-body">
           <div class="contact-form-group">
             <label class="contact-label">Área</label>
             <select class="contact-select">
-              <option>Longevidad</option>
-              <option>Salud Hormonal</option>
-              <option>Medicina Estética</option>
-              <option>Estética · Aparatología</option>
-              <option>Cirugía Plástica</option>
-              <option>Salud Capilar</option>
+              <option>Longevidad</option><option>Salud Hormonal</option>
+              <option>Medicina Estética</option><option>Estética · Aparatología</option>
+              <option>Cirugía Plástica</option><option>Salud Capilar</option>
               <option>Composición Corporal</option>
             </select>
           </div>
@@ -909,20 +1137,20 @@
           </div>
           <button class="contact-submit" onclick="showToast('Solicitud recibida. Confirmaremos tu cita en breve.')">Solicitar cita</button>
         </div>
+      </div>
 
-        <div class="contact-card">
-          <div class="contact-icon">✨</div>
-          <div class="contact-title">Quiero conocer más áreas</div>
-          <div class="contact-desc">Solicita información sobre áreas que aún no forman parte de tu programa. Sin compromiso.</div>
+      <div class="acc-item" id="acc-3">
+        <button class="acc-header" onclick="toggleAcc('acc-3')">
+          <span>✨</span><span class="acc-title">Quiero conocer más áreas</span>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="acc-body">
           <div class="contact-form-group">
             <label class="contact-label">Me interesa</label>
             <select class="contact-select">
-              <option>Longevidad y Well-Aging</option>
-              <option>Salud Hormonal</option>
-              <option>Cirugía Plástica</option>
-              <option>Salud Capilar</option>
-              <option>Control de Peso</option>
-              <option>Medicina Estética</option>
+              <option>Longevidad y Well-Aging</option><option>Salud Hormonal</option>
+              <option>Cirugía Plástica</option><option>Salud Capilar</option>
+              <option>Control de Peso</option><option>Medicina Estética</option>
             </select>
           </div>
           <div class="contact-form-group">
@@ -931,75 +1159,182 @@
           </div>
           <button class="contact-submit" onclick="showToast('Gracias. Tu coordinadora te contactará con información personalizada.')">Solicitar información</button>
         </div>
-
-        <div class="contact-card" style="background:linear-gradient(135deg,var(--teal-dark),var(--teal));border:none;">
-          <div class="contact-icon">📞</div>
-          <div class="contact-title" style="color:white;">Contacto directo</div>
-          <div class="contact-desc" style="color:rgba(255,255,255,0.7)">Para consultas urgentes o si prefieres hablar directamente con tu centro.</div>
-          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
-            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;border:1px solid rgba(255,255,255,0.15)">
-              <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px">HCB Benidorm</div>
-              <div style="color:white;font-size:16px;font-weight:500">+34 965 XXX XXX</div>
-            </div>
-            <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;border:1px solid rgba(255,255,255,0.15)">
-              <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px">Coordinadora directa</div>
-              <div style="color:white;font-size:14px">harmony@hcbhospitales.com</div>
-            </div>
-          </div>
-        </div>
       </div>
+
     </div>
   </div>
-</div>
+
+  <!-- AI CHAT -->
+  <div class="page" id="page-chat">
+    <div class="chat-header">
+      <button class="back-btn" onclick="showPage('home',null)" style="margin:0;padding:6px 12px;border:none;background:none;color:var(--text-mid);display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="chat-header-avatar">🤖</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Harmony IA · Asistente personal</div>
+        <div class="chat-header-status" id="chat-status">En línea</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+    <div class="chat-input-bar">
+      <textarea class="chat-input" id="chat-input" rows="1" placeholder="Pregunta sobre tu tratamiento…" onkeydown="chatKeydown(event)" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
+      <button class="chat-send-btn" onclick="chatSend()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- NPS / PROM / PREM -->
+  <div class="page" id="page-nps" style="background:var(--surface);min-height:100vh">
+    <button class="back-btn" onclick="showPage('home',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span id="nps-back-label">Inicio</span></button>
+    <div style="padding:20px 24px 60px;max-width:600px;margin:0 auto" id="nps-container"></div>
+  </div>
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
+
+<!-- CHAT FAB -->
+<button id="chat-fab" onclick="showPage('chat',null)" style="
+  display:none; position:fixed; bottom:88px; right:20px; z-index:55;
+  width:56px; height:56px; border-radius:50%; background:var(--teal-dark);
+  border:none; cursor:pointer; box-shadow:0 4px 20px rgba(26,95,110,0.35);
+  align-items:center; justify-content:center; transition:all 0.2s;
+">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  <span style="position:absolute;top:8px;right:8px;width:10px;height:10px;background:#2a8a5f;border-radius:50%;border:2px solid white"></span>
+</button>
 
 <script>
 const PATIENTS = {
   margaret: {
     name: 'Margaret', fullName: 'Margaret van der Berg',
-    gender: 'F', lang: 'NL',
+    gender: 'F', lang: 'EN',
     center: 'HCB Benidorm', initials: 'MV',
     plan: 'Harmony Synergy · Semestral',
     planProgress: 65,
-    coordinator: { name: 'Laura Sánchez', role: 'Coordinadora Harmony · Benidorm', initials: 'LS' },
+    coordinator: { name: 'Laura Sánchez', role: {ES:'Coordinadora Harmony · Benidorm',EN:'Harmony Coordinator · Benidorm',NL:'Harmony Coördinator · Benidorm',DE:'Harmony Koordinatorin · Benidorm'}, initials: 'LS' },
     stats: [
-      { label: 'Sesiones completadas', value: '8', detail: 'desde enero 2026' },
-      { label: 'Próxima cita', value: '27 Jun', detail: 'Medicina Estética' },
-      { label: 'Áreas activas', value: '3', detail: 'de 7 pilares' }
+      { label: {ES:'Sesiones completadas',EN:'Sessions completed',NL:'Voltooide sessies',DE:'Abgeschlossene Sitzungen'}, value: '8', detail: {ES:'desde enero 2026',EN:'since January 2026',NL:'sinds januari 2026',DE:'seit Januar 2026'} },
+      { label: {ES:'Próxima cita',EN:'Next appointment',NL:'Volgende afspraak',DE:'Nächster Termin'}, value: '27 Jun', detail: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'} },
+      { label: {ES:'Áreas activas',EN:'Active areas',NL:'Actieve gebieden',DE:'Aktive Bereiche'}, value: '3', detail: {ES:'de 7 pilares',EN:'of 7 pillars',NL:'van 7 pijlers',DE:'von 7 Säulen'} }
     ],
-    nextAppt: { icon: '💉', title: 'Medicina Estética · Facial', meta: 'Viernes 27 junio · 11:00h · Dra. Ramírez · HCB Benidorm' },
+    nextAppt: {
+      icon: '💉',
+      title: {ES:'Medicina Estética · Facial',EN:'Aesthetic Medicine · Facial',NL:'Esthetische Geneeskunde · Gezicht',DE:'Ästhetische Medizin · Gesicht'},
+      meta: {ES:'Viernes 27 junio · 11:00h · Dra. Ramírez · HCB Benidorm',EN:'Friday 27 June · 11:00 · Dr. Ramírez · HCB Benidorm',NL:'Vrijdag 27 juni · 11:00 · Dr. Ramírez · HCB Benidorm',DE:'Freitag, 27. Juni · 11:00 Uhr · Dr. Ramírez · HCB Benidorm'}
+    },
     pillars: [
-      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'active', desc: 'Programa Executive Longevity activo con seguimiento trimestral.', tags: ['Analítica avanzada', 'Nutrición precisión', 'Infusiones IV'] },
-      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'active', desc: 'Tratamientos no invasivos y aparatología activos.', tags: ['Aparatología', 'Post-operatorio', 'Hidratación IV'] },
-      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'active', desc: 'Tratamiento facial con protocolo bioestimulador activo.', tags: ['Toxina botulínica', 'Rellenos', 'Bioestimuladores'] },
-      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'suggested', desc: 'Recomendado por tu médico de longevidad. Diagnóstico inicial gratuito.', tags: ['Menopausia', 'Perimenopausia', 'Diagnóstico hormonal'], gold: true },
-      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['PRP capilar', 'Diagnóstico tricológico'] },
-      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Cirugía facial', 'Mamaria', 'Corporal'] },
-      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['GLP-1', 'Nutrición', 'Seguimiento metabólico'] }
+      { key: 'longevidad', icon: '⏳', status: 'active',
+        name: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+        desc: {ES:'Programa Executive Longevity activo con seguimiento trimestral.',EN:'Active Executive Longevity programme with quarterly follow-up.',NL:'Actief Executive Longevity-programma met driemaandelijkse opvolging.',DE:'Aktives Executive Longevity-Programm mit vierteljährlicher Nachverfolgung.'},
+        tags: {ES:['Analítica avanzada','Nutrición precisión','Infusiones IV'],EN:['Advanced analytics','Precision nutrition','IV infusions'],NL:['Geavanceerde analyse','Precisie voeding','IV infusies'],DE:['Erweiterte Analytik','Präzisionsernährung','IV-Infusionen']}
+      },
+      { key: 'estetica', icon: '✨', status: 'active',
+        name: {ES:'Estética Integral',EN:'Integral Aesthetics',NL:'Integrale Esthetiek',DE:'Integrale Ästhetik'},
+        desc: {ES:'Tratamientos no invasivos y aparatología activos.',EN:'Active non-invasive treatments and technology.',NL:'Actieve niet-invasieve behandelingen en apparatuur.',DE:'Aktive nicht-invasive Behandlungen und Technologie.'},
+        tags: {ES:['Aparatología','Post-operatorio','Hidratación IV'],EN:['Technology','Post-operative','IV hydration'],NL:['Apparatuur','Post-operatief','IV hydratatie'],DE:['Technologie','Postoperativ','IV-Hydratation']}
+      },
+      { key: 'medestetica', icon: '💉', status: 'active',
+        name: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+        desc: {ES:'Tratamiento facial con protocolo bioestimulador activo.',EN:'Facial treatment with active biostimulator protocol.',NL:'Gezichtsbehandeling met actief biostimulatorprotocol.',DE:'Gesichtsbehandlung mit aktivem Biostimulator-Protokoll.'},
+        tags: {ES:['Toxina botulínica','Rellenos','Bioestimuladores'],EN:['Botulinum toxin','Fillers','Biostimulators'],NL:['Botulinetoxine','Fillers','Biostimulators'],DE:['Botulinumtoxin','Füller','Biostimulanzien']}
+      },
+      { key: 'hormonal', icon: '⚖️', status: 'suggested', gold: true,
+        name: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        desc: {ES:'Recomendado por tu médico de longevidad. Diagnóstico inicial gratuito.',EN:'Recommended by your longevity physician. Free initial diagnosis.',NL:'Aanbevolen door uw longéviteitarts. Gratis eerste diagnose.',DE:'Von Ihrem Longevity-Arzt empfohlen. Kostenlose Erstdiagnose.'},
+        tags: {ES:['Menopausia','Perimenopausia','Diagnóstico hormonal'],EN:['Menopause','Perimenopause','Hormonal diagnosis'],NL:['Menopauze','Perimenopauze','Hormonale diagnose'],DE:['Menopause','Perimenopause','Hormonelle Diagnose']}
+      },
+      { key: 'capilar', icon: '🌿', status: 'inactive',
+        name: {ES:'Salud Capilar',EN:'Hair Health',NL:'Haargezondheid',DE:'Haargesundheit'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['PRP capilar','Diagnóstico tricológico'],EN:['Hair PRP','Trichological diagnosis'],NL:['Haar-PRP','Trichologische diagnose'],DE:['Haar-PRP','Trichologische Diagnose']}
+      },
+      { key: 'cirugia', icon: '🏥', status: 'inactive',
+        name: {ES:'Cirugía Plástica',EN:'Plastic Surgery',NL:'Plastische Chirurgie',DE:'Plastische Chirurgie'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['Cirugía facial','Mamaria','Corporal'],EN:['Facial surgery','Breast','Body'],NL:['Gezichtschirurgie','Borst','Lichaam'],DE:['Gesichtschirurgie','Brust','Körper']}
+      },
+      { key: 'peso', icon: '📊', status: 'inactive',
+        name: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['GLP-1','Nutrición','Seguimiento metabólico'],EN:['GLP-1','Nutrition','Metabolic monitoring'],NL:['GLP-1','Voeding','Metabolische monitoring'],DE:['GLP-1','Ernährung','Metabolisches Monitoring']}
+      }
     ],
     services: [
-      { icon: '⏳', name: 'Longevidad · Executive Program', detail: 'Siguiente revisión trimestral · Julio 2026', status: 'active' },
-      { icon: '✨', name: 'Estética · Aparatología facial', detail: 'Sesión 4 de 6 · Próxima: 15 Jul', status: 'active' },
-      { icon: '💉', name: 'Medicina Estética · Facial', detail: 'Protocolo bioestimulador · Próxima: 27 Jun', status: 'active' },
-      { icon: '⚖️', name: 'Salud Hormonal', detail: 'Pendiente de confirmar fecha inicial', status: 'pending' }
+      { icon: '⏳', status: 'active',
+        name: {ES:'Longevidad · Executive Program',EN:'Longevity · Executive Program',NL:'Longeviteit · Executive Programma',DE:'Langlebigkeit · Executive-Programm'},
+        detail: {ES:'Siguiente revisión trimestral · Julio 2026',EN:'Next quarterly review · July 2026',NL:'Volgende driemaandelijkse beoordeling · Juli 2026',DE:'Nächste vierteljährliche Überprüfung · Juli 2026'}
+      },
+      { icon: '✨', status: 'active',
+        name: {ES:'Estética · Aparatología facial',EN:'Aesthetics · Facial technology',NL:'Esthetiek · Gezichtsapparatuur',DE:'Ästhetik · Gesichtstechnologie'},
+        detail: {ES:'Sesión 4 de 6 · Próxima: 15 Jul',EN:'Session 4 of 6 · Next: 15 Jul',NL:'Sessie 4 van 6 · Volgende: 15 jul',DE:'Sitzung 4 von 6 · Nächste: 15. Jul'}
+      },
+      { icon: '💉', status: 'active',
+        name: {ES:'Medicina Estética · Facial',EN:'Aesthetic Medicine · Facial',NL:'Esthetische Geneeskunde · Gezicht',DE:'Ästhetische Medizin · Gesicht'},
+        detail: {ES:'Protocolo bioestimulador · Próxima: 27 Jun',EN:'Biostimulator protocol · Next: 27 Jun',NL:'Biostimulatorprotocol · Volgende: 27 jun',DE:'Biostimulator-Protokoll · Nächste: 27. Jun'}
+      },
+      { icon: '⚖️', status: 'pending',
+        name: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        detail: {ES:'Pendiente de confirmar fecha inicial',EN:'Pending confirmation of initial date',NL:'Wacht op bevestiging van de initiële datum',DE:'Bestätigung des Anfangsdatums ausstehend'}
+      }
     ],
     citas: [
-      { day: '27', month: 'Jun', title: 'Medicina Estética · Facial', meta: 'Dra. Ramírez · 11:00h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
-      { day: '15', month: 'Jul', title: 'Estética · Aparatología', meta: 'Laura Sánchez · 10:30h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
-      { day: '08', month: 'Ago', title: 'Revisión Longevidad', meta: 'Dr. Morales · 12:00h · HCB Benidorm', chip: 'Pendiente', chipClass: 'chip-pending' },
-      { day: '—', month: 'Pronto', title: 'Salud Hormonal · Primera consulta', meta: 'Pendiente de asignación · Tu coordinadora te contactará', chip: 'Por confirmar', chipClass: 'chip-pending' }
+      { day: '27', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'Medicina Estética · Facial',EN:'Aesthetic Medicine · Facial',NL:'Esthetische Geneeskunde · Gezicht',DE:'Ästhetische Medizin · Gesicht'},
+        meta: {ES:'Dra. Ramírez · 11:00h · HCB Benidorm',EN:'Dr. Ramírez · 11:00 · HCB Benidorm',NL:'Dr. Ramírez · 11:00 · HCB Benidorm',DE:'Dr. Ramírez · 11:00 Uhr · HCB Benidorm'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      },
+      { day: '15', month: {ES:'Jul',EN:'Jul',NL:'Jul',DE:'Jul'},
+        title: {ES:'Estética · Aparatología',EN:'Aesthetics · Technology',NL:'Esthetiek · Apparatuur',DE:'Ästhetik · Technologie'},
+        meta: {ES:'Laura Sánchez · 10:30h · HCB Benidorm',EN:'Laura Sánchez · 10:30 · HCB Benidorm',NL:'Laura Sánchez · 10:30 · HCB Benidorm',DE:'Laura Sánchez · 10:30 Uhr · HCB Benidorm'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      },
+      { day: '08', month: {ES:'Ago',EN:'Aug',NL:'Aug',DE:'Aug'},
+        title: {ES:'Revisión Longevidad',EN:'Longevity Review',NL:'Longeviteit Beoordeling',DE:'Langlebigkeits-Überprüfung'},
+        meta: {ES:'Dr. Morales · 12:00h · HCB Benidorm',EN:'Dr. Morales · 12:00 · HCB Benidorm',NL:'Dr. Morales · 12:00 · HCB Benidorm',DE:'Dr. Morales · 12:00 Uhr · HCB Benidorm'},
+        chip: {ES:'Pendiente',EN:'Pending',NL:'In afwachting',DE:'Ausstehend'}, chipClass: 'chip-pending'
+      },
+      { day: '—', month: {ES:'Pronto',EN:'Soon',NL:'Binnenkort',DE:'Bald'},
+        title: {ES:'Salud Hormonal · Primera consulta',EN:'Hormonal Health · First consultation',NL:'Hormonale Gezondheid · Eerste consult',DE:'Hormonelle Gesundheit · Erstkonsultation'},
+        meta: {ES:'Pendiente de asignación · Tu coordinadora te contactará',EN:'Pending assignment · Your coordinator will contact you',NL:'Wacht op toewijzing · Uw coördinator neemt contact met u op',DE:'Zuweisung ausstehend · Ihre Koordinatorin wird Sie kontaktieren'},
+        chip: {ES:'Por confirmar',EN:'To confirm',NL:'Te bevestigen',DE:'Zu bestätigen'}, chipClass: 'chip-pending'
+      }
     ],
     historial: [
-      { day: '03', month: 'Jun', title: 'Infusión IV · Vitamínica', meta: 'Enfermería Harmony · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' },
-      { day: '20', month: 'May', title: 'Consulta Longevidad inicial', meta: 'Dr. Morales · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' }
+      { day: '03', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'Infusión IV · Vitamínica',EN:'IV Infusion · Vitamins',NL:'IV Infusie · Vitaminen',DE:'IV-Infusion · Vitamine'},
+        meta: {ES:'Enfermería Harmony · HCB Benidorm',EN:'Harmony Nursing · HCB Benidorm',NL:'Harmony Verpleging · HCB Benidorm',DE:'Harmony Pflege · HCB Benidorm'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      },
+      { day: '20', month: {ES:'May',EN:'May',NL:'Mei',DE:'Mai'},
+        title: {ES:'Consulta Longevidad inicial',EN:'Initial Longevity consultation',NL:'Initieel Longeviteit consult',DE:'Erste Langlebigkeits-Konsultation'},
+        meta: {ES:'Dr. Morales · HCB Benidorm',EN:'Dr. Morales · HCB Benidorm',NL:'Dr. Morales · HCB Benidorm',DE:'Dr. Morales · HCB Benidorm'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      }
     ],
     guia: [
-      { area: 'Longevidad', title: 'Tu edad biológica vs. cronológica', text: 'Descubre qué determina cómo envejece realmente tu cuerpo y qué factores están en tu mano modificar.', thumb: 'longevidad', isNew: true },
-      { area: 'Medicina Estética', title: 'Bioestimuladores: qué esperar', text: 'Guía completa del protocolo que estás siguiendo: cómo funciona, qué notarás y cuándo.', thumb: 'estetica' },
-      { area: 'Salud Hormonal', title: 'Perimenopausia: señales tempranas', text: 'Lo que tu cuerpo intenta decirte años antes de la menopausia y por qué actuar ahora marca la diferencia.', thumb: 'hormonal', isNew: true },
-      { area: 'Estética', title: 'Aparatología de última generación', text: 'Cómo funciona la tecnología de radiofrecuencia y por qué el resultado mejora con cada sesión.', thumb: 'estetica' }
+      { thumb: 'longevidad', isNew: true,
+        area: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+        title: {ES:'Tu edad biológica vs. cronológica',EN:'Your biological age vs. chronological age',NL:'Uw biologische leeftijd vs. chronologische leeftijd',DE:'Ihr biologisches vs. chronologisches Alter'},
+        text: {ES:'Descubre qué determina cómo envejece realmente tu cuerpo y qué factores están en tu mano modificar.',EN:'Discover what determines how your body really ages and which factors you can modify.',NL:'Ontdek wat bepaalt hoe uw lichaam echt veroudert en welke factoren u kunt beïnvloeden.',DE:'Entdecken Sie, was bestimmt, wie Ihr Körper wirklich altert und welche Faktoren Sie beeinflussen können.'}
+      },
+      { thumb: 'estetica',
+        area: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+        title: {ES:'Bioestimuladores: qué esperar',EN:'Biostimulators: what to expect',NL:'Biostimulators: wat te verwachten',DE:'Biostimulanzien: was Sie erwarten können'},
+        text: {ES:'Guía completa del protocolo que estás siguiendo: cómo funciona, qué notarás y cuándo.',EN:'Complete guide to the protocol you are following: how it works, what you will notice and when.',NL:'Volledige gids voor het protocol dat u volgt: hoe het werkt, wat u zult merken en wanneer.',DE:'Vollständiger Leitfaden zu dem Protokoll, dem Sie folgen: wie es funktioniert, was Sie wann bemerken werden.'}
+      },
+      { thumb: 'hormonal', isNew: true,
+        area: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        title: {ES:'Perimenopausia: señales tempranas',EN:'Perimenopause: early signs',NL:'Perimenopauze: vroege signalen',DE:'Perimenopause: frühe Anzeichen'},
+        text: {ES:'Lo que tu cuerpo intenta decirte años antes de la menopausia y por qué actuar ahora marca la diferencia.',EN:'What your body is trying to tell you years before menopause and why acting now makes all the difference.',NL:'Wat uw lichaam u probeert te vertellen jaren voor de menopauze en waarom nu handelen het verschil maakt.',DE:'Was Ihr Körper Ihnen Jahre vor den Wechseljahren sagen will und warum jetzt zu handeln den Unterschied macht.'}
+      },
+      { thumb: 'estetica',
+        area: {ES:'Estética',EN:'Aesthetics',NL:'Esthetiek',DE:'Ästhetik'},
+        title: {ES:'Aparatología de última generación',EN:'Latest generation technology',NL:'Nieuwste generatie apparatuur',DE:'Technologie der neuesten Generation'},
+        text: {ES:'Cómo funciona la tecnología de radiofrecuencia y por qué el resultado mejora con cada sesión.',EN:'How radiofrequency technology works and why results improve with each session.',NL:'Hoe radiofrequentietechnologie werkt en waarom de resultaten verbeteren met elke sessie.',DE:'Wie Radiofrequenztechnologie funktioniert und warum sich die Ergebnisse mit jeder Sitzung verbessern.'}
+      }
     ]
   },
   james: {
@@ -1008,38 +1343,104 @@ const PATIENTS = {
     center: 'HCB Dénia', initials: 'JT',
     plan: 'Harmony Essential · Trimestral',
     planProgress: 40,
-    coordinator: { name: 'Carmen Blasco', role: 'Coordinadora Harmony · Dénia', initials: 'CB' },
+    coordinator: { name: 'Carmen Blasco', role: {ES:'Coordinadora Harmony · Dénia',EN:'Harmony Coordinator · Dénia',NL:'Harmony Coördinator · Dénia',DE:'Harmony Koordinatorin · Dénia'}, initials: 'CB' },
     stats: [
-      { label: 'Sesiones completadas', value: '3', detail: 'desde marzo 2026' },
-      { label: 'Próxima cita', value: '02 Jul', detail: 'Salud Hormonal' },
-      { label: 'Áreas activas', value: '2', detail: 'de 7 pilares' }
+      { label: {ES:'Sesiones completadas',EN:'Sessions completed',NL:'Voltooide sessies',DE:'Abgeschlossene Sitzungen'}, value: '3', detail: {ES:'desde marzo 2026',EN:'since March 2026',NL:'sinds maart 2026',DE:'seit März 2026'} },
+      { label: {ES:'Próxima cita',EN:'Next appointment',NL:'Volgende afspraak',DE:'Nächster Termin'}, value: '02 Jul', detail: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'} },
+      { label: {ES:'Áreas activas',EN:'Active areas',NL:'Actieve gebieden',DE:'Aktive Bereiche'}, value: '2', detail: {ES:'de 7 pilares',EN:'of 7 pillars',NL:'van 7 pijlers',DE:'von 7 Säulen'} }
     ],
-    nextAppt: { icon: '⚖️', title: 'Salud Hormonal · Revisión TRT', meta: 'Miércoles 2 julio · 10:00h · Dr. García · HCB Dénia' },
+    nextAppt: {
+      icon: '⚖️',
+      title: {ES:'Salud Hormonal · Revisión TRT',EN:'Hormonal Health · TRT Review',NL:'Hormonale Gezondheid · TRT Beoordeling',DE:'Hormonelle Gesundheit · TRT-Überprüfung'},
+      meta: {ES:'Miércoles 2 julio · 10:00h · Dr. García · HCB Dénia',EN:'Wednesday 2 July · 10:00 · Dr. García · HCB Dénia',NL:'Woensdag 2 juli · 10:00 · Dr. García · HCB Dénia',DE:'Mittwoch, 2. Juli · 10:00 Uhr · Dr. García · HCB Dénia'}
+    },
     pillars: [
-      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'active', desc: 'Protocolo TRT activo con seguimiento mensual.', tags: ['TRT', 'Andrología', 'Diagnóstico hormonal'] },
-      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'active', desc: 'Sesiones de PRP capilar en curso.', tags: ['PRP capilar', 'Diagnóstico tricológico', 'Mesoterapia'] },
-      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'suggested', desc: 'Complemento natural a tu protocolo hormonal.', tags: ['Analítica avanzada', 'Nutrición precisión'], gold: true },
-      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'suggested', desc: 'Tratamientos específicos para hombre disponibles.', tags: ['Facial hombre', 'Corporal', 'Urología estética'], gold: true },
-      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Aparatología', 'No invasivos'] },
-      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Facial', 'Corporal'] },
-      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['Metabólico', 'GLP-1'] }
+      { key: 'hormonal', icon: '⚖️', status: 'active',
+        name: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        desc: {ES:'Protocolo TRT activo con seguimiento mensual.',EN:'Active TRT protocol with monthly follow-up.',NL:'Actief TRT-protocol met maandelijkse opvolging.',DE:'Aktives TRT-Protokoll mit monatlicher Nachverfolgung.'},
+        tags: {ES:['TRT','Andrología','Diagnóstico hormonal'],EN:['TRT','Andrology','Hormonal diagnosis'],NL:['TRT','Andrologie','Hormonale diagnose'],DE:['TRT','Andrologie','Hormonelle Diagnose']}
+      },
+      { key: 'capilar', icon: '🌿', status: 'active',
+        name: {ES:'Salud Capilar',EN:'Hair Health',NL:'Haargezondheid',DE:'Haargesundheit'},
+        desc: {ES:'Sesiones de PRP capilar en curso.',EN:'Hair PRP sessions in progress.',NL:'Haar-PRP-sessies in uitvoering.',DE:'Haar-PRP-Sitzungen in Bearbeitung.'},
+        tags: {ES:['PRP capilar','Diagnóstico tricológico','Mesoterapia'],EN:['Hair PRP','Trichological diagnosis','Mesotherapy'],NL:['Haar-PRP','Trichologische diagnose','Mesotherapie'],DE:['Haar-PRP','Trichologische Diagnose','Mesotherapie']}
+      },
+      { key: 'longevidad', icon: '⏳', status: 'suggested', gold: true,
+        name: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+        desc: {ES:'Complemento natural a tu protocolo hormonal.',EN:'Natural complement to your hormonal protocol.',NL:'Natuurlijk aanvulling op uw hormonale protocol.',DE:'Natürliche Ergänzung zu Ihrem Hormonprotokoll.'},
+        tags: {ES:['Analítica avanzada','Nutrición precisión'],EN:['Advanced analytics','Precision nutrition'],NL:['Geavanceerde analyse','Precisie voeding'],DE:['Erweiterte Analytik','Präzisionsernährung']}
+      },
+      { key: 'medestetica', icon: '💉', status: 'suggested', gold: true,
+        name: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+        desc: {ES:'Tratamientos específicos para hombre disponibles.',EN:'Specific treatments for men available.',NL:'Specifieke behandelingen voor mannen beschikbaar.',DE:'Spezifische Behandlungen für Männer verfügbar.'},
+        tags: {ES:['Facial hombre','Corporal','Urología estética'],EN:['Male facial','Body','Urological aesthetics'],NL:['Mannelijk gezicht','Lichaam','Urologische esthetiek'],DE:['Männliches Gesicht','Körper','Urologische Ästhetik']}
+      },
+      { key: 'estetica', icon: '✨', status: 'inactive',
+        name: {ES:'Estética Integral',EN:'Integral Aesthetics',NL:'Integrale Esthetiek',DE:'Integrale Ästhetik'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['Aparatología','No invasivos'],EN:['Technology','Non-invasive'],NL:['Apparatuur','Niet-invasief'],DE:['Technologie','Nicht-invasiv']}
+      },
+      { key: 'cirugia', icon: '🏥', status: 'inactive',
+        name: {ES:'Cirugía Plástica',EN:'Plastic Surgery',NL:'Plastische Chirurgie',DE:'Plastische Chirurgie'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['Facial','Corporal'],EN:['Facial','Body'],NL:['Gezicht','Lichaam'],DE:['Gesicht','Körper']}
+      },
+      { key: 'peso', icon: '📊', status: 'inactive',
+        name: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['Metabólico','GLP-1'],EN:['Metabolic','GLP-1'],NL:['Metabolisch','GLP-1'],DE:['Metabolisch','GLP-1']}
+      }
     ],
     services: [
-      { icon: '⚖️', name: 'Salud Hormonal · TRT', detail: 'Revisión mensual · Próxima: 2 Jul', status: 'active' },
-      { icon: '🌿', name: 'PRP Capilar', detail: 'Sesión 2 de 4 · Próxima: 18 Jul', status: 'active' }
+      { icon: '⚖️', status: 'active',
+        name: {ES:'Salud Hormonal · TRT',EN:'Hormonal Health · TRT',NL:'Hormonale Gezondheid · TRT',DE:'Hormonelle Gesundheit · TRT'},
+        detail: {ES:'Revisión mensual · Próxima: 2 Jul',EN:'Monthly review · Next: 2 Jul',NL:'Maandelijkse beoordeling · Volgende: 2 jul',DE:'Monatliche Überprüfung · Nächste: 2. Jul'}
+      },
+      { icon: '🌿', status: 'active',
+        name: {ES:'PRP Capilar',EN:'Hair PRP',NL:'Haar-PRP',DE:'Haar-PRP'},
+        detail: {ES:'Sesión 2 de 4 · Próxima: 18 Jul',EN:'Session 2 of 4 · Next: 18 Jul',NL:'Sessie 2 van 4 · Volgende: 18 jul',DE:'Sitzung 2 von 4 · Nächste: 18. Jul'}
+      }
     ],
     citas: [
-      { day: '02', month: 'Jul', title: 'Salud Hormonal · Revisión TRT', meta: 'Dr. García · 10:00h · HCB Dénia', chip: 'Confirmada', chipClass: 'chip-confirmed' },
-      { day: '18', month: 'Jul', title: 'PRP Capilar · Sesión 2', meta: 'Dr. Fernández · 11:30h · HCB Dénia', chip: 'Confirmada', chipClass: 'chip-confirmed' }
+      { day: '02', month: {ES:'Jul',EN:'Jul',NL:'Jul',DE:'Jul'},
+        title: {ES:'Salud Hormonal · Revisión TRT',EN:'Hormonal Health · TRT Review',NL:'Hormonale Gezondheid · TRT Beoordeling',DE:'Hormonelle Gesundheit · TRT-Überprüfung'},
+        meta: {ES:'Dr. García · 10:00h · HCB Dénia',EN:'Dr. García · 10:00 · HCB Dénia',NL:'Dr. García · 10:00 · HCB Dénia',DE:'Dr. García · 10:00 Uhr · HCB Dénia'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      },
+      { day: '18', month: {ES:'Jul',EN:'Jul',NL:'Jul',DE:'Jul'},
+        title: {ES:'PRP Capilar · Sesión 2',EN:'Hair PRP · Session 2',NL:'Haar-PRP · Sessie 2',DE:'Haar-PRP · Sitzung 2'},
+        meta: {ES:'Dr. Fernández · 11:30h · HCB Dénia',EN:'Dr. Fernández · 11:30 · HCB Dénia',NL:'Dr. Fernández · 11:30 · HCB Dénia',DE:'Dr. Fernández · 11:30 Uhr · HCB Dénia'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      }
     ],
     historial: [
-      { day: '15', month: 'Jun', title: 'PRP Capilar · Sesión 1', meta: 'Dr. Fernández · HCB Dénia', chip: 'Completada', chipClass: 'chip-confirmed' },
-      { day: '10', month: 'May', title: 'Consulta Hormonal inicial', meta: 'Dr. García · HCB Dénia', chip: 'Completada', chipClass: 'chip-confirmed' }
+      { day: '15', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'PRP Capilar · Sesión 1',EN:'Hair PRP · Session 1',NL:'Haar-PRP · Sessie 1',DE:'Haar-PRP · Sitzung 1'},
+        meta: {ES:'Dr. Fernández · HCB Dénia',EN:'Dr. Fernández · HCB Dénia',NL:'Dr. Fernández · HCB Dénia',DE:'Dr. Fernández · HCB Dénia'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      },
+      { day: '10', month: {ES:'May',EN:'May',NL:'Mei',DE:'Mai'},
+        title: {ES:'Consulta Hormonal inicial',EN:'Initial Hormonal consultation',NL:'Initieel Hormonaal consult',DE:'Erste Hormonkonsultation'},
+        meta: {ES:'Dr. García · HCB Dénia',EN:'Dr. García · HCB Dénia',NL:'Dr. García · HCB Dénia',DE:'Dr. García · HCB Dénia'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      }
     ],
     guia: [
-      { area: 'Salud Hormonal', title: 'TRT: lo que nadie te explica', text: 'Guía completa del protocolo de terapia hormonal masculina. Qué cambios notar y en qué plazos.', thumb: 'hormonal', isNew: true },
-      { area: 'Salud Capilar', title: 'PRP capilar: el ciclo de recuperación', text: 'Por qué el PRP necesita varias sesiones y cómo potenciar los resultados entre visitas.', thumb: 'capilar' },
-      { area: 'Longevidad', title: 'Salud hormonal y longevidad', text: 'La conexión directa entre tu equilibrio hormonal y cómo envejeces. Por qué tratar uno mejora el otro.', thumb: 'longevidad' }
+      { thumb: 'hormonal', isNew: true,
+        area: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        title: {ES:'TRT: lo que nadie te explica',EN:'TRT: what nobody tells you',NL:'TRT: wat niemand u vertelt',DE:'TRT: Was niemand Ihnen erklärt'},
+        text: {ES:'Guía completa del protocolo de terapia hormonal masculina. Qué cambios notar y en qué plazos.',EN:'Complete guide to male hormone therapy protocol. What changes to notice and in what timeframe.',NL:'Volledige gids voor het mannelijke hormoontherapieprotocol. Welke veranderingen u kunt opmerken en wanneer.',DE:'Vollständiger Leitfaden zum männlichen Hormontherapieprotokoll. Welche Veränderungen wann zu erwarten sind.'}
+      },
+      { thumb: 'capilar',
+        area: {ES:'Salud Capilar',EN:'Hair Health',NL:'Haargezondheid',DE:'Haargesundheit'},
+        title: {ES:'PRP capilar: el ciclo de recuperación',EN:'Hair PRP: the recovery cycle',NL:'Haar-PRP: de herstelcyclus',DE:'Haar-PRP: der Erholungszyklus'},
+        text: {ES:'Por qué el PRP necesita varias sesiones y cómo potenciar los resultados entre visitas.',EN:'Why PRP requires several sessions and how to boost results between visits.',NL:'Waarom PRP meerdere sessies vereist en hoe u de resultaten tussen bezoeken kunt versterken.',DE:'Warum PRP mehrere Sitzungen erfordert und wie Sie die Ergebnisse zwischen den Besuchen steigern können.'}
+      },
+      { thumb: 'longevidad',
+        area: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+        title: {ES:'Salud hormonal y longevidad',EN:'Hormonal health and longevity',NL:'Hormonale gezondheid en longeviteit',DE:'Hormonelle Gesundheit und Langlebigkeit'},
+        text: {ES:'La conexión directa entre tu equilibrio hormonal y cómo envejeces. Por qué tratar uno mejora el otro.',EN:'The direct connection between your hormonal balance and how you age. Why treating one improves the other.',NL:'De directe verbinding tussen uw hormonale balans en hoe u veroudert. Waarom het behandelen van één het andere verbetert.',DE:'Die direkte Verbindung zwischen Ihrem Hormonhaushalt und Ihrem Alterungsprozess. Warum die Behandlung des einen das andere verbessert.'}
+      }
     ]
   },
   ana: {
@@ -1048,42 +1449,122 @@ const PATIENTS = {
     center: 'Policlínica Calpe', initials: 'AL',
     plan: 'Harmony Longevity · Anual',
     planProgress: 82,
-    coordinator: { name: 'Marta Pérez', role: 'Coordinadora Harmony · Calpe', initials: 'MP' },
+    coordinator: { name: 'Marta Pérez', role: {ES:'Coordinadora Harmony · Calpe',EN:'Harmony Coordinator · Calpe',NL:'Harmony Coördinator · Calpe',DE:'Harmony Koordinatorin · Calpe'}, initials: 'MP' },
     stats: [
-      { label: 'Sesiones completadas', value: '14', detail: 'desde octubre 2025' },
-      { label: 'Próxima cita', value: '25 Jun', detail: 'Post-operatorio' },
-      { label: 'Áreas activas', value: '4', detail: 'de 7 pilares' }
+      { label: {ES:'Sesiones completadas',EN:'Sessions completed',NL:'Voltooide sessies',DE:'Abgeschlossene Sitzungen'}, value: '14', detail: {ES:'desde octubre 2025',EN:'since October 2025',NL:'sinds oktober 2025',DE:'seit Oktober 2025'} },
+      { label: {ES:'Próxima cita',EN:'Next appointment',NL:'Volgende afspraak',DE:'Nächster Termin'}, value: '25 Jun', detail: {ES:'Post-operatorio',EN:'Post-operative',NL:'Post-operatief',DE:'Postoperativ'} },
+      { label: {ES:'Áreas activas',EN:'Active areas',NL:'Actieve gebieden',DE:'Aktive Bereiche'}, value: '4', detail: {ES:'de 7 pilares',EN:'of 7 pillars',NL:'van 7 pijlers',DE:'von 7 Säulen'} }
     ],
-    nextAppt: { icon: '🏥', title: 'Post-operatorio Mamaria · Revisión', meta: 'Miércoles 25 junio · 09:30h · Dra. Torres · HCB Benidorm' },
+    nextAppt: {
+      icon: '🏥',
+      title: {ES:'Post-operatorio Mamaria · Revisión',EN:'Breast post-operative · Review',NL:'Borst post-operatief · Beoordeling',DE:'Brust postoperativ · Überprüfung'},
+      meta: {ES:'Miércoles 25 junio · 09:30h · Dra. Torres · HCB Benidorm',EN:'Wednesday 25 June · 09:30 · Dr. Torres · HCB Benidorm',NL:'Woensdag 25 juni · 09:30 · Dr. Torres · HCB Benidorm',DE:'Mittwoch, 25. Juni · 09:30 Uhr · Dr. Torres · HCB Benidorm'}
+    },
     pillars: [
-      { key: 'cirugia', name: 'Cirugía Plástica', icon: '🏥', status: 'active', desc: 'Post-operatorio mamaria en seguimiento activo.', tags: ['Cirugía mamaria', 'Post-op activo', 'Seguimiento'] },
-      { key: 'medestetica', name: 'Medicina Estética', icon: '💉', status: 'active', desc: 'Protocolo facial y corporal activo. Específico mujer.', tags: ['Gineo-estética', 'Facial', 'Corporal'] },
-      { key: 'estetica', name: 'Estética Integral', icon: '✨', status: 'active', desc: 'Tratamientos post-operatorios y aparatología.', tags: ['Post-operatorio', 'Drenaje', 'Aparatología'] },
-      { key: 'peso', name: 'Composición Corporal', icon: '📊', status: 'active', desc: 'Control metabólico y nutricional integrado.', tags: ['Nutrición precisión', 'Seguimiento metabólico'] },
-      { key: 'hormonal', name: 'Salud Hormonal', icon: '⚖️', status: 'suggested', desc: 'Recomendado post-cirugía para optimizar recuperación.', tags: ['PCOS', 'Equilibrio hormonal'], gold: true },
-      { key: 'longevidad', name: 'Longevidad', icon: '⏳', status: 'inactive', desc: 'Disponible en tu plan Longevidad.', tags: ['Analítica avanzada', 'Well-Aging'] },
-      { key: 'capilar', name: 'Salud Capilar', icon: '🌿', status: 'inactive', desc: 'Disponible cuando lo necesites.', tags: ['PRP capilar'] }
+      { key: 'cirugia', icon: '🏥', status: 'active',
+        name: {ES:'Cirugía Plástica',EN:'Plastic Surgery',NL:'Plastische Chirurgie',DE:'Plastische Chirurgie'},
+        desc: {ES:'Post-operatorio mamaria en seguimiento activo.',EN:'Breast post-operative under active follow-up.',NL:'Borst post-operatief onder actieve opvolging.',DE:'Brust postoperativ unter aktiver Nachverfolgung.'},
+        tags: {ES:['Cirugía mamaria','Post-op activo','Seguimiento'],EN:['Breast surgery','Active post-op','Follow-up'],NL:['Borststheek','Actief post-op','Opvolging'],DE:['Brustchirurgie','Aktives Post-op','Nachverfolgung']}
+      },
+      { key: 'medestetica', icon: '💉', status: 'active',
+        name: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+        desc: {ES:'Protocolo facial y corporal activo. Específico mujer.',EN:'Active facial and body protocol. Women-specific.',NL:'Actief gezichts- en lichaamsprotocol. Vrouwspecifiek.',DE:'Aktives Gesichts- und Körperprotokoll. Frauenspezifisch.'},
+        tags: {ES:['Gineo-estética','Facial','Corporal'],EN:['Gynaeco-aesthetics','Facial','Body'],NL:['Gynaeco-esthetiek','Gezicht','Lichaam'],DE:['Gynäko-Ästhetik','Gesicht','Körper']}
+      },
+      { key: 'estetica', icon: '✨', status: 'active',
+        name: {ES:'Estética Integral',EN:'Integral Aesthetics',NL:'Integrale Esthetiek',DE:'Integrale Ästhetik'},
+        desc: {ES:'Tratamientos post-operatorios y aparatología.',EN:'Post-operative treatments and technology.',NL:'Post-operatieve behandelingen en apparatuur.',DE:'Postoperative Behandlungen und Technologie.'},
+        tags: {ES:['Post-operatorio','Drenaje','Aparatología'],EN:['Post-operative','Drainage','Technology'],NL:['Post-operatief','Drainage','Apparatuur'],DE:['Postoperativ','Drainage','Technologie']}
+      },
+      { key: 'peso', icon: '📊', status: 'active',
+        name: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+        desc: {ES:'Control metabólico y nutricional integrado.',EN:'Integrated metabolic and nutritional monitoring.',NL:'Geïntegreerde metabolische en voedingsmonitoring.',DE:'Integriertes metabolisches und ernährungsbezogenes Monitoring.'},
+        tags: {ES:['Nutrición precisión','Seguimiento metabólico'],EN:['Precision nutrition','Metabolic monitoring'],NL:['Precisie voeding','Metabolische monitoring'],DE:['Präzisionsernährung','Metabolisches Monitoring']}
+      },
+      { key: 'hormonal', icon: '⚖️', status: 'suggested', gold: true,
+        name: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+        desc: {ES:'Recomendado post-cirugía para optimizar recuperación.',EN:'Recommended post-surgery to optimise recovery.',NL:'Aanbevolen na operatie om het herstel te optimaliseren.',DE:'Nach der Operation empfohlen, um die Erholung zu optimieren.'},
+        tags: {ES:['PCOS','Equilibrio hormonal'],EN:['PCOS','Hormonal balance'],NL:['PCOS','Hormonale balans'],DE:['PCOS','Hormonelles Gleichgewicht']}
+      },
+      { key: 'longevidad', icon: '⏳', status: 'inactive',
+        name: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+        desc: {ES:'Disponible en tu plan Longevidad.',EN:'Available in your Longevity plan.',NL:'Beschikbaar in uw Longeviteit-plan.',DE:'In Ihrem Langlebigkeits-Plan verfügbar.'},
+        tags: {ES:['Analítica avanzada','Well-Aging'],EN:['Advanced analytics','Well-Aging'],NL:['Geavanceerde analyse','Well-Aging'],DE:['Erweiterte Analytik','Well-Aging']}
+      },
+      { key: 'capilar', icon: '🌿', status: 'inactive',
+        name: {ES:'Salud Capilar',EN:'Hair Health',NL:'Haargezondheid',DE:'Haargesundheit'},
+        desc: {ES:'Disponible cuando lo necesites.',EN:'Available when you need it.',NL:'Beschikbaar wanneer u het nodig heeft.',DE:'Verfügbar, wenn Sie es brauchen.'},
+        tags: {ES:['PRP capilar'],EN:['Hair PRP'],NL:['Haar-PRP'],DE:['Haar-PRP']}
+      }
     ],
     services: [
-      { icon: '🏥', name: 'Cirugía Plástica · Post-op activo', detail: 'Revisión semanal hasta 15 Jul · Dra. Torres', status: 'active' },
-      { icon: '💉', name: 'Medicina Estética · Facial y corporal', detail: 'Protocolo mujer activo · Próxima: 10 Jul', status: 'active' },
-      { icon: '✨', name: 'Estética · Post-operatorio', detail: 'Drenaje linfático · Sesión 5 de 8', status: 'active' },
-      { icon: '📊', name: 'Composición Corporal', detail: 'Revisión nutricional mensual · 20 Jul', status: 'active' }
+      { icon: '🏥', status: 'active',
+        name: {ES:'Cirugía Plástica · Post-op activo',EN:'Plastic Surgery · Active post-op',NL:'Plastische Chirurgie · Actief post-op',DE:'Plastische Chirurgie · Aktives Post-op'},
+        detail: {ES:'Revisión semanal hasta 15 Jul · Dra. Torres',EN:'Weekly review until 15 Jul · Dr. Torres',NL:'Wekelijkse beoordeling tot 15 jul · Dr. Torres',DE:'Wöchentliche Überprüfung bis 15. Jul · Dr. Torres'}
+      },
+      { icon: '💉', status: 'active',
+        name: {ES:'Medicina Estética · Facial y corporal',EN:'Aesthetic Medicine · Facial and body',NL:'Esthetische Geneeskunde · Gezicht en lichaam',DE:'Ästhetische Medizin · Gesicht und Körper'},
+        detail: {ES:'Protocolo mujer activo · Próxima: 10 Jul',EN:'Active women\'s protocol · Next: 10 Jul',NL:'Actief vrouwenprotocol · Volgende: 10 jul',DE:'Aktives Frauenprotokoll · Nächste: 10. Jul'}
+      },
+      { icon: '✨', status: 'active',
+        name: {ES:'Estética · Post-operatorio',EN:'Aesthetics · Post-operative',NL:'Esthetiek · Post-operatief',DE:'Ästhetik · Postoperativ'},
+        detail: {ES:'Drenaje linfático · Sesión 5 de 8',EN:'Lymphatic drainage · Session 5 of 8',NL:'Lymfedrainage · Sessie 5 van 8',DE:'Lymphdrainage · Sitzung 5 von 8'}
+      },
+      { icon: '📊', status: 'active',
+        name: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+        detail: {ES:'Revisión nutricional mensual · 20 Jul',EN:'Monthly nutritional review · 20 Jul',NL:'Maandelijkse voedingsbeoordeling · 20 jul',DE:'Monatliche Ernährungsüberprüfung · 20. Jul'}
+      }
     ],
     citas: [
-      { day: '25', month: 'Jun', title: 'Post-op Mamaria · Revisión', meta: 'Dra. Torres · 09:30h · HCB Benidorm', chip: 'Confirmada', chipClass: 'chip-confirmed' },
-      { day: '02', month: 'Jul', title: 'Estética · Drenaje linfático', meta: 'Policlínica Calpe · 11:00h', chip: 'Confirmada', chipClass: 'chip-confirmed' },
-      { day: '10', month: 'Jul', title: 'Medicina Estética · Facial', meta: 'Policlínica Calpe · 10:00h', chip: 'Pendiente', chipClass: 'chip-pending' }
+      { day: '25', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'Post-op Mamaria · Revisión',EN:'Breast post-op · Review',NL:'Borst post-op · Beoordeling',DE:'Brust Post-op · Überprüfung'},
+        meta: {ES:'Dra. Torres · 09:30h · HCB Benidorm',EN:'Dr. Torres · 09:30 · HCB Benidorm',NL:'Dr. Torres · 09:30 · HCB Benidorm',DE:'Dr. Torres · 09:30 Uhr · HCB Benidorm'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      },
+      { day: '02', month: {ES:'Jul',EN:'Jul',NL:'Jul',DE:'Jul'},
+        title: {ES:'Estética · Drenaje linfático',EN:'Aesthetics · Lymphatic drainage',NL:'Esthetiek · Lymfedrainage',DE:'Ästhetik · Lymphdrainage'},
+        meta: {ES:'Policlínica Calpe · 11:00h',EN:'Policlinic Calpe · 11:00',NL:'Polikliniek Calpe · 11:00',DE:'Poliklinik Calpe · 11:00 Uhr'},
+        chip: {ES:'Confirmada',EN:'Confirmed',NL:'Bevestigd',DE:'Bestätigt'}, chipClass: 'chip-confirmed'
+      },
+      { day: '10', month: {ES:'Jul',EN:'Jul',NL:'Jul',DE:'Jul'},
+        title: {ES:'Medicina Estética · Facial',EN:'Aesthetic Medicine · Facial',NL:'Esthetische Geneeskunde · Gezicht',DE:'Ästhetische Medizin · Gesicht'},
+        meta: {ES:'Policlínica Calpe · 10:00h',EN:'Policlinic Calpe · 10:00',NL:'Polikliniek Calpe · 10:00',DE:'Poliklinik Calpe · 10:00 Uhr'},
+        chip: {ES:'Pendiente',EN:'Pending',NL:'In afwachting',DE:'Ausstehend'}, chipClass: 'chip-pending'
+      }
     ],
     historial: [
-      { day: '18', month: 'Jun', title: 'Post-op · Revisión semana 2', meta: 'Dra. Torres · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' },
-      { day: '11', month: 'Jun', title: 'Post-op · Revisión semana 1', meta: 'Dra. Torres · HCB Benidorm', chip: 'Completada', chipClass: 'chip-confirmed' }
+      { day: '18', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'Post-op · Revisión semana 2',EN:'Post-op · Week 2 review',NL:'Post-op · Week 2 beoordeling',DE:'Post-op · Woche-2-Überprüfung'},
+        meta: {ES:'Dra. Torres · HCB Benidorm',EN:'Dr. Torres · HCB Benidorm',NL:'Dr. Torres · HCB Benidorm',DE:'Dr. Torres · HCB Benidorm'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      },
+      { day: '11', month: {ES:'Jun',EN:'Jun',NL:'Jun',DE:'Jun'},
+        title: {ES:'Post-op · Revisión semana 1',EN:'Post-op · Week 1 review',NL:'Post-op · Week 1 beoordeling',DE:'Post-op · Woche-1-Überprüfung'},
+        meta: {ES:'Dra. Torres · HCB Benidorm',EN:'Dr. Torres · HCB Benidorm',NL:'Dr. Torres · HCB Benidorm',DE:'Dr. Torres · HCB Benidorm'},
+        chip: {ES:'Completada',EN:'Completed',NL:'Voltooid',DE:'Abgeschlossen'}, chipClass: 'chip-confirmed'
+      }
     ],
     guia: [
-      { area: 'Cirugía Plástica', title: 'Tu recuperación semana a semana', text: 'Qué esperar en cada fase del post-operatorio y cómo optimizar tus resultados desde casa.', thumb: 'cirugia', isNew: true },
-      { area: 'Estética', title: 'Drenaje linfático post-cirugía', text: 'Por qué es fundamental y cómo complementa el trabajo del quirófano en tu recuperación.', thumb: 'estetica' },
-      { area: 'Composición Corporal', title: 'Nutrición para la cicatrización', text: 'Los nutrientes clave que aceleran la regeneración tisular después de la cirugía.', thumb: 'composicion', isNew: true },
-      { area: 'Medicina Estética', title: 'Gineo-estética: el protocolo mujer', text: 'Cómo la medicina estética facial y ginecológica trabajan juntas para un resultado global.', thumb: 'estetica' }
+      { thumb: 'cirugia', isNew: true,
+        area: {ES:'Cirugía Plástica',EN:'Plastic Surgery',NL:'Plastische Chirurgie',DE:'Plastische Chirurgie'},
+        title: {ES:'Tu recuperación semana a semana',EN:'Your recovery week by week',NL:'Uw herstel week voor week',DE:'Ihre Erholung Woche für Woche'},
+        text: {ES:'Qué esperar en cada fase del post-operatorio y cómo optimizar tus resultados desde casa.',EN:'What to expect in each post-operative phase and how to optimise your results from home.',NL:'Wat u kunt verwachten in elke postoperatieve fase en hoe u uw resultaten thuis kunt optimaliseren.',DE:'Was in jeder postoperativen Phase zu erwarten ist und wie Sie Ihre Ergebnisse von zu Hause aus optimieren können.'}
+      },
+      { thumb: 'estetica',
+        area: {ES:'Estética',EN:'Aesthetics',NL:'Esthetiek',DE:'Ästhetik'},
+        title: {ES:'Drenaje linfático post-cirugía',EN:'Post-surgery lymphatic drainage',NL:'Lymfedrainage na operatie',DE:'Lymphdrainage nach der Operation'},
+        text: {ES:'Por qué es fundamental y cómo complementa el trabajo del quirófano en tu recuperación.',EN:'Why it is essential and how it complements the surgical work in your recovery.',NL:'Waarom het essentieel is en hoe het het chirurgische werk aanvult tijdens uw herstel.',DE:'Warum es wesentlich ist und wie es die chirurgische Arbeit bei Ihrer Erholung ergänzt.'}
+      },
+      { thumb: 'composicion', isNew: true,
+        area: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+        title: {ES:'Nutrición para la cicatrización',EN:'Nutrition for healing',NL:'Voeding voor genezing',DE:'Ernährung für die Heilung'},
+        text: {ES:'Los nutrientes clave que aceleran la regeneración tisular después de la cirugía.',EN:'The key nutrients that accelerate tissue regeneration after surgery.',NL:'De belangrijkste voedingsstoffen die de weefselregeneratie na een operatie versnellen.',DE:'Die wichtigsten Nährstoffe, die die Geweberegeneration nach einer Operation beschleunigen.'}
+      },
+      { thumb: 'estetica',
+        area: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+        title: {ES:'Gineo-estética: el protocolo mujer',EN:'Gynaeco-aesthetics: the women\'s protocol',NL:'Gynaeco-esthetiek: het vrouwenprotocol',DE:'Gynäko-Ästhetik: das Frauenprotokoll'},
+        text: {ES:'Cómo la medicina estética facial y ginecológica trabajan juntas para un resultado global.',EN:'How facial and gynaecological aesthetic medicine work together for a comprehensive result.',NL:'Hoe gezichts- en gynaecologische esthetische geneeskunde samenwerken voor een alomvattend resultaat.',DE:'Wie faziale und gynäkologische ästhetische Medizin für ein umfassendes Ergebnis zusammenarbeiten.'}
+      }
     ]
   }
 };
@@ -1121,6 +1602,9 @@ const T = {
     articleCTA: '¿Tienes dudas sobre este tema?', articleCTADesc: 'Tu coordinadora puede orientarte en tu próxima visita o por mensaje.',
     contact: 'Contactar', newBadge: 'Nuevo',
     sessionsCompleted: 'Sesiones completadas', nextApptStat: 'Próxima cita', activeAreas: 'Áreas activas',
+    chatPlaceholder: 'Pregunta sobre tu tratamiento…', chatOnline: 'En línea · Asistente Harmony IA',
+    ratingCard: '⭐ Tu opinión', ratingDesc: '2 min · Ayúdanos a mejorar', ratingLabel: 'Valoración',
+    pending: 'Pendiente',
   },
   EN: {
     selectProfile: 'Select your profile to continue',
@@ -1150,6 +1634,9 @@ const T = {
     articleCTA: 'Questions about this topic?', articleCTADesc: 'Your coordinator can guide you at your next visit or by message.',
     contact: 'Contact', newBadge: 'New',
     sessionsCompleted: 'Sessions completed', nextApptStat: 'Next appointment', activeAreas: 'Active areas',
+    chatPlaceholder: 'Ask about your treatment…', chatOnline: 'Online · Harmony AI Assistant',
+    ratingCard: '⭐ Your feedback', ratingDesc: '2 min · Help us improve', ratingLabel: 'Rating',
+    pending: 'Pending',
   },
   NL: {
     selectProfile: 'Selecteer uw profiel om door te gaan',
@@ -1179,6 +1666,9 @@ const T = {
     articleCTA: 'Vragen over dit onderwerp?', articleCTADesc: 'Uw coördinator kan u begeleiden bij uw volgende bezoek of via een bericht.',
     contact: 'Contact', newBadge: 'Nieuw',
     sessionsCompleted: 'Voltooide sessies', nextApptStat: 'Volgende afspraak', activeAreas: 'Actieve gebieden',
+    chatPlaceholder: 'Stel een vraag over uw behandeling…', chatOnline: 'Online · Harmony AI Assistent',
+    ratingCard: '⭐ Uw mening', ratingDesc: '2 min · Help ons verbeteren', ratingLabel: 'Beoordeling',
+    pending: 'In afwachting',
   },
   DE: {
     selectProfile: 'Profil auswählen um fortzufahren',
@@ -1208,6 +1698,9 @@ const T = {
     articleCTA: 'Fragen zu diesem Thema?', articleCTADesc: 'Ihre Koordinatorin kann Sie beim nächsten Besuch oder per Nachricht beraten.',
     contact: 'Kontakt', newBadge: 'Neu',
     sessionsCompleted: 'Abgeschlossene Sitzungen', nextApptStat: 'Nächster Termin', activeAreas: 'Aktive Bereiche',
+    chatPlaceholder: 'Stellen Sie eine Frage zu Ihrer Behandlung…', chatOnline: 'Online · Harmony KI-Assistent',
+    ratingCard: '⭐ Ihre Meinung', ratingDesc: '2 min · Helfen Sie uns zu verbessern', ratingLabel: 'Bewertung',
+    pending: 'Ausstehend',
   }
 };
 
@@ -1245,39 +1738,59 @@ function setLang(lang) {
 
 function applyLang() {
   const tl = T[currentLang] || T.ES;
-  // nav labels
+  // top nav
   const navBtns = document.querySelectorAll('.nav-btn');
-  if (navBtns.length >= 5) {
-    navBtns[0].textContent = tl.navHome;
-    navBtns[1].textContent = tl.navProgram;
-    navBtns[2].textContent = tl.navAppts;
-    navBtns[3].textContent = tl.navGuide;
-    navBtns[4].textContent = tl.navContact;
-  }
-  // bottom nav labels
-  const bnavSpans = document.querySelectorAll('.bnav-btn span');
+  const navKeys = ['navHome','navProgram','navAppts','navGuide','navContact'];
+  navBtns.forEach((b,i) => { if (navKeys[i]) b.textContent = tl[navKeys[i]]; });
+  // bottom nav — only first 5 bnav-btns (skip lang btn)
+  const bnavBtns = document.querySelectorAll('.bnav-btn:not(#bnav-lang)');
   const bnavKeys = ['navHome','navProgram','navAppts','navGuide','navContact'];
-  bnavSpans.forEach((s,i) => { if (bnavKeys[i]) s.textContent = tl[bnavKeys[i]]; });
-  // logout
-  const lb = document.getElementById('logout-btn');
-  if (lb) lb.textContent = tl.logout;
+  bnavBtns.forEach((b,i) => {
+    const span = b.querySelector('span');
+    if (span && bnavKeys[i]) span.textContent = tl[bnavKeys[i]];
+  });
+  // logout btn
+  const lb = document.querySelector('.logout-btn');
+  if (lb) lb.textContent = tl.logout || 'Salir';
   // lock screen prompt
-  const lp = document.querySelector('.lock-prompt');
+  const lp = document.getElementById('lock-prompt');
   if (lp) lp.textContent = tl.selectProfile;
-  // static page titles
+  // chat placeholder
+  const ci = document.getElementById('chat-input');
+  if (ci) ci.placeholder = tl.chatPlaceholder || 'Escribe tu pregunta…';
+  // chat status
+  const cs = document.getElementById('chat-status');
+  if (cs) cs.textContent = tl.chatOnline || 'En línea';
+  // rating stat card (rendered dynamically but IDs are stable)
+  const rsv = document.getElementById('rating-stat-val');
+  if (rsv) rsv.textContent = tl.ratingCard || '⭐ Tu opinión';
+  const rsd = document.getElementById('rating-stat-desc');
+  if (rsd) rsd.textContent = tl.ratingDesc || '2 min · Ayúdanos a mejorar';
+  // back buttons - update all visible ones
+  document.querySelectorAll('.back-btn span').forEach(s => {
+    if (s.textContent && s.id !== 'nps-back-label') s.textContent = tl.back || 'Volver';
+  });
+  // guide page
   const gt = document.querySelector('#page-guia .section-title');
   if (gt) gt.textContent = tl.guideTitle;
   const gs = document.querySelector('#page-guia .section-sub');
   if (gs) gs.textContent = tl.guideSubtitle;
-  const ct = document.querySelector('#page-citas .section-title');
-  // these are rendered dynamically so renderApp handles them
 }
 
 function login(id) {
   currentPatient = PATIENTS[id];
   currentLang = currentPatient.lang || 'ES';
-  document.getElementById('lang-select').value = currentLang;
+  const sel = document.getElementById('lang-select');
+  if (sel) sel.value = currentLang;
+  document.getElementById('bnav-lang-label').textContent = currentLang;
+  document.querySelectorAll('.lock-lang-btn').forEach(b => b.classList.remove('active'));
+  const ll = document.getElementById('ll-' + currentLang);
+  if (ll) ll.classList.add('active');
   applyLang();
+  chatInitialized = false;
+  chatHistory = [];
+  const fab = document.getElementById('chat-fab');
+  if (fab) fab.style.display = 'flex';
   renderApp();
   document.getElementById('lock-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
@@ -1289,7 +1802,11 @@ function login(id) {
 function logout() {
   document.getElementById('lock-screen').style.display = 'flex';
   document.getElementById('app').style.display = 'none';
+  const fab = document.getElementById('chat-fab');
+  if (fab) fab.style.display = 'none';
   currentPatient = null;
+  chatInitialized = false;
+  chatHistory = [];
 }
 
 const PAGE_ORDER = ['home','programa','citas','guia','contacto'];
@@ -1298,6 +1815,7 @@ let swipeStartX = 0, swipeStartY = 0;
 function showPage(name, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const el = document.getElementById('page-' + name);
+  if (!el) return;
   el.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'instant' });
   // top nav
@@ -1311,31 +1829,27 @@ function showPage(name, btn) {
   document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
   const bnavId = 'bnav-' + name;
   if (document.getElementById(bnavId)) document.getElementById(bnavId).classList.add('active');
+  // page-specific init
+  if (name === 'nps') { npsLoad(); renderNPS(); }
+  if (name === 'contacto') { setTimeout(wireContactPage, 50); }
+  if (name === 'chat') {
+    if (!chatInitialized) chatInit();
+    else { renderChatMessages(); renderChatSuggestions(); }
+    const fab = document.getElementById('chat-fab');
+    if (fab) fab.style.display = 'none';
+  } else {
+    const fab = document.getElementById('chat-fab');
+    if (fab && currentPatient) fab.style.display = 'flex';
+  }
 }
 
 // Swipe navigation
-document.addEventListener('touchstart', e => {
-  swipeStartX = e.touches[0].clientX;
-  swipeStartY = e.touches[0].clientY;
-}, { passive: true });
-
-document.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - swipeStartX;
-  const dy = e.changedTouches[0].clientY - swipeStartY;
-  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.8) return;
-  const activePage = document.querySelector('.page.active');
-  if (!activePage) return;
-  const currentName = activePage.id.replace('page-', '');
-  const idx = PAGE_ORDER.indexOf(currentName);
-  if (idx === -1) return; // pillar detail — no swipe
-  if (dx < 0 && idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1], null);
-  if (dx > 0 && idx > 0) showPage(PAGE_ORDER[idx - 1], null);
-}, { passive: true });
-
-
 function renderApp() {
   const p = currentPatient;
   const tl = T[currentLang] || T.ES;
+  const lang = currentLang || 'ES';
+  // helper: resolve multilingual field
+  const gl = f => (typeof f === 'object' && f !== null) ? (f[lang] || f.ES || f) : f;
   // Nav
   document.getElementById('nav-avatar').textContent = p.initials[0];
   document.getElementById('nav-name').textContent = p.name;
@@ -1346,18 +1860,23 @@ function renderApp() {
   document.querySelector('.hero-greeting').textContent = t(greetKey);
   document.getElementById('hero-stats').innerHTML = p.stats.map(s => `
     <div class="hero-stat">
-      <div class="stat-label">${s.label}</div>
+      <div class="stat-label">${gl(s.label)}</div>
       <div class="stat-value">${s.value}</div>
-      <div class="stat-detail">${s.detail}</div>
-    </div>`).join('');
+      <div class="stat-detail">${gl(s.detail)}</div>
+    </div>`).join('') + `
+    <div class="hero-stat" onclick="showPage('nps',null)" style="cursor:pointer;border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15)">
+      <div class="stat-label">${t('ratingLabel') || 'Valoración'}</div>
+      <div class="stat-value" style="font-size:18px" id="rating-stat-val">${tl.ratingCard || '⭐ Tu opinión'}</div>
+      <div class="stat-detail" id="rating-stat-desc">${tl.ratingDesc || '2 min · Ayúdanos a mejorar'}</div>
+    </div>`;
   // Next appt
   const a = p.nextAppt;
   document.getElementById('next-appt').innerHTML = `
     <div class="appt-icon">${a.icon}</div>
     <div class="appt-info">
       <div class="appt-label">${t('nextAppt')}</div>
-      <div class="appt-title">${a.title}</div>
-      <div class="appt-meta">${a.meta}</div>
+      <div class="appt-title">${gl(a.title)}</div>
+      <div class="appt-meta">${gl(a.meta)}</div>
     </div>
     <button class="appt-cta" onclick="showPage('citas', document.querySelectorAll('.nav-btn')[2])">${t('seeAllAppts')}</button>`;
   // Section headers
@@ -1368,10 +1887,10 @@ function renderApp() {
     <div class="pillar-card status-${pi.status}" onclick="openPillar('${pi.key}', '${pi.status}')">
       <span class="pillar-badge badge-${pi.status}">${pi.status === 'active' ? t('active') : pi.status === 'suggested' ? t('suggested') : t('available')}</span>
       <span class="pillar-icon">${pi.icon}</span>
-      <div class="pillar-name">${pi.name}</div>
-      <div class="pillar-desc">${pi.desc}</div>
+      <div class="pillar-name">${gl(pi.name)}</div>
+      <div class="pillar-desc">${gl(pi.desc)}</div>
       <div class="pillar-treatments">
-        ${pi.tags.map(tag => `<span class="treatment-tag${pi.gold ? ' gold' : ''}">${tag}</span>`).join('')}
+        ${(Array.isArray(pi.tags) ? pi.tags : gl(pi.tags)).map(tag => `<span class="treatment-tag${pi.gold ? ' gold' : ''}">${tag}</span>`).join('')}
       </div>
     </div>`).join('');
   // Coordinator
@@ -1382,7 +1901,7 @@ function renderApp() {
       <div class="coord-info">
         <div class="coord-label">${t('yourCoord')}</div>
         <div class="coord-name">${c.name}</div>
-        <div class="coord-role">${c.role}</div>
+        <div class="coord-role">${gl(c.role)}</div>
       </div>
       <div class="coord-actions">
         <button class="coord-btn primary" onclick="window.location.href='mailto:harmony@hcbhospitales.com'">${t('sendEmail')}</button>
@@ -1415,11 +1934,11 @@ function renderApp() {
     <div class="service-item">
       <div class="service-icon-wrap">${s.icon}</div>
       <div>
-        <div class="service-name">${s.name}</div>
-        <div class="service-detail">${s.detail}</div>
+        <div class="service-name">${gl(s.name)}</div>
+        <div class="service-detail">${gl(s.detail)}</div>
       </div>
       <div class="service-right">
-        <span><span class="service-status-dot dot-${s.status}"></span>${s.status === 'active' ? 'Activo' : 'Pendiente'}</span>
+        <span><span class="service-status-dot dot-${s.status}"></span>${s.status === 'active' ? t('active') : t('pending')}</span>
       </div>
     </div>`).join('');
   // Citas
@@ -1427,64 +1946,103 @@ function renderApp() {
     <div class="cita-card">
       <div class="cita-date-block">
         <div class="cita-day">${c.day}</div>
-        <div class="cita-month">${c.month}</div>
+        <div class="cita-month">${gl(c.month)}</div>
       </div>
       <div class="cita-divider"></div>
       <div class="cita-info">
-        <div class="cita-title">${c.title}</div>
-        <div class="cita-meta">${c.meta}</div>
+        <div class="cita-title">${gl(c.title)}</div>
+        <div class="cita-meta">${gl(c.meta)}</div>
       </div>
-      <span class="cita-chip ${c.chipClass}">${c.chip}</span>
+      <span class="cita-chip ${c.chipClass}">${gl(c.chip)}</span>
     </div>`).join('');
   document.getElementById('historial-list').innerHTML = p.historial.map(h => `
     <div class="cita-card" style="opacity:0.7">
       <div class="cita-date-block">
         <div class="cita-day">${h.day}</div>
-        <div class="cita-month">${h.month}</div>
+        <div class="cita-month">${gl(h.month)}</div>
       </div>
       <div class="cita-divider"></div>
       <div class="cita-info">
-        <div class="cita-title">${h.title}</div>
-        <div class="cita-meta">${h.meta}</div>
+        <div class="cita-title">${gl(h.title)}</div>
+        <div class="cita-meta">${gl(h.meta)}</div>
       </div>
-      <span class="cita-chip ${h.chipClass}">${h.chip}</span>
+      <span class="cita-chip ${h.chipClass}">${gl(h.chip)}</span>
     </div>`).join('');
   // Guía
-  // Guía
   const GUIA_LIBRARY = [
-    { area: 'Longevidad', title: 'Por qué tu edad biológica importa más que la cronológica', text: 'Los biomarcadores que determinan cómo envejece tu organismo y qué puedes hacer para modificarlos.', thumb: 'longevidad' },
-    { area: 'Salud Hormonal', title: 'Las señales hormonales que solemos ignorar', text: 'Fatiga crónica, cambios de peso, sueño fragmentado: lo que tu cuerpo lleva tiempo diciéndote.', thumb: 'hormonal' },
-    { area: 'Medicina Estética', title: 'Bioestimuladores vs. rellenos: cuándo usar cada uno', text: 'Dos herramientas distintas con objetivos distintos. Guía para entender la diferencia antes de la consulta.', thumb: 'estetica' },
-    { area: 'Salud Capilar', title: 'PRP capilar: qué esperar en cada sesión', text: 'El ciclo de respuesta del folículo y por qué los resultados mejoran con el tiempo, no de inmediato.', thumb: 'capilar' },
-    { area: 'Composición Corporal', title: 'GLP-1: más allá de la pérdida de peso', text: 'Cómo los análogos de GLP-1 afectan al metabolismo, la inflamación y la salud cardiovascular.', thumb: 'composicion' },
-    { area: 'Estética', title: 'Radiofrecuencia: por qué el resultado es progresivo', text: 'El mecanismo de remodelación del colágeno y cómo potenciar cada sesión desde casa.', thumb: 'estetica' }
+    { thumb: 'longevidad',
+      area: {ES:'Longevidad',EN:'Longevity',NL:'Longeviteit',DE:'Langlebigkeit'},
+      title: {ES:'Por qué tu edad biológica importa más que la cronológica',EN:'Why your biological age matters more than your chronological age',NL:'Waarom uw biologische leeftijd belangrijker is dan uw chronologische leeftijd',DE:'Warum Ihr biologisches Alter wichtiger ist als Ihr chronologisches Alter'},
+      text: {ES:'Los biomarcadores que determinan cómo envejece tu organismo y qué puedes hacer para modificarlos.',EN:'The biomarkers that determine how your body ages and what you can do to modify them.',NL:'De biomarkers die bepalen hoe uw lichaam veroudert en wat u kunt doen om ze te wijzigen.',DE:'Die Biomarker, die bestimmen, wie Ihr Körper altert, und was Sie tun können, um sie zu verändern.'}
+    },
+    { thumb: 'hormonal',
+      area: {ES:'Salud Hormonal',EN:'Hormonal Health',NL:'Hormonale Gezondheid',DE:'Hormonelle Gesundheit'},
+      title: {ES:'Las señales hormonales que solemos ignorar',EN:'The hormonal signals we tend to ignore',NL:'De hormonale signalen die we vaak negeren',DE:'Die Hormonsignale, die wir oft ignorieren'},
+      text: {ES:'Fatiga crónica, cambios de peso, sueño fragmentado: lo que tu cuerpo lleva tiempo diciéndote.',EN:'Chronic fatigue, weight changes, disrupted sleep: what your body has been telling you for some time.',NL:'Chronische vermoeidheid, gewichtsveranderingen, verstoorde slaap: wat uw lichaam u al een tijdje probeert te vertellen.',DE:'Chronische Müdigkeit, Gewichtsveränderungen, gestörter Schlaf: was Ihr Körper Ihnen schon eine Weile mitteilen will.'}
+    },
+    { thumb: 'estetica',
+      area: {ES:'Medicina Estética',EN:'Aesthetic Medicine',NL:'Esthetische Geneeskunde',DE:'Ästhetische Medizin'},
+      title: {ES:'Bioestimuladores vs. rellenos: cuándo usar cada uno',EN:'Biostimulators vs. fillers: when to use each',NL:'Biostimulators vs. fillers: wanneer elk te gebruiken',DE:'Biostimulanzien vs. Füller: wann was zu verwenden ist'},
+      text: {ES:'Dos herramientas distintas con objetivos distintos. Guía para entender la diferencia antes de la consulta.',EN:'Two different tools with different objectives. A guide to understanding the difference before your consultation.',NL:'Twee verschillende tools met verschillende doelstellingen. Een gids om het verschil te begrijpen vóór uw consult.',DE:'Zwei verschiedene Werkzeuge mit unterschiedlichen Zielen. Ein Leitfaden zum Verständnis des Unterschieds vor Ihrer Beratung.'}
+    },
+    { thumb: 'capilar',
+      area: {ES:'Salud Capilar',EN:'Hair Health',NL:'Haargezondheid',DE:'Haargesundheit'},
+      title: {ES:'PRP capilar: qué esperar en cada sesión',EN:'Hair PRP: what to expect in each session',NL:'Haar-PRP: wat u kunt verwachten bij elke sessie',DE:'Haar-PRP: was Sie bei jeder Sitzung erwarten können'},
+      text: {ES:'El ciclo de respuesta del folículo y por qué los resultados mejoran con el tiempo, no de inmediato.',EN:'The follicle response cycle and why results improve over time, not immediately.',NL:'De follikelresponscyclus en waarom resultaten in de loop van de tijd verbeteren, niet onmiddellijk.',DE:'Der Follikelreaktionszyklus und warum sich die Ergebnisse im Laufe der Zeit verbessern, nicht sofort.'}
+    },
+    { thumb: 'composicion',
+      area: {ES:'Composición Corporal',EN:'Body Composition',NL:'Lichaamssamenstelling',DE:'Körperzusammensetzung'},
+      title: {ES:'GLP-1: más allá de la pérdida de peso',EN:'GLP-1: beyond weight loss',NL:'GLP-1: voorbij gewichtsverlies',DE:'GLP-1: jenseits der Gewichtsabnahme'},
+      text: {ES:'Cómo los análogos de GLP-1 afectan al metabolismo, la inflamación y la salud cardiovascular.',EN:'How GLP-1 analogues affect metabolism, inflammation and cardiovascular health.',NL:'Hoe GLP-1-analogen het metabolisme, de ontsteking en de cardiovasculaire gezondheid beïnvloeden.',DE:'Wie GLP-1-Analoga den Stoffwechsel, Entzündungen und die kardiovaskuläre Gesundheit beeinflussen.'}
+    },
+    { thumb: 'estetica',
+      area: {ES:'Estética',EN:'Aesthetics',NL:'Esthetiek',DE:'Ästhetik'},
+      title: {ES:'Radiofrecuencia: por qué el resultado es progresivo',EN:'Radiofrequency: why results are progressive',NL:'Radiofrequentie: waarom resultaten progressief zijn',DE:'Radiofrequenz: warum Ergebnisse progressiv sind'},
+      text: {ES:'El mecanismo de remodelación del colágeno y cómo potenciar cada sesión desde casa.',EN:'The collagen remodelling mechanism and how to boost each session from home.',NL:'Het collageen-remodellieringsmechanisme en hoe u elke sessie thuis kunt versterken.',DE:'Der Kollagen-Remodellierungsmechanismus und wie Sie jede Sitzung von zu Hause aus optimieren können.'}
+    }
   ];
   const guiaItems = p.guia && p.guia.length > 0 ? p.guia : [];
   const allGuia = [...guiaItems];
-  // fill with library items not already covered
-  const coveredAreas = guiaItems.map(g => g.area);
-  GUIA_LIBRARY.forEach(g => { if (!coveredAreas.includes(g.area)) allGuia.push(g); });
+  // fill with library items not already covered (match by ES area to avoid duplicates)
+  const coveredAreas = guiaItems.map(g => typeof g.area === 'object' ? g.area.ES : g.area);
+  GUIA_LIBRARY.forEach(g => {
+    const areaES = typeof g.area === 'object' ? g.area.ES : g.area;
+    if (!coveredAreas.includes(areaES)) allGuia.push(g);
+  });
+  // helper to resolve lang field
+  // helper to resolve lang field (uses gl from renderApp scope)
   const thumbIcon = t => t==='longevidad'?'⏳':t==='hormonal'?'⚖️':t==='capilar'?'🌿':t==='composicion'?'📊':t==='cirugia'?'🏥':'✨';
+  // store resolved items for openArticulo (always use ES title as key for GUIA_CONTENT lookup)
+  window._guiaItems = allGuia.map(g => ({
+    ...g,
+    _areaDisplay: gl(g.area),
+    _titleDisplay: gl(g.title),
+    _textDisplay: gl(g.text),
+    title: typeof g.title === 'object' ? g.title.ES : g.title, // ES key for GUIA_CONTENT
+    area: typeof g.area === 'object' ? g.area.ES : g.area
+  }));
   if (allGuia.length === 0) {
+    const emptyMsg = {ES:'Contenido en preparación',EN:'Content in preparation',NL:'Inhoud in voorbereiding',DE:'Inhalt in Vorbereitung'};
+    const emptySub = {ES:'Tu equipo Harmony está preparando artículos personalizados.',EN:'Your Harmony team is preparing personalised articles.',NL:'Uw Harmony-team bereidt gepersonaliseerde artikelen voor.',DE:'Ihr Harmony-Team bereitet personalisierte Artikel vor.'};
     document.getElementById('guia-grid').innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:64px 24px">
         <div style="font-size:48px;margin-bottom:16px">📖</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px">Contenido en preparación</div>
-        <div style="font-size:13px;color:var(--text-mid)">Tu equipo Harmony está preparando artículos personalizados para tu programa. Estarán disponibles pronto.</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:8px">${emptyMsg[lang]||emptyMsg.ES}</div>
+        <div style="font-size:13px;color:var(--text-mid)">${emptySub[lang]||emptySub.ES}</div>
       </div>`;
   } else {
-    window._guiaItems = allGuia;
-    document.getElementById('guia-grid').innerHTML = allGuia.map((g, i) => `
+    const newLabel = {ES:'Nuevo',EN:'New',NL:'Nieuw',DE:'Neu'};
+    document.getElementById('guia-grid').innerHTML = window._guiaItems.map((g, i) => `
       <div class="guia-card" onclick="openArticulo(${i})">
         <div class="guia-thumb guia-thumb-${g.thumb}" style="position:relative">
           <span>${thumbIcon(g.thumb)}</span>
-          ${g.isNew ? '<span class="guia-new">Nuevo</span>' : ''}
+          ${g.isNew ? `<span class="guia-new">${newLabel[lang]||'Nuevo'}</span>` : ''}
           ${i >= guiaItems.length ? '<span class="guia-new" style="background:var(--text-light)">Harmony</span>' : ''}
         </div>
         <div class="guia-body">
-          <div class="guia-area">${g.area}</div>
-          <div class="guia-title">${g.title}</div>
-          <div class="guia-text">${g.text}</div>
+          <div class="guia-area">${g._areaDisplay}</div>
+          <div class="guia-title">${g._titleDisplay}</div>
+          <div class="guia-text">${g._textDisplay}</div>
         </div>
       </div>`).join('');
   }
@@ -1775,26 +2333,492 @@ const GUIA_CONTENT = {
   }
 };
 
-function openArticulo(idx) {
+const _articleCache = {}; // cache: `${title}_${lang}` → {intro, body}
+
+async function openArticulo(idx) {
   const g = window._guiaItems ? window._guiaItems[idx] : null;
   if (!g) return;
-  const title = g.title, area = g.area, thumb = g.thumb;
+  const { title, area, thumb } = g;
   const content = GUIA_CONTENT[title];
   const iconMap = {longevidad:'⏳',hormonal:'⚖️',capilar:'🌿',composicion:'📊',cirugia:'🏥',estetica:'✨'};
+  const lang = currentLang || 'ES';
+  const langNames = {ES:'español',EN:'English',NL:'Nederlands',DE:'Deutsch'};
+
   document.getElementById('art-thumb').className = `article-hero guia-thumb guia-thumb-${thumb}`;
   document.getElementById('art-icon').textContent = iconMap[thumb] || '📖';
   document.getElementById('art-area').textContent = area;
   document.getElementById('art-title').textContent = title;
-  if (content) {
-    document.getElementById('art-intro').textContent = content.intro;
-    document.getElementById('art-body').innerHTML = content.body;
-  } else {
+  showPage('articulo', null);
+
+  if (!content) {
     document.getElementById('art-intro').textContent = '';
     document.getElementById('art-body').innerHTML = '<p style="color:var(--text-light);font-style:italic">Contenido en preparación.</p>';
+    return;
   }
-  showPage('articulo', null);
+
+  if (lang === 'ES') {
+    document.getElementById('art-intro').textContent = content.intro;
+    document.getElementById('art-body').innerHTML = content.body;
+    return;
+  }
+
+  const cacheKey = `${title}_${lang}`;
+  if (_articleCache[cacheKey]) {
+    document.getElementById('art-area').textContent = _articleCache[cacheKey].area || area;
+    document.getElementById('art-title').textContent = _articleCache[cacheKey].titleTr || title;
+    document.getElementById('art-intro').textContent = _articleCache[cacheKey].intro;
+    document.getElementById('art-body').innerHTML = _articleCache[cacheKey].body;
+    return;
+  }
+
+  // Show loading state
+  document.getElementById('art-intro').textContent = '';
+  document.getElementById('art-body').innerHTML = `<div style="display:flex;gap:6px;padding:20px 0"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1400,
+        system: `You are a medical content translator for HCB Harmony, a premium longevity and aesthetics medical unit. Translate from Spanish to ${langNames[lang]}. Preserve ALL HTML tags exactly. Keep medical terms accurate. Return ONLY valid JSON with no preamble: {"titleTr":"...","area":"...","intro":"...","body":"..."}`,
+        messages: [{
+          role: 'user',
+          content: `Translate to ${langNames[lang]}:\n{"titleTr":${JSON.stringify(title)},"area":${JSON.stringify(area)},"intro":${JSON.stringify(content.intro)},"body":${JSON.stringify(content.body)}}`
+        }]
+      })
+    });
+    const data = await res.json();
+    const raw = data?.content?.[0]?.text || '{}';
+    const parsed = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    _articleCache[cacheKey] = parsed;
+    document.getElementById('art-area').textContent = parsed.area || area;
+    document.getElementById('art-title').textContent = parsed.titleTr || title;
+    document.getElementById('art-intro').textContent = parsed.intro || content.intro;
+    document.getElementById('art-body').innerHTML = parsed.body || content.body;
+  } catch(e) {
+    document.getElementById('art-intro').textContent = content.intro;
+    document.getElementById('art-body').innerHTML = content.body;
+  }
 }
 
+// ── AI CHAT ENGINE ──
+let chatHistory = [];
+let chatInitialized = false;
+
+const CHAT_SUGGESTIONS = {
+  ES: ['¿Qué champú me recomiendas?','¿Puedo hacer ejercicio hoy?','¿Cuándo veré resultados?','Tengo una duda sobre mi medicación','¿Cómo cuido mi piel en casa?'],
+  EN: ['Which shampoo do you recommend?','Can I exercise today?','When will I see results?','I have a question about my medication','How do I care for my skin at home?'],
+  NL: ['Welke shampoo raadt u aan?','Kan ik vandaag sporten?','Wanneer zie ik resultaten?','Ik heb een vraag over mijn medicatie','Hoe verzorg ik mijn huid thuis?'],
+  DE: ['Welches Shampoo empfehlen Sie?','Kann ich heute Sport treiben?','Wann werde ich Ergebnisse sehen?','Ich habe eine Frage zu meiner Medikation','Wie pflege ich meine Haut zu Hause?']
+};
+
+function chatInit() {
+  if (!currentPatient) return;
+  chatHistory = [];
+  chatInitialized = true;
+
+  // iOS keyboard fix
+  const input = document.getElementById('chat-input');
+  if (input) {
+    input.addEventListener('focus', () => {
+      setTimeout(() => {
+        input.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        const msgs = document.getElementById('chat-messages');
+        if (msgs) msgs.scrollTop = msgs.scrollHeight;
+      }, 350);
+    }, { passive: true });
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const bar = document.querySelector('.chat-input-bar');
+      if (bar && document.getElementById('page-chat').classList.contains('active')) {
+        const offset = window.innerHeight - window.visualViewport.height;
+        bar.style.transform = `translateY(-${offset}px)`;
+      }
+    });
+    window.visualViewport.addEventListener('scroll', () => {
+      const bar = document.querySelector('.chat-input-bar');
+      if (bar && document.getElementById('page-chat').classList.contains('active')) {
+        const offset = window.innerHeight - window.visualViewport.height;
+        bar.style.transform = `translateY(-${offset}px)`;
+      }
+    });
+  }
+  const lang = currentLang || 'ES';
+  const greets = {
+    ES: `¡Hola, ${currentPatient.name}! Soy tu asistente Harmony IA. Puedo responder dudas sobre tu programa, tus tratamientos, cuidados en casa o cualquier pregunta de salud relacionada con tu plan. ¿En qué te ayudo?`,
+    EN: `Hello ${currentPatient.name}! I'm your Harmony AI assistant. I can answer questions about your programme, your treatments, home care or any health question related to your plan. How can I help you?`,
+    NL: `Hallo ${currentPatient.name}! Ik ben uw Harmony AI-assistent. Ik kan vragen beantwoorden over uw programma, behandelingen, thuisverzorging of gezondheidsvragen gerelateerd aan uw plan. Hoe kan ik u helpen?`,
+    DE: `Hallo ${currentPatient.name}! Ich bin Ihr Harmony KI-Assistent. Ich kann Fragen zu Ihrem Programm, Ihren Behandlungen, der Heimpflege oder Gesundheitsfragen beantwortet. Wie kann ich Ihnen helfen?`
+  };
+  chatHistory.push({ role:'assistant', content: greets[lang]||greets.ES });
+  renderChatMessages();
+  renderChatSuggestions();
+}
+
+function renderChatMessages() {
+  const el = document.getElementById('chat-messages');
+  if (!el) return;
+  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  el.innerHTML = chatHistory.map(m => {
+    const isUser = m.role === 'user';
+    return `<div class="msg-wrap ${isUser?'user':'ai'}">
+      ${!isUser ? '<div class="msg-avatar">🤖</div>' : ''}
+      <div>
+        <div class="msg-bubble">${m.content.replace(/\n/g,'<br>')}</div>
+        <div class="msg-time">${now}</div>
+      </div>
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+function renderChatSuggestions() {
+  const el = document.getElementById('chat-suggestions');
+  if (!el) return;
+  const lang = currentLang || 'ES';
+  const sugs = CHAT_SUGGESTIONS[lang] || CHAT_SUGGESTIONS.ES;
+  el.innerHTML = sugs.map(s =>
+    `<button class="chat-suggestion" onclick="chatSendText('${s.replace(/'/g,'&#39;')}')">${s}</button>`
+  ).join('');
+}
+
+function chatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); }
+}
+
+function chatSend() {
+  const input = document.getElementById('chat-input');
+  const text = input?.value?.trim();
+  if (!text) return;
+  input.value = ''; input.style.height = 'auto';
+  chatSendText(text);
+}
+
+function chatSendText(text) {
+  document.getElementById('chat-suggestions').innerHTML = '';
+  chatHistory.push({ role:'user', content: text });
+  renderChatMessages();
+  showTyping();
+  callHarmonyAI(text);
+}
+
+function showTyping() {
+  const el = document.getElementById('chat-messages');
+  if (!el) return;
+  const typing = document.createElement('div');
+  typing.className = 'msg-wrap ai'; typing.id = 'typing-indicator';
+  typing.innerHTML = `<div class="msg-avatar">🤖</div><div class="msg-bubble" style="padding:14px 18px"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  el.appendChild(typing);
+  el.scrollTop = el.scrollHeight;
+}
+
+async function callHarmonyAI(userMsg) {
+  const lang = currentLang || 'ES';
+  const p = currentPatient;
+  const langNames = {ES:'español',EN:'English',NL:'Nederlands',DE:'Deutsch'};
+
+  // Build patient context
+  const activeAreas = p.pillars.filter(pi=>pi.status==='active').map(pi=>pi.name).join(', ');
+  const activeServices = p.services.map(s=>s.name).join(', ');
+
+  const systemPrompt = `Eres el asistente IA de HCB Harmony, una unidad de medicina estética, longevidad y salud hormonal integrada en Grupo HCB Hospitales (Costa Blanca, España).
+
+Datos del paciente:
+- Nombre: ${p.name} ${p.fullName}
+- Centro: ${p.center}
+- Género: ${p.gender === 'F' ? 'Mujer' : 'Hombre'}
+- Plan: ${p.plan}
+- Áreas activas: ${activeAreas}
+- Servicios en curso: ${activeServices}
+- Coordinadora: ${p.coordinator.name}
+
+Reglas de respuesta:
+1. Responde SIEMPRE en ${langNames[lang]||'español'}.
+2. Sé cálido, conciso y claro. Máximo 3-4 párrafos cortos.
+3. Cuando la pregunta sea sobre productos (champús, cremas, suplementos), recomienda opciones reales y específicas coherentes con el plan del paciente.
+4. Para preguntas médicas específicas (dosis, síntomas preocupantes, efectos secundarios graves), indica amablemente que contacte con su coordinadora o el médico de Harmony.
+5. Nunca inventes protocolos que no existan. Si no sabes algo, dilo con honestidad.
+6. Usa el nombre del paciente de vez en cuando para personalizar.
+7. No uses markdown con asteriscos — usa texto plano con saltos de línea si necesitas estructura.`;
+
+  const messages = [
+    ...chatHistory.slice(0,-1).map(m => ({role: m.role, content: m.content})),
+    {role:'user', content: userMsg}
+  ];
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 600,
+        system: systemPrompt,
+        messages
+      })
+    });
+    const data = await res.json();
+    const reply = data?.content?.[0]?.text || '…';
+    document.getElementById('typing-indicator')?.remove();
+    chatHistory.push({ role:'assistant', content: reply });
+    renderChatMessages();
+  } catch(e) {
+    document.getElementById('typing-indicator')?.remove();
+    const errMsg = {ES:'No puedo conectar ahora. Por favor contacta con tu coordinadora.',EN:'Cannot connect right now. Please contact your coordinator.',NL:'Kan nu geen verbinding maken. Neem contact op met uw coördinator.',DE:'Kann jetzt keine Verbindung herstellen. Bitte kontaktieren Sie Ihre Koordinatorin.'};
+    chatHistory.push({ role:'assistant', content: errMsg[lang]||errMsg.ES });
+    renderChatMessages();
+  }
+}
+
+// ── ACCORDION ──
+function toggleAcc(id) {
+  const item = document.getElementById(id);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(a => a.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── NPS PERSISTENCE (sessionStorage) ──
+function npsSave() {
+  try { sessionStorage.setItem('nps_answers', JSON.stringify(npsAnswers)); sessionStorage.setItem('nps_step', npsStep); } catch(e) {}
+}
+function npsLoad() {
+  try {
+    const a = sessionStorage.getItem('nps_answers');
+    const s = sessionStorage.getItem('nps_step');
+    if (a) Object.assign(npsAnswers, JSON.parse(a));
+    if (s) npsStep = parseInt(s);
+  } catch(e) {}
+}
+
+// ── SWIPE — ignore if vertical scroll dominates ──
+document.addEventListener('touchstart', e => {
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - swipeStartX;
+  const dy = e.changedTouches[0].clientY - swipeStartY;
+  // Only trigger if horizontal movement is dominant AND significant
+  if (Math.abs(dx) < 70) return;
+  if (Math.abs(dy) > Math.abs(dx) * 0.5) return; // vertical scroll wins
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  const currentName = activePage.id.replace('page-', '');
+  const idx = PAGE_ORDER.indexOf(currentName);
+  if (idx === -1) return;
+  if (dx < 0 && idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1], null);
+  if (dx > 0 && idx > 0) showPage(PAGE_ORDER[idx - 1], null);
+}, { passive: true });
+
+// Wire contact WhatsApp after renderApp
+function wireContactPage() {
+  const btn = document.getElementById('contact-wa-btn');
+  if (btn && currentPatient) {
+    btn.onclick = () => {
+      const msg = encodeURIComponent('Hola, soy ' + currentPatient.name + ', paciente Harmony ' + currentPatient.center);
+      window.open('https://wa.me/34965000000?text=' + msg, '_blank');
+    };
+  }
+  const nameEl = document.getElementById('coord-direct-name');
+  if (nameEl && currentPatient) {
+    nameEl.textContent = currentPatient.coordinator.name + ' · ' + currentPatient.center;
+  }
+}
+
+const NPS_QUESTIONS = [
+  // NPS
+  { id:'nps', type:'scale', block:'NPS', icon:'🎯',
+    q: { ES:'¿Con qué probabilidad recomendarías Harmony a un familiar o amigo?', EN:'How likely are you to recommend Harmony to a friend or family member?', NL:'Hoe waarschijnlijk is het dat u Harmony aanbeveelt aan een vriend of familielid?', DE:'Wie wahrscheinlich ist es, dass Sie Harmony einem Freund oder Familienmitglied empfehlen?' },
+    hint: { ES:'0 = Nada probable · 10 = Totalmente seguro', EN:'0 = Not at all · 10 = Extremely likely', NL:'0 = Helemaal niet · 10 = Zeer waarschijnlijk', DE:'0 = Überhaupt nicht · 10 = Sehr wahrscheinlich' }
+  },
+  // PROM 1
+  { id:'prom1', type:'stars', block:'PROM', icon:'💪',
+    q: { ES:'¿Cómo valoras la mejora en tu bienestar físico desde que empezaste con Harmony?', EN:'How would you rate the improvement in your physical wellbeing since starting Harmony?', NL:'Hoe beoordeelt u de verbetering van uw fysiek welzijn sinds u met Harmony bent begonnen?', DE:'Wie beurteilen Sie die Verbesserung Ihres körperlichen Wohlbefindens seit Beginn von Harmony?' },
+    hint: { ES:'1 estrella = Sin mejora · 5 estrellas = Mejora muy notable', EN:'1 star = No improvement · 5 stars = Very significant improvement', NL:'1 ster = Geen verbetering · 5 sterren = Zeer aanzienlijke verbetering', DE:'1 Stern = Keine Verbesserung · 5 Sterne = Sehr deutliche Verbesserung' }
+  },
+  // PROM 2
+  { id:'prom2', type:'stars', block:'PROM', icon:'🧠',
+    q: { ES:'¿Ha mejorado tu energía y claridad mental en el día a día?', EN:'Has your energy and mental clarity improved in daily life?', NL:'Is uw energie en mentale helderheid in het dagelijks leven verbeterd?', DE:'Hat sich Ihre Energie und geistige Klarheit im Alltag verbessert?' },
+    hint: { ES:'1 = Sin cambio · 5 = Cambio muy significativo', EN:'1 = No change · 5 = Very significant change', NL:'1 = Geen verandering · 5 = Zeer significante verandering', DE:'1 = Keine Änderung · 5 = Sehr deutliche Änderung' }
+  },
+  // PROM 3
+  { id:'prom3', type:'options', block:'PROM', icon:'📊',
+    q: { ES:'¿Cómo describirías el impacto de tu programa Harmony en tu calidad de vida?', EN:'How would you describe the impact of your Harmony programme on your quality of life?', NL:'Hoe zou u de impact van uw Harmony-programma op uw kwaliteit van leven omschrijven?', DE:'Wie würden Sie den Einfluss Ihres Harmony-Programms auf Ihre Lebensqualität beschreiben?' },
+    options: {
+      ES:['Transformador — ha cambiado aspectos importantes de mi vida','Positivo — noto mejoras claras en varios aspectos','Moderado — algunos cambios, pero queda margen de mejora','Limitado — aún no noto cambios significativos'],
+      EN:['Transformative — it has changed important aspects of my life','Positive — I notice clear improvements in several areas','Moderate — some changes, but room for improvement','Limited — I have not yet noticed significant changes'],
+      NL:['Transformatief — het heeft belangrijke aspecten van mijn leven veranderd','Positief — ik merk duidelijke verbeteringen op meerdere gebieden','Matig — enige veranderingen, maar er is nog ruimte voor verbetering','Beperkt — ik heb nog geen significante veranderingen gemerkt'],
+      DE:['Transformativ — es hat wichtige Aspekte meines Lebens verändert','Positiv — ich bemerke deutliche Verbesserungen in mehreren Bereichen','Moderat — einige Änderungen, aber noch Verbesserungspotenzial','Begrenzt — ich habe noch keine wesentlichen Änderungen bemerkt']
+    }
+  },
+  // PREM 1
+  { id:'prem1', type:'stars', block:'PREM', icon:'🤝',
+    q: { ES:'¿Cómo valoras la atención y el trato de tu coordinadora?', EN:'How would you rate the care and attention from your coordinator?', NL:'Hoe beoordeelt u de zorg en aandacht van uw coördinator?', DE:'Wie beurteilen Sie die Betreuung und Aufmerksamkeit Ihrer Koordinatorin?' },
+    hint: { ES:'1 = Mejorable · 5 = Excelente', EN:'1 = Needs improvement · 5 = Excellent', NL:'1 = Vatbaar voor verbetering · 5 = Uitstekend', DE:'1 = Verbesserungswürdig · 5 = Ausgezeichnet' }
+  },
+  // PREM 2
+  { id:'prem2', type:'stars', block:'PREM', icon:'🏥',
+    q: { ES:'¿El espacio y las instalaciones de Harmony superaron tus expectativas?', EN:'Did the Harmony space and facilities exceed your expectations?', NL:'Hebben de Harmony-ruimte en faciliteiten uw verwachtingen overtroffen?', DE:'Haben der Harmony-Raum und die Einrichtungen Ihre Erwartungen übertroffen?' },
+    hint: { ES:'1 = Por debajo de lo esperado · 5 = Muy por encima', EN:'1 = Below expectations · 5 = Far exceeded expectations', NL:'1 = Onder verwachting · 5 = Ver boven verwachting', DE:'1 = Unter den Erwartungen · 5 = Weit über den Erwartungen' }
+  },
+  // PREM 3
+  { id:'prem3', type:'options', block:'PREM', icon:'💬',
+    q: { ES:'¿Qué aspecto de la experiencia Harmony valoras más?', EN:'Which aspect of the Harmony experience do you value most?', NL:'Welk aspect van de Harmony-ervaring waardeert u het meest?', DE:'Welchen Aspekt der Harmony-Erfahrung schätzen Sie am meisten?' },
+    options: {
+      ES:['La coordinación y el seguimiento personalizado','La calidad médica y científica del programa','La experiencia y el entorno (espacio, trato, ambiente)','Los resultados visibles y medibles'],
+      EN:['The personalised coordination and follow-up','The medical and scientific quality of the programme','The experience and environment (space, care, atmosphere)','The visible and measurable results'],
+      NL:['De persoonlijke coördinatie en opvolging','De medische en wetenschappelijke kwaliteit van het programma','De ervaring en omgeving (ruimte, zorg, sfeer)','De zichtbare en meetbare resultaten'],
+      DE:['Die persönliche Koordination und Nachverfolgung','Die medizinische und wissenschaftliche Qualität des Programms','Das Erlebnis und die Umgebung (Raum, Betreuung, Atmosphäre)','Die sichtbaren und messbaren Ergebnisse']
+    }
+  },
+  // Open comment
+  { id:'comment', type:'text', block:'', icon:'✍️',
+    q: { ES:'¿Hay algo que quieras contarnos o sugerir para mejorar tu experiencia?', EN:'Is there anything you would like to share or suggest to improve your experience?', NL:'Is er iets dat u wilt delen of voorstellen om uw ervaring te verbeteren?', DE:'Gibt es etwas, das Sie mitteilen oder vorschlagen möchten, um Ihre Erfahrung zu verbessern?' },
+    hint: { ES:'Opcional — tu feedback es muy valioso para nosotros', EN:'Optional — your feedback is very valuable to us', NL:'Optioneel — uw feedback is zeer waardevol voor ons', DE:'Optional — Ihr Feedback ist sehr wertvoll für uns' }
+  }
+];
+
+let npsStep = 0;
+const npsAnswers = {};
+
+function renderNPS() {
+  const lang = currentLang || 'ES';
+  const total = NPS_QUESTIONS.length;
+  const q = NPS_QUESTIONS[npsStep];
+  const pct = Math.round((npsStep / total) * 100);
+  const blockLabel = { NPS:'NPS · Recomendación', PROM:'PROM · Resultados de salud', PREM:'PREM · Experiencia percibida', '':'Tu opinión' };
+  const nextLabel = { ES: npsStep < total-1 ? 'Siguiente' : 'Finalizar', EN: npsStep < total-1 ? 'Next' : 'Submit', NL: npsStep < total-1 ? 'Volgende' : 'Verzenden', DE: npsStep < total-1 ? 'Weiter' : 'Absenden' };
+
+  document.getElementById('nps-container').innerHTML = `
+    <div class="nps-hero">
+      <div class="nps-hero-icon">${q.icon}</div>
+      <div class="nps-hero-title">${(blockLabel[q.block]||'')[lang] || blockLabel[q.block] || 'Tu valoración'}</div>
+      <div class="nps-hero-sub">${npsStep+1} / ${total}</div>
+    </div>
+    <div class="nps-progress-bar"><div class="nps-progress-fill" style="width:${pct}%"></div></div>
+    <div class="nps-card">
+      <div class="nps-question">${q.q[lang]}</div>
+      ${q.hint ? `<div class="nps-hint">${q.hint[lang]}</div>` : ''}
+      <div id="nps-input-area">${renderNPSInput(q, lang)}</div>
+      <button class="nps-next-btn" id="nps-next" onclick="npsNext()" ${npsAnswers[q.id]===undefined?'disabled':''}>
+        ${nextLabel[lang] || nextLabel.ES}
+      </button>
+    </div>`;
+}
+
+function renderNPSInput(q, lang) {
+  const saved = npsAnswers[q.id];
+  if (q.type === 'scale') {
+    const nums = Array.from({length:11},(_,i)=>i).map(i=>`
+      <button class="nps-num ${saved===i?'selected':''}" onclick="npsSelect('${q.id}',${i})">${i}</button>`).join('');
+    return `<div class="nps-scale">${nums}</div>
+      <div class="nps-scale-labels"><span>0</span><span>5</span><span>10</span></div>`;
+  }
+  if (q.type === 'stars') {
+    const stars = [1,2,3,4,5].map(i=>`
+      <button class="star-btn ${saved>=i?'lit':''}" id="star-${q.id}-${i}" onclick="npsStars('${q.id}',${i})">
+        ${saved>=i?'⭐':'☆'}
+      </button>`).join('');
+    return `<div class="star-row">${stars}</div>`;
+  }
+  if (q.type === 'options') {
+    return `<div class="nps-options">${(q.options[lang]||q.options.ES).map((o,i)=>`
+      <button class="nps-option ${saved===i?'selected':''}" onclick="npsOpt('${q.id}',${i},'${lang}')">${o}</button>`).join('')}</div>`;
+  }
+  if (q.type === 'text') {
+    return `<textarea class="nps-textarea" id="nps-text" placeholder="..." oninput="npsText('${q.id}')">${saved||''}</textarea>`;
+  }
+  return '';
+}
+
+function npsSelect(id, val) {
+  npsAnswers[id] = val;
+  document.querySelectorAll('.nps-num').forEach((b,i) => b.classList.toggle('selected', i===val));
+  document.getElementById('nps-next').disabled = false;
+}
+function npsStars(id, val) {
+  npsAnswers[id] = val;
+  [1,2,3,4,5].forEach(i => {
+    const b = document.getElementById(`star-${id}-${i}`);
+    if (b) { b.textContent = i<=val?'⭐':'☆'; b.classList.toggle('lit',i<=val); }
+  });
+  document.getElementById('nps-next').disabled = false;
+}
+function npsOpt(id, idx, lang) {
+  npsAnswers[id] = idx;
+  document.querySelectorAll('.nps-option').forEach((b,i) => b.classList.toggle('selected',i===idx));
+  document.getElementById('nps-next').disabled = false;
+}
+function npsText(id) {
+  npsAnswers[id] = document.getElementById('nps-text').value;
+  document.getElementById('nps-next').disabled = false;
+}
+
+function npsNext() {
+  npsSave();
+  if (npsStep < NPS_QUESTIONS.length - 1) {
+    npsStep++;
+    renderNPS();
+  } else {
+    sessionStorage.removeItem('nps_answers');
+    sessionStorage.removeItem('nps_step');
+    renderNPSResult();
+  }
+}
+
+function renderNPSResult() {
+  const lang = currentLang || 'ES';
+  const nps = npsAnswers.nps ?? 0;
+  const npsClass = nps >= 9 ? 'green' : nps >= 7 ? 'amber' : 'red';
+  const promRaw = ((npsAnswers.prom1||0) + (npsAnswers.prom2||0)) / 2;
+  const promPct = Math.round(promRaw * 20);
+  const premPct = Math.round(((npsAnswers.prem1||0) + (npsAnswers.prem2||0)) / 2 * 20);
+  const promClass = promPct >= 80 ? 'green' : promPct >= 60 ? 'amber' : 'red';
+  const premClass = premPct >= 80 ? 'green' : premPct >= 60 ? 'amber' : 'red';
+  const titles = { ES:'¡Gracias por tu valoración!', EN:'Thank you for your feedback!', NL:'Bedankt voor uw beoordeling!', DE:'Vielen Dank für Ihr Feedback!' };
+  const subs = { ES:'Tu coordinadora ha recibido tu valoración y te contactará si necesitas algo.', EN:'Your coordinator has received your feedback and will contact you if needed.', NL:'Uw coördinator heeft uw beoordeling ontvangen en neemt contact op indien nodig.', DE:'Ihre Koordinatorin hat Ihr Feedback erhalten und wird Sie bei Bedarf kontaktieren.' };
+
+  document.getElementById('nps-container').innerHTML = `
+    <div class="nps-hero" style="margin-bottom:20px">
+      <div class="nps-hero-icon">✅</div>
+      <div class="nps-hero-title">${titles[lang]||titles.ES}</div>
+      <div class="nps-hero-sub">${subs[lang]||subs.ES}</div>
+    </div>
+    <div class="nps-result">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">NPS</div>
+          <div class="kpi-val ${npsClass}">${nps}/10</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">PROM</div>
+          <div class="kpi-val ${promClass}">${promPct}%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">PREM</div>
+          <div class="kpi-val ${premClass}">${premPct}%</div>
+        </div>
+      </div>
+      <svg width="120" height="120" viewBox="0 0 120 120" style="margin:0 auto;display:block;transform:rotate(-90deg)">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#e8f4f7" stroke-width="10"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="${nps>=9?'#2a8a5f':nps>=7?'#c4a96a':'#c0392b'}"
+          stroke-width="10" stroke-dasharray="314" stroke-dashoffset="${314-(314*nps/10)}"
+          stroke-linecap="round"/>
+      </svg>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--teal-dark);margin-top:-72px;text-align:center;position:relative">${nps}</div>
+      <div style="font-size:12px;color:var(--text-light);text-align:center;margin:8px 0 24px">NPS Score</div>
+      <button class="nps-next-btn" onclick="npsStep=0;Object.keys(npsAnswers).forEach(k=>delete npsAnswers[k]);showPage('home',null)">
+        ${lang==='EN'?'Back to Home':lang==='NL'?'Terug naar Home':lang==='DE'?'Zurück zur Startseite':'Volver al inicio'}
+      </button>
+    </div>`;
+}
+
+// Trigger NPS render and chat init when page shown
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
