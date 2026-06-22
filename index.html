@@ -877,7 +877,7 @@
 <div id="lock-screen">
   <div class="lock-brand">
     <div class="wordmark">Harmony</div>
-    <div class="sub">Equilibrio · Imagen · Longevidad</div>
+    <div class="sub" id="lock-sub">Equilibrio · Imagen · Longevidad</div>
     <div class="hcb-tag">Grupo HCB Hospitales</div>
   </div>
   <!-- lang picker on lock screen -->
@@ -889,25 +889,25 @@
   </div>
   <div class="lock-divider"></div>
   <div>
-    <div class="lock-prompt" id="lock-prompt">Selecciona tu perfil para continuar</div>
+    <div class="lock-prompt" id="lock-prompt">Selecciona un perfil para ver un ejemplo</div>
     <div class="patient-cards">
       <div class="patient-card" onclick="login('margaret')">
         <div class="avatar">MV</div>
         <div class="p-name">Margaret van der Berg</div>
         <div class="p-center">HCB Benidorm</div>
-        <div class="p-pin">Longevidad · Estética</div>
+        <div class="p-pin" id="pin-margaret">Longevidad · Estética</div>
       </div>
       <div class="patient-card" onclick="login('james')">
         <div class="avatar">JT</div>
         <div class="p-name">James Thornton</div>
         <div class="p-center">HCB Dénia</div>
-        <div class="p-pin">Salud Hormonal · Capilar</div>
+        <div class="p-pin" id="pin-james">Salud Hormonal · Capilar</div>
       </div>
       <div class="patient-card" onclick="login('ana')">
         <div class="avatar">AL</div>
         <div class="p-name">Ana Lorente</div>
         <div class="p-center">Policlínica Calpe</div>
-        <div class="p-pin">Cirugía · Med. Estética</div>
+        <div class="p-pin" id="pin-ana">Cirugía · Med. Estética</div>
       </div>
     </div>
   </div>
@@ -1708,13 +1708,57 @@ function t(key) { return (T[currentLang] || T.ES)[key] || T.ES[key] || key; }
 
 const LANG_ORDER = ['ES','EN','NL','DE'];
 
+const LOCK_TEXTS = {
+  ES: {
+    sub: 'Equilibrio · Imagen · Longevidad',
+    prompt: 'Selecciona un perfil para ver un ejemplo',
+    margaret: 'Longevidad · Estética',
+    james: 'Salud Hormonal · Capilar',
+    ana: 'Cirugía · Med. Estética'
+  },
+  EN: {
+    sub: 'Balance · Image · Longevity',
+    prompt: 'Select a profile to see an example',
+    margaret: 'Longevity · Aesthetics',
+    james: 'Hormonal Health · Hair',
+    ana: 'Surgery · Aesthetic Medicine'
+  },
+  NL: {
+    sub: 'Balans · Beeld · Longeviteit',
+    prompt: 'Selecteer een profiel om een voorbeeld te bekijken',
+    margaret: 'Longeviteit · Esthetiek',
+    james: 'Hormonale Gezondheid · Haar',
+    ana: 'Chirurgie · Esthetische Geneeskunde'
+  },
+  DE: {
+    sub: 'Gleichgewicht · Image · Langlebigkeit',
+    prompt: 'Profil auswählen um ein Beispiel zu sehen',
+    margaret: 'Langlebigkeit · Ästhetik',
+    james: 'Hormonelle Gesundheit · Haare',
+    ana: 'Chirurgie · Ästhetische Medizin'
+  }
+};
+
+function applyLockTexts(lang) {
+  const lt = LOCK_TEXTS[lang] || LOCK_TEXTS.ES;
+  const sub = document.getElementById('lock-sub');
+  if (sub) sub.textContent = lt.sub;
+  const prompt = document.getElementById('lock-prompt');
+  if (prompt) prompt.textContent = lt.prompt;
+  const pm = document.getElementById('pin-margaret');
+  if (pm) pm.textContent = lt.margaret;
+  const pj = document.getElementById('pin-james');
+  if (pj) pj.textContent = lt.james;
+  const pa = document.getElementById('pin-ana');
+  if (pa) pa.textContent = lt.ana;
+}
+
 function setLockLang(lang) {
   currentLang = lang;
   document.querySelectorAll('.lock-lang-btn').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById('ll-' + lang);
   if (btn) btn.classList.add('active');
-  const promptMap = { ES:'Selecciona tu perfil para continuar', EN:'Select your profile to continue', NL:'Selecteer uw profiel om door te gaan', DE:'Profil auswählen um fortzufahren' };
-  document.getElementById('lock-prompt').textContent = promptMap[lang] || promptMap.ES;
+  applyLockTexts(lang);
   if (document.getElementById('lang-select')) document.getElementById('lang-select').value = lang;
   document.getElementById('bnav-lang-label').textContent = lang;
 }
@@ -1732,8 +1776,13 @@ function setLang(lang) {
   document.querySelectorAll('.lock-lang-btn').forEach(b => b.classList.remove('active'));
   const ll = document.getElementById('ll-' + lang);
   if (ll) ll.classList.add('active');
+  applyLockTexts(lang);
   applyLang();
   if (currentPatient) renderApp();
+  // Re-render NPS if currently open
+  if (document.getElementById('page-nps')?.classList.contains('active')) {
+    renderNPS();
+  }
 }
 
 function applyLang() {
