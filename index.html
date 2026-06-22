@@ -874,6 +874,64 @@
 <body>
 
 <!-- LOCK SCREEN -->
+<!-- INTRO SCREEN -->
+<div id="intro-screen" style="
+  position:fixed;inset:0;z-index:200;
+  background:linear-gradient(160deg,#0e3d48 0%,#1a5f6e 55%,#2a8a9f 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 32px;text-align:center;gap:0;
+">
+  <!-- Logo -->
+  <div style="font-family:'Georgia',serif;font-size:48px;font-weight:300;letter-spacing:14px;color:white;text-transform:uppercase;margin-bottom:6px">Harmony</div>
+  <div style="font-size:10px;letter-spacing:4px;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:48px">Grupo HCB Hospitales</div>
+
+  <!-- Divider -->
+  <div style="width:40px;height:1px;background:rgba(255,255,255,0.25);margin-bottom:48px"></div>
+
+  <!-- Problem -->
+  <div style="max-width:480px;margin-bottom:40px">
+    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px">El problema que resuelve</div>
+    <div style="font-family:'Georgia',serif;font-size:22px;font-weight:300;color:white;line-height:1.5">
+      El paciente de Harmony recibe atención en múltiples áreas y especialistas.<br>
+      <span style="color:rgba(255,255,255,0.55)">Sin un punto de contacto único, la experiencia se fragmenta.</span>
+    </div>
+  </div>
+
+  <!-- Solution -->
+  <div style="max-width:480px;margin-bottom:56px">
+    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px">Lo que conseguimos</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-start;gap:14px;text-align:left">
+        <span style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">1</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.85);line-height:1.5">Un único acceso al programa completo del paciente — citas, áreas activas y coordinadora.</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;text-align:left">
+        <span style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">2</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.85);line-height:1.5">Comunicación directa con el equipo Harmony en 4 idiomas — adaptado al paciente internacional.</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:14px;text-align:left">
+        <span style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px">3</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.85);line-height:1.5">Fidelización activa: contenido personalizado, asistente IA y valoración continua de la experiencia.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <button onclick="document.getElementById('intro-screen').style.display='none'" style="
+    padding:14px 40px;border-radius:12px;
+    background:white;color:#1a5f6e;
+    border:none;font-family:'Arial',sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    cursor:pointer;transition:all 0.2s;
+  " onmouseover="this.style.background='#e8f4f7'" onmouseout="this.style.background='white'">
+    Ver demo →
+  </button>
+
+  <div style="font-size:11px;color:rgba(255,255,255,0.25);margin-top:20px;letter-spacing:1px">
+    Prototipo funcional · Datos simulados
+  </div>
+</div>
+
 <div id="lock-screen">
   <div class="lock-brand">
     <div class="wordmark">Harmony</div>
